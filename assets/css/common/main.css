@@ -180,6 +180,8 @@ html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 body {
@@ -192,7 +194,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: clip;
-  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 a {
@@ -235,15 +239,16 @@ ul, ol {
    ============================================================ */
 .page-wrapper {
   display: grid;
-  grid-template-columns: var(--left-sidebar-current) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr auto;
   grid-template-areas:
-    "sidebar header"
-    "sidebar toolhead"
-    "sidebar main"
-    "sidebar footer";
-  min-height: 100vh;
-  transition: grid-template-columns var(--transition-base);
+    "header"
+    "toolhead"
+    "main"
+    "footer";
+  padding-left: var(--left-sidebar-current);
+  min-height: 100dvh;
+  transition: padding-left var(--transition-base);
 }
 
 .page-wrapper.sidebar-collapsed {
@@ -407,20 +412,21 @@ ul, ol {
    LEFT SIDEBAR (Col 1 — Full-height Live3D structure, TypePair theme)
    ============================================================ */
 .sidebar {
-  grid-area: sidebar;
   background: var(--sidebar-bg);
   color: var(--sidebar-text);
   padding: 0;
-  position: sticky;
+  position: fixed;
   top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  overflow-x: hidden;
+  left: 0;
+  bottom: 0;
+  width: var(--left-sidebar-current);
+  height: 100dvh;
+  overflow: hidden;
   z-index: 100;
   border-right: 1px solid var(--sidebar-border);
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition-base), opacity var(--transition-base), background-color 0.25s ease, border-color 0.25s ease;
+  transition: width var(--transition-base), transform var(--transition-base), opacity var(--transition-base), background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .sidebar::-webkit-scrollbar {
@@ -496,7 +502,8 @@ ul, ol {
 
 /* — Sidebar Search (TypePair + Live3D) — */
 .sidebar-search {
-  padding: var(--space-4) var(--space-4) var(--space-2);
+  padding: 0.75rem var(--space-4) 0.35rem;
+  flex-shrink: 0;
 }
 
 .sidebar-search-wrap {
@@ -539,18 +546,32 @@ ul, ol {
 
 /* — Sidebar Navigation — */
 .sidebar-nav {
-  padding: var(--space-2) var(--space-3) var(--space-6);
+  padding: var(--space-2) var(--space-3) var(--space-4);
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: var(--radius-full);
 }
 
 .sidebar-home-link {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.55rem 0.75rem;
-  margin-bottom: var(--space-3);
+  padding: 0.45rem 0.75rem;
+  margin-bottom: 0.45rem;
   border-radius: var(--radius-md);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-color);
   border: 1px solid transparent;
@@ -568,14 +589,14 @@ ul, ol {
 }
 
 .nav-category {
-  margin-bottom: var(--space-2);
+  margin-bottom: 0.35rem;
 }
 
 .nav-category-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.5rem 0.75rem;
+  padding: 0.38rem 0.75rem;
   cursor: pointer;
   border-radius: var(--radius-md);
   transition: background var(--transition-fast);
@@ -634,9 +655,9 @@ ul, ol {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.42rem 0.75rem;
   border-radius: var(--radius-md);
-  font-size: 0.835rem;
+  font-size: 0.825rem;
   font-weight: 500;
   color: var(--subtext);
   border: 1px solid transparent;
@@ -1988,6 +2009,7 @@ textarea {
    ============================================================ */
 @media (max-width: 1024px) {
   .page-wrapper {
+    padding-left: 0;
     grid-template-columns: 1fr;
     grid-template-areas:
       "header"
@@ -2000,7 +2022,9 @@ textarea {
     position: fixed;
     left: 0;
     top: 0;
+    bottom: 0;
     width: 280px;
+    height: 100dvh;
     transform: translateX(-100%);
     z-index: 200;
   }
