@@ -27,40 +27,11 @@ include 'common/header.php';
 
 <main class="main-content" style="grid-area: main;">
 
-<!-- ===================== ROW 2: TOOL WORKING AREA (Live3D 2-Col Editor) ===================== -->
+<!-- ===================== ROW 2: TOOL WORKING AREA (Left: Upload/Controls, Right: Live Preview) ===================== -->
 <div class="tool-area editor-shell" id="tool-area">
   <div class="editor-workspace">
 
-    <!-- Left Column: Live Video Preview Canvas -->
-    <section class="editor-preview-panel" aria-label="Animation Preview">
-      <div class="editor-panel-header">
-        <h2 class="editor-panel-title">Animation Preview</h2>
-        <span class="typepair-badge" id="loaded-filename">No file loaded</span>
-      </div>
-
-      <div class="editor-stage">
-        <!-- Empty State -->
-        <div id="preview-empty-state" class="editor-empty-state">
-          <div class="editor-empty-tile single">
-            <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">MP4 Canvas</span>
-            <div class="editor-empty-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            </div>
-            <span class="editor-empty-label">Video Render Stage</span>
-            <span class="editor-empty-sub">Upload a Lottie `.json` file on the right to preview and export crisp H.264 MP4 video.</span>
-          </div>
-        </div>
-
-        <!-- Active Preview -->
-        <div id="preview-stage-active" style="display: none; width: 100%;">
-          <div class="editor-preview-frame checkerboard-stage" style="height: 320px; min-height: 320px;">
-            <lottie-player id="lottie-preview" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Right Column: Upload & MP4 Export Settings -->
+    <!-- Left Column: Upload & MP4 Export Settings -->
     <section class="editor-controls-panel" aria-label="MP4 Export Settings">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">MP4 Export Settings</h2>
@@ -73,7 +44,7 @@ include 'common/header.php';
         <div id="drop-zone" class="editor-dropzone">
           <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Click or drag your Lottie `.json` file here to convert to MP4</p>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Click or drag your Lottie .json file here to convert to MP4</p>
           <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
         </div>
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
@@ -103,6 +74,35 @@ include 'common/header.php';
             Download MP4
           </button>
           <button type="button" id="cancel-btn" class="btn btn-secondary btn-full">Upload Different File</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Video Preview Canvas -->
+    <section class="editor-preview-panel" aria-label="Animation Preview">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Animation Preview</h2>
+        <span class="typepair-badge" id="loaded-filename">No file loaded</span>
+      </div>
+
+      <div class="editor-stage">
+        <!-- Empty State -->
+        <div id="preview-empty-state" class="editor-empty-state">
+          <div class="editor-empty-tile single">
+            <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">MP4 Canvas</span>
+            <div class="editor-empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </div>
+            <span class="editor-empty-label">Video Render Stage</span>
+            <span class="editor-empty-sub">Upload a Lottie .json file on the left to preview and export crisp H.264 MP4 video.</span>
+          </div>
+        </div>
+
+        <!-- Active Preview -->
+        <div id="preview-stage-active" style="display: none; width: 100%;">
+          <div class="editor-preview-frame checkerboard-stage" style="height: 320px; min-height: 320px;">
+            <lottie-player id="lottie-preview" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+          </div>
         </div>
       </div>
     </section>

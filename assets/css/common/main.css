@@ -374,9 +374,10 @@ ul, ol {
   align-items: center;
 }
 
+.sidebar-search .sidebar-search-wrap input[type="text"],
 .sidebar-search input {
   width: 100%;
-  padding: 0.6rem 0.85rem 0.6rem 2.2rem;
+  padding: 0.6rem 0.85rem 0.6rem 2.35rem;
   background: var(--sidebar-input-bg);
   border: 1px solid var(--card-border);
   border-radius: 10px;
@@ -774,10 +775,10 @@ ul, ol {
   border-radius: 0;
 }
 
-/* — Live3D 2-Column Editor Workspace — */
+/* — Live3D 2-Column Editor Workspace (Left: Upload/Controls, Right: Live Preview) — */
 .editor-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: var(--space-6);
   align-items: stretch;
 }

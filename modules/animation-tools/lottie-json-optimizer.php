@@ -23,64 +23,11 @@ include 'common/header.php';
 
 <main class="main-content" style="grid-area: main;">
 
-<!-- ===================== ROW 2: TOOL WORKING AREA (Live3D 2-Col Editor) ===================== -->
+<!-- ===================== ROW 2: TOOL WORKING AREA (Left: Upload/Controls, Right: Live Preview) ===================== -->
 <div class="tool-area editor-shell" id="tool-area">
   <div class="editor-workspace">
 
-    <!-- Left Column: Live Preview Canvas -->
-    <section class="editor-preview-panel" aria-label="Animation Preview">
-      <div class="editor-panel-header">
-        <h2 class="editor-panel-title">Live Preview</h2>
-        <span class="typepair-badge">Before &amp; After</span>
-      </div>
-
-      <div class="editor-stage">
-        <!-- Empty State (Shown before file upload) -->
-        <div id="preview-empty-state" class="editor-empty-state">
-          <div class="editor-empty-cards">
-            <div class="editor-empty-tile">
-              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Original</span>
-              <div class="editor-empty-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
-              <span class="editor-empty-label">Source Lottie</span>
-              <span class="editor-empty-sub">Plays your original `.json` file for side-by-side comparison.</span>
-            </div>
-            <div class="editor-empty-tile">
-              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Optimized</span>
-              <div class="editor-empty-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-              </div>
-              <span class="editor-empty-label">Compressed Output</span>
-              <span class="editor-empty-sub">Synced playback after optimization to verify zero visual loss.</span>
-            </div>
-          </div>
-          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload a Lottie `.json` file on the right panel to preview both versions live in your browser.</p>
-        </div>
-
-        <!-- Active Live Preview Section (Shown when file is loaded) -->
-        <div id="preview-section" style="display: none;">
-          <div class="editor-preview-grid">
-            <!-- Before -->
-            <div class="editor-preview-box">
-              <p class="editor-preview-box-label">Original</p>
-              <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-original" autoplay loop mode="normal" style="max-width: 100%; max-height: 230px;"></lottie-player>
-              </div>
-            </div>
-            <!-- After -->
-            <div id="optimized-preview-container" class="editor-preview-box" style="opacity: 0.4; pointer-events: none; transition: opacity 0.3s;">
-              <p class="editor-preview-box-label">Optimized <span id="preview-sync-status" style="color: var(--success); margin-left: 4px;"></span></p>
-              <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-optimized" autoplay loop mode="normal" style="max-width: 100%; max-height: 230px;"></lottie-player>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Right Column: Upload & Optimization Controls -->
+    <!-- Left Column: Upload & Optimization Controls -->
     <section class="editor-controls-panel" aria-label="Upload and Optimization Settings">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Animation Controls</h2>
@@ -93,7 +40,7 @@ include 'common/header.php';
         <div id="drop-zone" class="editor-dropzone">
           <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Click or drag a Lottie `.json` file here</p>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Click or drag a Lottie .json file here</p>
           <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
         </div>
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
@@ -133,6 +80,59 @@ include 'common/header.php';
         <button type="button" id="trigger-optimization-btn" class="btn btn-primary btn-full" disabled>
           Optimize Animation
         </button>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Preview Canvas -->
+    <section class="editor-preview-panel" aria-label="Animation Preview">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Live Preview</h2>
+        <span class="typepair-badge">Before &amp; After</span>
+      </div>
+
+      <div class="editor-stage">
+        <!-- Empty State (Shown before file upload) -->
+        <div id="preview-empty-state" class="editor-empty-state">
+          <div class="editor-empty-cards">
+            <div class="editor-empty-tile">
+              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Original</span>
+              <div class="editor-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+              <span class="editor-empty-label">Source Lottie</span>
+              <span class="editor-empty-sub">Plays your original .json file for side-by-side comparison.</span>
+            </div>
+            <div class="editor-empty-tile">
+              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Optimized</span>
+              <div class="editor-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              </div>
+              <span class="editor-empty-label">Compressed Output</span>
+              <span class="editor-empty-sub">Synced playback after optimization to verify zero visual loss.</span>
+            </div>
+          </div>
+          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload a Lottie .json file on the left panel to preview both versions live in your browser.</p>
+        </div>
+
+        <!-- Active Live Preview Section (Shown when file is loaded) -->
+        <div id="preview-section" style="display: none;">
+          <div class="editor-preview-grid">
+            <!-- Before -->
+            <div class="editor-preview-box">
+              <p class="editor-preview-box-label">Original</p>
+              <div class="editor-preview-frame checkerboard-stage">
+                <lottie-player id="lottie-original" autoplay loop mode="normal" style="max-width: 100%; max-height: 230px;"></lottie-player>
+              </div>
+            </div>
+            <!-- After -->
+            <div id="optimized-preview-container" class="editor-preview-box" style="opacity: 0.4; pointer-events: none; transition: opacity 0.3s;">
+              <p class="editor-preview-box-label">Optimized <span id="preview-sync-status" style="color: var(--success); margin-left: 4px;"></span></p>
+              <div class="editor-preview-frame checkerboard-stage">
+                <lottie-player id="lottie-optimized" autoplay loop mode="normal" style="max-width: 100%; max-height: 230px;"></lottie-player>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

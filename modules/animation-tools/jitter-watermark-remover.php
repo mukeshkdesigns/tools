@@ -23,11 +23,39 @@ include 'common/header.php';
 
 <main class="main-content" style="grid-area: main;">
 
-<!-- ===================== ROW 2: TOOL WORKING AREA (Live3D 2-Col Editor) ===================== -->
+<!-- ===================== ROW 2: TOOL WORKING AREA (Left: Upload/Controls, Right: Live Preview) ===================== -->
 <div class="tool-area editor-shell" id="tool-area">
   <div class="editor-workspace">
 
-    <!-- Left Column: Before & After Preview Canvas -->
+    <!-- Left Column: Upload & Info Panel -->
+    <section class="editor-controls-panel" aria-label="Upload Jitter JSON">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Upload &amp; Clean</h2>
+        <span class="typepair-badge">.JSON</span>
+      </div>
+
+      <div>
+        <span class="editor-section-label">1. Upload Jitter Export</span>
+        <div id="drop-zone" class="editor-dropzone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here &mdash; cleans automatically</p>
+          <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
+        </div>
+        <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
+      </div>
+
+      <div class="editor-settings-box">
+        <span class="editor-section-label">How It Works</span>
+        <ul style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: var(--subtext); margin: 0; padding: 0;">
+          <li>&bull; Detects Jitter watermark layers and metadata automatically.</li>
+          <li>&bull; Preserves 100% of vector keyframes, timing, and assets.</li>
+          <li>&bull; Runs completely locally in your browser &mdash; zero server upload.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right Column: Before & After Preview Canvas -->
     <section class="editor-preview-panel" aria-label="Before and After Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Before &amp; After Preview</h2>
@@ -55,7 +83,7 @@ include 'common/header.php';
               <span class="editor-empty-sub">Instant watermark-free animation ready for download.</span>
             </div>
           </div>
-          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload your Jitter `scene.json` file on the right to automatically strip the watermark.</p>
+          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload your Jitter scene.json file on the left to automatically strip the watermark.</p>
         </div>
 
         <!-- Active Previews (Shown once processed) -->
@@ -75,34 +103,6 @@ include 'common/header.php';
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Right Column: Upload & Info Panel -->
-    <section class="editor-controls-panel" aria-label="Upload Jitter JSON">
-      <div class="editor-panel-header">
-        <h2 class="editor-panel-title">Upload &amp; Clean</h2>
-        <span class="typepair-badge">.JSON</span>
-      </div>
-
-      <div>
-        <span class="editor-section-label">1. Upload Jitter Export</span>
-        <div id="drop-zone" class="editor-dropzone">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter `.json` export here — cleans automatically</p>
-          <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
-        </div>
-        <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
-      </div>
-
-      <div class="editor-settings-box">
-        <span class="editor-section-label">How It Works</span>
-        <ul style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: var(--subtext); margin: 0; padding: 0;">
-          <li>&bull; Detects Jitter watermark layers and metadata automatically.</li>
-          <li>&bull; Preserves 100% of vector keyframes, timing, and assets.</li>
-          <li>&bull; Runs completely locally in your browser &mdash; zero server upload.</li>
-        </ul>
       </div>
     </section>
 
