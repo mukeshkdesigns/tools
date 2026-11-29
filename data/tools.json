@@ -1,0 +1,101 @@
+[
+  {
+    "id": "color-name-generator",
+    "name": "Color Name Generator",
+    "description": "Enter any HEX, RGB, or CMYK color value and instantly discover its name, history, and fascinating facts about the color.",
+    "category": "color-tools",
+    "url": "color-name-generator",
+    "status": "live",
+    "added_date": "2026-04-10"
+  },
+  {
+    "id": "color-combination-generator",
+    "name": "Color Combination Generator",
+    "description": "Generate harmonious color palettes using color theory rules.",
+    "category": "color-tools",
+    "url": "color-combination-generator",
+    "status": "live",
+    "added_date": "2026-04-14"
+  },
+  {
+    "id": "color-palette-generator",
+    "name": "Color Palette Generator",
+    "description": "Create beautiful, curated color palettes from images or from scratch.",
+    "category": "color-tools",
+    "url": "#",
+    "status": "soon",
+    "added_date": null
+  },
+  {
+    "id": "gradient-generator",
+    "name": "Gradient Generator",
+    "description": "Create stunning CSS gradients with a visual editor. Linear, radial, and conic gradients with live preview.",
+    "category": "color-tools",
+    "url": "#",
+    "status": "soon",
+    "added_date": null
+  },
+  {
+    "id": "utm-link-builder",
+    "name": "UTM Link Builder",
+    "description": "Build UTM-tagged campaign URLs for Google Analytics tracking. Never lose attribution again.",
+    "category": "marketing-tools",
+    "url": "#",
+    "status": "soon",
+    "added_date": null
+  },
+  {
+    "id": "youtube-thumbnail-downloader",
+    "name": "YouTube Thumbnail Downloader",
+    "description": "View and download any YouTube video thumbnail in HD quality. Free YouTube thumbnail viewer.",
+    "category": "marketing-tools",
+    "url": "youtube-thumbnail-downloader",
+    "status": "live",
+    "added_date": "2026-04-28"
+  },
+  {
+    "id": "meta-tag-generator",
+    "name": "Meta Tag Generator",
+    "description": "Generate SEO-friendly meta tags and open graph code to boost traffic.",
+    "category": "marketing-tools",
+    "url": "#",
+    "status": "soon",
+    "added_date": null
+  },
+  {
+    "id": "jitter-watermark-remover",
+    "name": "Jitter Video Watermark Remover",
+    "description": "Remove the jitter.video watermark from Lottie animations (scene.json) exported from Jitter.",
+    "category": "animation-tools",
+    "url": "jitter-watermark-remover",
+    "status": "live",
+    "added_date": "2026-05-28"
+  },
+  {
+    "id": "json-to-mp4-converter",
+    "name": "Lottie JSON to MP4 Converter",
+    "description": "Convert Lottie JSON animation files to high-quality MP4 video files directly in your browser. Fast, free, and 100% private.",
+    "category": "animation-tools",
+    "url": "json-to-mp4-converter",
+    "status": "live",
+    "added_date": "2026-05-28"
+  },
+  {
+    "id": "json-to-gif-converter",
+    "name": "Lottie JSON to GIF Converter",
+    "description": "Convert Lottie JSON animations into high-quality GIF images. Customize dimensions, framerate, and background transparency.",
+    "category": "animation-tools",
+    "url": "json-to-gif-converter",
+    "status": "live",
+    "added_date": "2026-05-30"
+  },
+  {
+    "id": "lottie-json-optimizer",
+    "name": "Lottie JSON Optimizer",
+    "description": "Minify, compress, and reduce file sizes for your Lottie animations without losing visual quality.",
+    "category": "animation-tools",
+    "url": "lottie-json-optimizer",
+    "status": "live",
+    "added_date": "2026-05-30"
+  }
+]

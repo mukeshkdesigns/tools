@@ -1,0 +1,305 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('json-file-input');
+    const errorMsg = document.getElementById('error-msg');
+    const successResults = document.getElementById('success-results');
+    const downloadBtn = document.getElementById('download-btn');
+    const statsMsg = document.getElementById('stats-msg');
+    
+    // UI Elements for stats
+    const sizeOriginal = document.getElementById('size-original');
+
+    // Utility: Format bytes
+    function formatBytes(bytes, decimals = 2) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const dm = decimals < 0 ? 0 : decimals;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+    }
+
+    let cleanedBlobUrl = null;
+    let originalBlobUrl = null;
+    let originalFilename = 'scene_cleaned.json';
+    let globalCleanedJsonStr = null;
+
+    // Highlight drop zone on drag over
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.style.background = 'var(--bg-muted, #f3f4f6)';
+            dropZone.style.borderColor = 'var(--accent, #3b82f6)';
+        }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.style.background = 'var(--bg-color)';
+            dropZone.style.borderColor = 'var(--border-color)';
+        }, false);
+    });
+
+    // Handle drop
+    dropZone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        if (files && files.length > 0) {
+            handleFile(files[0]);
+        }
+    });
+
+    // Handle click
+    dropZone.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    // Handle file selection
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+            handleFile(e.target.files[0]);
+        }
+    });
+
+    function showError(msg) {
+        errorMsg.textContent = msg;
+        errorMsg.style.display = 'block';
+        successResults.style.display = 'none';
+        const emptyState = document.getElementById('preview-empty-state');
+        const activeState = document.getElementById('preview-active-state');
+        if (emptyState) emptyState.style.display = 'flex';
+        if (activeState) activeState.style.display = 'none';
+
+        if (cleanedBlobUrl) {
+            URL.revokeObjectURL(cleanedBlobUrl);
+            cleanedBlobUrl = null;
+        }
+        if (originalBlobUrl) {
+            URL.revokeObjectURL(originalBlobUrl);
+            originalBlobUrl = null;
+        }
+    }
+
+    function handleFile(file) {
+        errorMsg.style.display = 'none';
+        successResults.style.display = 'none';
+
+        if (!file.name.endsWith('.json') && file.type !== 'application/json') {
+            showError('Please upload a valid JSON file.');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const jsonContent = e.target.result;
+                const lottieData = JSON.parse(jsonContent);
+                processLottie(lottieData, file.name, jsonContent);
+            } catch (err) {
+                showError('Failed to parse JSON file. Ensure it is a valid Lottie file.');
+                console.error(err);
+            }
+        };
+        reader.onerror = () => {
+            showError('Error reading the file.');
+        };
+        reader.readAsText(file);
+    }
+
+    function processLottie(data, filename, originalContent) {
+        if (!data || typeof data !== 'object' || !Array.isArray(data.layers)) {
+            showError('The file does not appear to be a valid Lottie animation (missing layers array).');
+            return;
+        }
+
+        const originalLayerCount = data.layers.length;
+        
+        // Jitter explicitly sets the generator meta tag
+        const isJitterExport = data.meta && typeof data.meta.g === 'string' && data.meta.g.includes('jitter.video');
+        
+        if (isJitterExport && data.layers.length > 0) {
+            // The Jitter watermark is injected as the top-most layer (index 0)
+            data.layers.shift();
+            // Remove the meta tag so it's fully cleaned
+            delete data.meta.g;
+        } else {
+            // Fallback for older versions or modified files
+            let jitterAssetIds = new Set();
+            if (Array.isArray(data.assets)) {
+                data.assets.forEach(asset => {
+                    if (asset.id && String(asset.id).toLowerCase().includes('jitter')) {
+                        jitterAssetIds.add(asset.id);
+                    } else if (asset.p && String(asset.p).toLowerCase().includes('jitter')) { 
+                        jitterAssetIds.add(asset.id);
+                    }
+                });
+            }
+
+            data.layers = data.layers.filter(layer => {
+                if (layer.nm && String(layer.nm).toLowerCase().includes('jitter')) return false;
+                if (layer.nm && String(layer.nm).toLowerCase().includes('watermark')) return false;
+                if (layer.refId && jitterAssetIds.has(layer.refId)) return false;
+
+                if (layer.ty === 5 && layer.t && layer.t.d && layer.t.d.k && layer.t.d.k[0] && layer.t.d.k[0].s && layer.t.d.k[0].s.t) {
+                    const textContent = String(layer.t.d.k[0].s.t).toLowerCase();
+                    if (textContent.includes('jitter') || textContent.includes('made with')) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+        }
+
+        const newLayerCount = data.layers.length;
+        const removedCount = originalLayerCount - newLayerCount;
+
+        // Create blobs
+        const originalBlob = new Blob([originalContent], { type: 'application/json' });
+        if (originalBlobUrl) {
+            URL.revokeObjectURL(originalBlobUrl);
+        }
+        originalBlobUrl = URL.createObjectURL(originalBlob);
+
+        const cleanedJson = JSON.stringify(data);
+        globalCleanedJsonStr = cleanedJson;
+        const blob = new Blob([cleanedJson], { type: 'application/json' });
+        
+        if (cleanedBlobUrl) {
+            URL.revokeObjectURL(cleanedBlobUrl);
+        }
+        cleanedBlobUrl = URL.createObjectURL(blob);
+        
+        // Generate new filename
+        originalFilename = filename.replace(/\.json$/i, '') + '_cleaned.json';
+        
+        // Update Previews
+        const playerBefore = document.getElementById('lottie-before');
+        const playerAfter = document.getElementById('lottie-after');
+        
+        if (playerBefore && playerAfter) {
+            playerBefore.load(originalBlobUrl);
+            playerAfter.load(cleanedBlobUrl);
+        }
+
+        // Calculate and update sizes
+        const cleanedSize = new Blob([cleanedJson]).size;
+        
+        if (sizeOriginal) {
+            sizeOriginal.textContent = formatBytes(cleanedSize);
+        }
+
+        // Update UI
+        const emptyState = document.getElementById('preview-empty-state');
+        const activeState = document.getElementById('preview-active-state');
+        if (emptyState) emptyState.style.display = 'none';
+        if (activeState) activeState.style.display = 'block';
+        if (statsMsg) {
+            statsMsg.textContent = "Watermark removed! Your animation is ready to download.";
+        }
+        successResults.style.display = 'block';
+    }
+
+    downloadBtn.addEventListener('click', () => {
+        if (!cleanedBlobUrl) return;
+
+        const a = document.createElement('a');
+        a.href = cleanedBlobUrl;
+        a.download = originalFilename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    });
+
+    const convertToMp4Btn = document.getElementById('convert-to-mp4-btn');
+    if (convertToMp4Btn) {
+        convertToMp4Btn.addEventListener('click', () => {
+            if (!globalCleanedJsonStr) {
+                console.error("No JSON data available to transfer.");
+                return;
+            }
+            try {
+                // Use IndexedDB to bypass 5MB storage limit
+                const request = indexedDB.open("LottieTransferDB", 3);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('transfers')) {
+                        db.createObjectStore('transfers');
+                    }
+                };
+                request.onblocked = () => {
+                    alert("Please close other tool tabs to allow the database to update, then try again.");
+                };
+                request.onsuccess = (e) => {
+                    const db = e.target.result;
+                    const tx = db.transaction('transfers', 'readwrite');
+                    const store = tx.objectStore('transfers');
+                    store.put(globalCleanedJsonStr, 'transfer_json_data');
+                    tx.oncomplete = () => {
+                        db.close();
+                        window.location.href = '/tools/json-to-mp4-converter?nocache=' + Date.now();
+                    };
+                    tx.onerror = () => {
+                        db.close();
+                        console.error("Transaction error", tx.error);
+                        alert("Error saving file to database.");
+                    };
+                };
+                request.onerror = (e) => {
+                    console.error("IndexedDB error", e.target.error);
+                    alert("Error opening database for transfer.");
+                };
+            } catch (err) {
+                console.error("Error transferring data", err);
+                alert("Failed to initiate transfer.");
+            }
+        });
+    }
+
+    const optimizeJsonBtn = document.getElementById('optimize-json-btn');
+    if (optimizeJsonBtn) {
+        optimizeJsonBtn.addEventListener('click', () => {
+            if (!globalCleanedJsonStr) {
+                console.error("No JSON data available to transfer.");
+                return;
+            }
+            try {
+                // Use IndexedDB to bypass 5MB storage limit
+                const request = indexedDB.open("LottieTransferDB", 3);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('transfers')) {
+                        db.createObjectStore('transfers');
+                    }
+                };
+                request.onblocked = () => {
+                    alert("Please close other tool tabs to allow the database to update, then try again.");
+                };
+                request.onsuccess = (e) => {
+                    const db = e.target.result;
+                    const tx = db.transaction('transfers', 'readwrite');
+                    const store = tx.objectStore('transfers');
+                    store.put(globalCleanedJsonStr, 'transfer_json_data');
+                    tx.oncomplete = () => {
+                        db.close();
+                        window.location.href = '/tools/lottie-json-optimizer?nocache=' + Date.now();
+                    };
+                    tx.onerror = () => {
+                        db.close();
+                        console.error("Transaction error", tx.error);
+                        alert("Error saving file to database.");
+                    };
+                };
+                request.onerror = (e) => {
+                    console.error("IndexedDB error", e.target.error);
+                    alert("Error opening database for transfer.");
+                };
+            } catch (err) {
+                console.error("Error transferring data", err);
+                alert("Failed to initiate transfer.");
+            }
+        });
+    }
+});

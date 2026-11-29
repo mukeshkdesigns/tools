@@ -1,0 +1,11 @@
+# Deny all direct access to godmode
+<IfModule mod_rewrite.c>
+    # Block direct access to config
+    <Files "config.php">
+        Order Allow,Deny
+        Deny from all
+    </Files>
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes

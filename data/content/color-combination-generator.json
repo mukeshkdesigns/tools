@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "Color Combination Generator — Create Harmonious Palettes | Mukesh K Designs Tools",
+    "description": "Enter a base color to generate scientifically harmonious color combinations using color theory. Free online palette generator for designers.",
+    "keywords": "color combination generator, color palette, color harmony, complementary colors, analogous colors, triadic color scheme",
+    "canonical": "https://mukeshkdesigns.com/tools/color-combination-generator"
+  },
+  "page": {
+    "heading": "Color Combination Generator",
+    "tagline": "Science-backed color harmony, in a single click."
+  },
+  "seoContent": [
+    {
+      "heading": "The Color Combination Generator: Design Smarter, Not Harder",
+      "paragraphs": [
+        "Create stunning, professionally balanced designs with our <strong>Color Combination Generator</strong>. By simply picking a base color, you can instantly unlock its full potential through the five core rules of color harmony. It’s the fastest way to build a cohesive visual identity for your website, app, or brand.",
+        "From high-contrast complementary schemes to sophisticated monochromatic gradients, our tool calculates the exact HEX codes you need to ensure your design feels 'balanced' to the human eye."
+      ]
+    },
+    {
+      "heading": "Why I Built This Tool",
+      "paragraphs": [
+        "Finding the right color palette used to be a long, manual process of trial and error. I found myself sitting with a color wheel and a calculator for far too long, just trying to find a triadic or tetradic match that didn't feel 'off.' Many online tools were either too simple or overly complex, making it hard to just *get the job done*.",
+        "I built this <strong>Color Combination Generator</strong> to automate the tedious math behind color theory. I wanted a tool that would let me focus on the <strong>emotional impact</strong> of a design while it handled the technical harmony. Now, instead of wasting an hour on a palette, I can get a professionally backed foundation in seconds."
+      ]
+    },
+    {
+      "heading": "Understanding the 5 Rules of Color Harmony",
+      "paragraphs": [
+        "Our generator isn't just picking colors at random; it's following the rules that have guided artists for centuries:",
+        "<strong>1. Monochromatic:</strong> Safe and sophisticated. It uses different depths of the same hue to create a clean, modern look.",
+        "<strong>2. Analogous:</strong> Neighbors on the wheel. This scheme is found in nature and creates a serene, comfortable feel.",
+        "<strong>3. Complementary:</strong> Total opposites. This provide the highest contrast and is perfect for making specific elements (like buttons) stand out.",
+        "<strong>4. Triadic:</strong> Balanced vibrancy. Three colors equidistant on the wheel that feel bold and professional.",
+        "<strong>5. Tetradic:</strong> High variety. Uses two pairs of complementary colors for a rich, multifaceted design."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I choose the right harmony rule?",
+      "answer": "If you want a 'clean' and modern look, go with <strong>Monochromatic</strong>. If you want something that feels natural and calm, <strong>Analogous</strong> is best. For high-conversion buttons and high-energy designs, <strong>Complementary</strong> scales are your best friend."
+    },
+    {
+      "question": "Is color theory really necessary for modern web design?",
+      "answer": "Absolutely! Color theory isn't just about 'looking pretty'; it's about <strong>Visual Balance</strong>. Designs that follow harmony rules are easier for the brain to process, making your website feel more trustworthy and professional."
+    },
+    {
+      "question": "Does this tool account for color accessibility?",
+      "answer": "It generates harmonious palettes, but you should still check the <strong>Contrast Ratio</strong> of your text against your chosen background colors to ensure compliance with WCAG accessibility standards."
+    },
+    {
+      "question": "Can I save these palettes?",
+      "answer": "Right now, you can copy any HEX code with a single click. We recommend pasting them into your design tool or a CSS variable sheet for your project."
+    }
+  ]
+}

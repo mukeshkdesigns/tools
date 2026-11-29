@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Lottie JSON to GIF Converter | Mukesh K Designs Tools",
+    "description": "Convert your Lottie JSON animation files to GIF images instantly. Customize framerate, dimensions, and transparency all inside your browser."
+  },
+  "page": {
+    "tagline": "Turn your Lottie animations into universal GIF images with custom settings."
+  },
+  "howTo": [
+    {
+      "step": "Upload JSON",
+      "desc": "Drag and drop your Lottie (.json) file or click to select."
+    },
+    {
+      "step": "Configure",
+      "desc": "Set your desired dimensions, framerate, and background transparency."
+    },
+    {
+      "step": "Convert",
+      "desc": "Click Convert and wait for the GIF to render locally."
+    },
+    {
+      "step": "Download",
+      "desc": "Download your high-quality GIF instantly."
+    }
+  ],
+  "seoContent": [
+    {
+      "heading": "About Our Lottie JSON to GIF Converter",
+      "paragraphs": [
+        "Welcome to the fastest and most secure way to convert your Lottie animations into universal GIF images. Our free Lottie JSON to GIF Converter allows motion designers, developers, and creators to easily transform their web-ready .JSON animation files into highly compatible .gif format.",
+        "GIFs are widely supported across almost all platforms, making them perfect for emails, social media, Slack messages, and presentations where Lottie players might not be supported. This tool renders your animation completely within your browser, ensuring 100% privacy and lightning-fast speeds."
+      ]
+    },
+    {
+      "heading": "Why Convert Lottie JSON to GIF?",
+      "paragraphs": [
+        "While Lottie animations are lightweight and perfect for websites and mobile apps, they require a dedicated player to render. If you need to share your animation in an email newsletter, on Twitter, or on platforms that only support image formats, converting to GIF is the best solution.",
+        "Our converter gives you full control over the output. You can choose to export with a transparent background, or select custom framerates and compression levels to strike the perfect balance between quality and file size."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is my animation file uploaded to a server?",
+      "answer": "<p>No. The entire rendering and conversion process happens locally within your web browser using JavaScript. Your files are never uploaded to any external server, guaranteeing 100% privacy.</p>"
+    },
+    {
+      "question": "Can I export GIFs with a transparent background?",
+      "answer": "<p>Yes! We fully support alpha channels. Simply check the 'Transparent Background' option in the Advanced Settings, and your GIF will be exported with a clean, transparent background.</p>"
+    },
+    {
+      "question": "Why is my GIF file size so large?",
+      "answer": "<p>GIFs are an older format and are not as heavily compressed as MP4 video or Lottie JSON files. To reduce file size, try opening 'Advanced Settings' and choosing a lower Frame Rate (like 15 FPS) or a lower Compression Quality.</p>"
+    },
+    {
+      "question": "Does this work on mobile devices?",
+      "answer": "<p>Yes, our converter is fully responsive and works on mobile browsers. However, since GIF encoding is CPU-intensive, older mobile devices might take a bit longer to process complex animations.</p>"
+    },
+    {
+      "question": "How to convert Lottie JSON to GIF?",
+      "answer": "<p>To convert a Lottie JSON to a GIF, simply upload your .json file to our free online converter. You can adjust the frame rate, compression quality, and choose whether to keep a transparent background. Once configured, click 'Convert to GIF' and download your file.</p>"
+    },
+    {
+      "question": "Can JSON be converted to GIF?",
+      "answer": "<p>Yes, but only specifically 'Lottie JSON' animation files. Standard data JSON files cannot be converted. If your JSON file contains animation data (created via Adobe After Effects or Bodymovin), our tool will easily convert it into a standard GIF image.</p>"
+    },
+    {
+      "question": "How to download GIFs from LottieFiles?",
+      "answer": "<p>If you found an animation on LottieFiles, you can download its source as a JSON file. Then, upload that JSON file directly into our converter here to generate and download a high-quality GIF version of it.</p>"
+    },
+    {
+      "question": "Is there a GIF converter that's free?",
+      "answer": "<p>Yes! Our Lottie JSON to GIF converter is 100% free to use. There are no hidden fees, no watermarks, and no software installations required. Everything processes securely within your own web browser.</p>"
+    },
+    {
+      "question": "What is a Lottie JSON?",
+      "answer": "<p>A Lottie JSON is a lightweight, vector-based animation file format created by Airbnb. It allows animations designed in software like Adobe After Effects to be easily rendered on the web and in mobile apps without losing quality or taking up large amounts of bandwidth.</p>"
+    }
+  ]
+}

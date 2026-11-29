@@ -1,0 +1,47 @@
+name: Deploy Tools to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy via SFTP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Sync files to Hostinger via SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_REMOTE_PATH: ${{ secrets.SFTP_REMOTE_PATH }}
+        run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USERNAME" ] || [ -z "$SFTP_PASSWORD" ] || [ -z "$SFTP_REMOTE_PATH" ]; then
+            echo "Skipping SFTP deploy: GitHub Secrets (SFTP_HOST, SFTP_PORT, SFTP_USERNAME, SFTP_PASSWORD, SFTP_REMOTE_PATH) not configured yet."
+            exit 0
+          fi
+          PORT="${SFTP_PORT:-65002}"
+          lftp -u "$SFTP_USERNAME","$SFTP_PASSWORD" -p "$PORT" sftp://"$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set net:timeout 30
+          mirror -R --verbose --no-perms \
+            --exclude-glob .git* \
+            --exclude-glob .github* \
+            --exclude-glob .vscode* \
+            --exclude-glob godmode/config.php \
+            --exclude-glob scratch* \
+            --exclude-glob *.md \
+            ./ "$SFTP_REMOTE_PATH"
+          bye
+          EOF
+

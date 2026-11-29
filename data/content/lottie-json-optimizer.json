@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Lottie JSON Optimizer — Compress & Minify Lottie Animations",
+    "description": "Free online Lottie JSON optimizer. Minify, compress, and reduce file sizes for your Lottie animations without losing visual quality. Fast, private, and runs entirely in your browser."
+  },
+  "page": {
+    "title": "Lottie JSON Optimizer",
+    "tagline": "Reduce Lottie animation file sizes by up to 80% without losing quality."
+  },
+  "content": "<h2>Why Optimize Lottie JSON Files?</h2><p>Lottie animations exported from After Effects, Jitter, or Figma often contain a huge amount of unnecessary data. This includes high-precision decimal numbers, editor metadata, layer names, and hidden layers. While these details are useful during the design process, they drastically increase the final <code>.json</code> file size, leading to slower load times on your website or app.</p><p>Our <strong>Lottie JSON Optimizer</strong> parses your animation file and intelligently strips out this bloated data. By rounding coordinate values and removing unnecessary keys, it can often compress the file size by 50% to 80% with zero visible impact on the animation quality.</p><h2>How to Use This Tool</h2><ol><li><strong>Upload your JSON:</strong> Drag and drop your Lottie <code>.json</code> file into the drop zone.</li><li><strong>Choose Optimization Settings:</strong> You can configure how aggressive the optimization should be (e.g., how many decimal places to keep). The default settings are safe for 99% of animations.</li><li><strong>Download:</strong> The tool will instantly process your file locally in your browser and provide a new, lightweight JSON file ready for production.</li></ol>",
+  "faqs": [
+    {
+      "q": "Will this reduce the quality of my animation?",
+      "a": "No, not visibly. Rounding precision from 8 decimal places down to 2 or 3 decimal places is mathematically safe for pixel rendering on screens. You will not notice any difference in smoothness or quality."
+    },
+    {
+      "q": "Are my animation files uploaded to a server?",
+      "a": "No. The entire optimization process happens securely and locally within your web browser. Your files never leave your device."
+    },
+    {
+      "q": "Can I still edit the optimized file in After Effects?",
+      "a": "The optimized file is meant for production/playback only. If you strip out layer names and editor metadata, importing it back into design tools may result in lost layer names. Always keep your original source files."
+    }
+  ]
+}

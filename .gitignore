@@ -1,0 +1,24 @@
+# Logs & temp files
+*.log
+robocopy_log.txt
+*.zip
+*.local
+scratch/
+rewrite_index.py
+main-site-source.html
+main-site-source-utf8.html
+test.php
+test-ads.php
+
+# Secrets & sensitive configs
+.vscode/*
+!.vscode/extensions.json
+.vscode/sftp.json
+godmode/config.php
+
+# OS / Editor files
+.idea
+.DS_Store
+Thumbs.db
+*.sw?
+

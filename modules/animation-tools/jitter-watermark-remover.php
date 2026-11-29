@@ -1,0 +1,160 @@
+<?php
+require_once __DIR__ . '/../../data/tools_registry.php';
+$toolSlug = 'jitter-watermark-remover';
+$content = getToolContent($toolSlug);
+$toolData = array_filter($tools, fn($t) => $t['id'] === $toolSlug);
+$toolData = !empty($toolData) ? array_values($toolData)[0] : null;
+
+$pageTitle = ($content['meta']['title'] ?? '') ?: 'Jitter Watermark Remover | Mukesh K Designs Tools';
+$isTool = true; 
+$toolName = $toolData['name'] ?? 'Jitter Watermark Remover';
+$moduleCss = 'jitter-watermark-remover';
+$breadcrumbs = [
+    ['name' => 'Home', 'url' => '/tools'],
+    ['name' => 'Animation Tools', 'url' => '/tools/animation-tools']
+];
+include 'common/header.php';
+?>
+<!-- Tool Header -->
+<div class="tool-header">
+  <h1><?= htmlspecialchars($toolName) ?></h1>
+  <p class="tool-tagline"><?= htmlspecialchars($content['page']['tagline'] ?? $toolData['description'] ?? 'Remove watermark from Jitter Lottie exports.') ?></p>
+</div>
+
+<main class="main-content" style="grid-area: main;">
+
+<!-- ===================== ROW 2: TOOL WORKING AREA (Live3D 2-Col Editor) ===================== -->
+<div class="tool-area editor-shell" id="tool-area">
+  <div class="editor-workspace">
+
+    <!-- Left Column: Before & After Preview Canvas -->
+    <section class="editor-preview-panel" aria-label="Before and After Preview">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Before &amp; After Preview</h2>
+        <span class="typepair-badge">Watermark Check</span>
+      </div>
+
+      <div class="editor-stage">
+        <!-- Empty State (Before Upload) -->
+        <div id="preview-empty-state" class="editor-empty-state">
+          <div class="editor-empty-cards">
+            <div class="editor-empty-tile">
+              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Before</span>
+              <div class="editor-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+              </div>
+              <span class="editor-empty-label">With Watermark</span>
+              <span class="editor-empty-sub">Shows your uploaded Jitter export with the watermark layer.</span>
+            </div>
+            <div class="editor-empty-tile">
+              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">After</span>
+              <div class="editor-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <span class="editor-empty-label">Cleaned Output</span>
+              <span class="editor-empty-sub">Instant watermark-free animation ready for download.</span>
+            </div>
+          </div>
+          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload your Jitter `scene.json` file on the right to automatically strip the watermark.</p>
+        </div>
+
+        <!-- Active Previews (Shown once processed) -->
+        <div id="preview-active-state" style="display: none;">
+          <div class="editor-preview-grid">
+            <div class="editor-preview-box">
+              <p class="editor-preview-box-label" style="color: var(--error);">Before (With Watermark)</p>
+              <div class="editor-preview-frame checkerboard-stage">
+                <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+              </div>
+            </div>
+            <div class="editor-preview-box">
+              <p class="editor-preview-box-label" style="color: var(--success);">After (Watermark Removed)</p>
+              <div class="editor-preview-frame checkerboard-stage">
+                <lottie-player id="lottie-after" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Upload & Info Panel -->
+    <section class="editor-controls-panel" aria-label="Upload Jitter JSON">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Upload &amp; Clean</h2>
+        <span class="typepair-badge">.JSON</span>
+      </div>
+
+      <div>
+        <span class="editor-section-label">1. Upload Jitter Export</span>
+        <div id="drop-zone" class="editor-dropzone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter `.json` export here — cleans automatically</p>
+          <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
+        </div>
+        <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
+      </div>
+
+      <div class="editor-settings-box">
+        <span class="editor-section-label">How It Works</span>
+        <ul style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: var(--subtext); margin: 0; padding: 0;">
+          <li>&bull; Detects Jitter watermark layers and metadata automatically.</li>
+          <li>&bull; Preserves 100% of vector keyframes, timing, and assets.</li>
+          <li>&bull; Runs completely locally in your browser &mdash; zero server upload.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== ROW 3 PART 1: RESULTS (Full-width Horizontal Card) ===== -->
+  <div class="palette-results" id="success-results" style="display: none;">
+    <div class="preview-card">
+      <div class="row3-results-header">
+        <div>
+          <span class="typepair-badge" style="margin-bottom: 0.5rem; color: var(--success);">Cleaned</span>
+          <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--text-color);">Watermark Successfully Removed</h2>
+          <p id="stats-msg" style="color: var(--subtext); font-size: 0.95rem; margin: 0;">Your cleaned animation is ready to download.</p>
+        </div>
+        <div class="download-actions">
+          <button type="button" id="download-btn" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download Cleaned JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="row3-results-stats">
+        <div class="row3-stat-tile">
+          <div class="row3-stat-label">Cleaned File Size</div>
+          <div id="size-original" class="row3-stat-value">0 KB</div>
+        </div>
+      </div>
+
+      <div class="row3-next-steps">
+        <div>
+          <h3 style="font-size: 1rem; margin: 0 0 0.2rem; font-weight: 700; color: var(--text-color);">What's Next?</h3>
+          <p style="font-size: 0.85rem; color: var(--subtext); margin: 0;">Take your watermark-free animation straight to our converter or optimizer.</p>
+        </div>
+        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+          <button type="button" id="convert-to-mp4-btn" class="btn btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            Convert to MP4
+          </button>
+          <button type="button" id="optimize-json-btn" class="btn btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Optimize JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<?php include __DIR__ . '/../../common/tool-content.php'; ?>
+
+<script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
+<script src="/tools/js/tools/jitter-watermark-remover.js?v=6"></script>
+</main>
+<?php include 'common/bottom.php'; ?>
