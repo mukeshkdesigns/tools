@@ -1,8 +1,8 @@
 # Mukesh K Designs Tools — Git & Deployment Guide
 
-Ye project ab **Git** ke saath setup ho chuka hai (jaise `Blogs` aur `TypePair`).
+Ye project ab **Git** aur **GitHub Actions FTP Auto-Deploy** (bilkul `Blogs` repo jaisa) ke saath setup hai.
 
-## Daily Push Workflow (Easy Way)
+## Daily Push Workflow
 Jab bhi aap code edit karein:
 
 ```powershell
@@ -11,27 +11,18 @@ git commit -m "Describe your change"
 git push
 ```
 
-## One-Time GitHub Repo Connect (Agar `tools` repo abhi GitHub par nahi bana hai)
-1. GitHub (`mukeshkdesigns`) par naya **Private/Public** repository banayein: `tools` (without README/gitignore).
-2. Local mein remote already set hai (`https://github.com/mukeshkdesigns/tools.git`), bas pehli baar push karein:
-   ```powershell
-   git push -u origin main
-   ```
+## One-Time Setup: Hostinger FTP + GitHub Secrets
 
-## Auto-Deploy to Hostinger (2 Options — Jo Aapko Easy Lage)
+### 1. Hostinger FTP Account Banayein
+Hostinger hPanel → **Files → FTP Accounts** mein jaayein:
+- **Directory:** `/public_html/tools`
+- **Username:** `tools` *(isse `u618419579.tools` ban jayega, bilkul `u618419579.blogs` jaisa)*
+- **Password:** strong password set karein aur **Create** dabayein.
 
-### Option A: Hostinger Git Auto-Deploy (Bilkul `TypePair` jaisa)
-1. Hostinger hPanel → **Git** section mein jaayein.
-2. Repository: `https://github.com/mukeshkdesigns/tools.git`, Branch: `main`, Directory: `public_html/tools`.
-3. Auto-Deployment Webhook ON karein. Har `git push` par site live update ho jayegi.
+### 2. GitHub Repo mein 3 Secrets Add Karein
+`https://github.com/mukeshkdesigns/tools/settings/secrets/actions` par jaake **New repository secret** se ye 3 secrets add karein:
+- `FTP_SERVER` → `ftp.mukeshkdesigns.com`
+- `FTP_USERNAME` → `u618419579.tools`
+- `FTP_PASSWORD` → *(jo password aapne upar step 1 mein banaya)*
 
-### Option B: GitHub Actions SFTP Auto-Deploy (Bilkul `Blogs` jaisa)
-`.github/workflows/deploy.yml` already added hai. GitHub Repo → **Settings → Secrets and variables → Actions** mein ye 5 secrets add karein:
-- `SFTP_HOST`: `93.127.208.193`
-- `SFTP_PORT`: `65002`
-- `SFTP_USERNAME`: `u219095301`
-- `SFTP_PASSWORD`: *(apna `.vscode/sftp.json` wala SFTP password)*
-- `SFTP_REMOTE_PATH`: `/home/u219095301/domains/mukeshkdesigns.com/public_html/tools`
-
-*(Note: `.vscode/sftp.json` aur `godmode/config.php` ko `.gitignore` mein rakha gaya hai taaki passwords GitHub par kabhi push na hon.)*
-
+*(Note: `.vscode/sftp.json` aur `godmode/config.php` ko `.gitignore` aur FTP exclude list mein rakha gaya hai taaki passwords GitHub par push na hon aur server ka `godmode/config.php` safe rahe.)*

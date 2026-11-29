@@ -8,40 +8,42 @@ on:
 
 jobs:
   deploy:
-    name: Deploy via SFTP
+    name: Deploy to Hostinger via FTP
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
-
-      - name: Sync files to Hostinger via SFTP
+      - name: Check FTP Secrets
+        id: check_secrets
         env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_PORT: ${{ secrets.SFTP_PORT }}
-          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          SFTP_REMOTE_PATH: ${{ secrets.SFTP_REMOTE_PATH }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USERNAME" ] || [ -z "$SFTP_PASSWORD" ] || [ -z "$SFTP_REMOTE_PATH" ]; then
-            echo "Skipping SFTP deploy: GitHub Secrets (SFTP_HOST, SFTP_PORT, SFTP_USERNAME, SFTP_PASSWORD, SFTP_REMOTE_PATH) not configured yet."
-            exit 0
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "ready=false" >> $GITHUB_OUTPUT
+            echo "Skipping FTP deploy: Add FTP_SERVER, FTP_USERNAME, FTP_PASSWORD in GitHub Secrets first."
+          else
+            echo "ready=true" >> $GITHUB_OUTPUT
           fi
-          PORT="${SFTP_PORT:-65002}"
-          lftp -u "$SFTP_USERNAME","$SFTP_PASSWORD" -p "$PORT" sftp://"$SFTP_HOST" <<EOF
-          set sftp:auto-confirm yes
-          set net:timeout 30
-          mirror -R --verbose --no-perms \
-            --exclude-glob .git* \
-            --exclude-glob .github* \
-            --exclude-glob .vscode* \
-            --exclude-glob godmode/config.php \
-            --exclude-glob scratch* \
-            --exclude-glob *.md \
-            ./ "$SFTP_REMOTE_PATH"
-          bye
-          EOF
 
+      - name: Deploy to Hostinger via FTP
+        if: steps.check_secrets.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ./
+          local-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.vscode/**
+            godmode/config.php
+            scratch/**
+            *.md
