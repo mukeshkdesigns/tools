@@ -144,7 +144,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
       $cssFilePath = __DIR__ . '/../assets/css/module/' . $moduleCss . '.css';
       if (file_exists($cssFilePath)) {
   ?>
-    <link rel="stylesheet" href="/tools/assets/css/module/<?= htmlspecialchars($moduleCss) ?>.css?v=4.0">
+    <link rel="stylesheet" href="/tools/assets/css/module/<?= htmlspecialchars($moduleCss) ?>.css?v=4.1">
   <?php 
       }
   } 

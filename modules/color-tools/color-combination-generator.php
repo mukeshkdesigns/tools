@@ -23,62 +23,73 @@ include 'common/header.php';
 
 <main class="main-content" style="grid-area: main;">
 
-<!-- ===================== TOOL WORKING AREA ===================== -->
-<div class="tool-area" id="tool-area">
-  <div class="tool-controls-grid">
-    <!-- Left: Base Color -->
-    <div class="control-card">
-      <h2 class="tool-section-title" style="margin-top:0;">Base Color</h2>
-      
-      <div class="color-picker-wrapper">
-        <input type="color" id="base-color-picker" value="#6366f1" aria-label="Base color picker">
-        <div class="color-picker-text">
-          <strong>Pick Color</strong> — Use the picker or enter HEX below
+<!-- ===================== ROW 2: TOOL WORKING AREA (Left: Controls, Right: Live Palette) ===================== -->
+<div class="tool-area editor-shell" id="tool-area">
+  <div class="editor-workspace">
+
+    <!-- Left Column: Color & Harmony Controls -->
+    <section class="editor-controls-panel" aria-label="Color and Harmony Controls">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Color Controls</h2>
+        <span class="typepair-badge">Color Theory</span>
+      </div>
+
+      <!-- Base Color -->
+      <div class="editor-settings-box">
+        <span class="editor-section-label">1. Base Color</span>
+        <div class="color-picker-wrapper">
+          <input type="color" id="base-color-picker" value="#6366f1" aria-label="Base color picker">
+          <div class="color-picker-text">
+            <strong>Pick Color</strong> &mdash; Use the picker or enter HEX below
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="base-hex-input">HEX Code</label>
+          <input type="text" id="base-hex-input" value="#6366F1" placeholder="#FF5733" maxlength="7" autocomplete="off">
         </div>
       </div>
 
-      <div class="input-group">
-        <label for="base-hex-input">HEX Code</label>
-        <input type="text" id="base-hex-input" value="#6366F1" placeholder="#FF5733" maxlength="7" autocomplete="off">
+      <!-- Harmony Settings -->
+      <div class="editor-settings-box">
+        <span class="editor-section-label">2. Harmony Mode</span>
+        <div class="input-group">
+          <label for="harmony-select">Select Harmony Rule</label>
+          <select id="harmony-select" style="cursor: pointer;">
+            <option value="analogous">Analogous (Adjacent Colors)</option>
+            <option value="complementary">Complementary (Opposite Colors)</option>
+            <option value="triadic">Triadic (120 Degree Spacing)</option>
+            <option value="split-complementary">Split-Complementary</option>
+            <option value="monochromatic">Monochromatic (Shades &amp; Tints)</option>
+            <option value="tetradic">Tetradic (Square/Double Comp.)</option>
+          </select>
+          <p id="harmony-desc" style="font-size: var(--text-xs); color: var(--subtext); margin-top: var(--space-3); margin-bottom: 0; line-height: 1.5;">
+            Analogous colors are next to each other on the color wheel. They create serene and comfortable designs.
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Right: Harmony Settings -->
-    <div class="control-card">
-      <h2 class="tool-section-title" style="margin-top:0;">Harmony Mode</h2>
-      
-      <div class="input-group">
-        <label for="harmony-select">Select Harmony Rule</label>
-        <select id="harmony-select" style="width: 100%; padding: var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--card-bg); font-family: var(--font-body); font-size: var(--text-sm); cursor: pointer;">
-          <option value="analogous">Analogous (Adjacent Colors)</option>
-          <option value="complementary">Complementary (Opposite Colors)</option>
-          <option value="triadic">Triadic (120 Degree Spacing)</option>
-          <option value="split-complementary">Split-Complementary</option>
-          <option value="monochromatic">Monochromatic (Shades & Tints)</option>
-          <option value="tetradic">Tetradic (Square/Double Comp.)</option>
-        </select>
-        <p id="harmony-desc" style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-3); line-height: 1.5;">
-          Analogous colors are next to each other on the color wheel. They create serene and comfortable designs.
-        </p>
+    <!-- Right Column: Live Palette Preview -->
+    <section class="editor-preview-panel" aria-label="Color Palette Preview">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Color Palette</h2>
+        <span class="typepair-badge">Live Preview</span>
       </div>
-    </div>
-  </div>
 
-  <!-- ===== RESULTS: PALETTE GRID ===== -->
-  <div class="palette-results">
-    <h2 class="tool-section-title">Color Palette</h2>
-    <div class="palette-grid" id="palette-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4);">
-      <!-- Dynamically generated by JS -->
-    </div>
+      <div class="editor-stage" style="justify-content: flex-start;">
+        <div class="palette-grid" id="palette-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); width: 100%;">
+          <!-- Dynamically generated by JS -->
+        </div>
+      </div>
+    </section>
+
   </div>
 </div>
 
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
-
-
-
-<script src="js/color-names-db.js"></script>
-<script src="js/tools/color-combination-generator.js"></script>
+<script src="/tools/js/color-names-db.js"></script>
+<script src="/tools/js/tools/color-combination-generator.js"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
