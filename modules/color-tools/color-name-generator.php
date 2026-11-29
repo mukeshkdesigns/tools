@@ -23,23 +23,34 @@ include 'common/header.php';
 
 <main class="main-content" style="grid-area: main;">
 
-      <!-- ===================== TOOL WORKING AREA ===================== -->
-      <div class="tool-area" id="tool-area">
-        <h2 class="tool-section-title">Enter a Color</h2>
+<!-- ===================== ROW 2: TOOL WORKING AREA (Left: Color Input, Right: Live Preview) ===================== -->
+<div class="tool-area editor-shell" id="tool-area">
+  <div class="editor-workspace">
 
-        <!-- Color Picker -->
-        <div class="color-picker-wrapper">
+    <!-- Left Column: Color Inputs -->
+    <section class="editor-controls-panel" aria-label="Color Input Controls">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Enter a Color</h2>
+        <span class="typepair-badge">HEX / RGB / CMYK</span>
+      </div>
+
+      <div class="editor-settings-box">
+        <span class="editor-section-label">1. Quick Pick</span>
+        <div class="color-picker-wrapper" style="margin-bottom: 0;">
           <input type="color" id="color-picker" value="#6366f1" aria-label="Visual color picker">
           <div class="color-picker-text">
-            <strong>Quick Pick</strong> — Click the swatch to visually select any color
+            <strong>Quick Pick</strong> &mdash; Click the swatch to visually select any color
           </div>
         </div>
+      </div>
 
+      <div class="editor-settings-box">
+        <span class="editor-section-label">2. Color Code</span>
         <!-- Input Mode Tabs -->
         <div class="color-input-tabs">
-          <button class="color-tab active" data-target="panel-hex">HEX</button>
-          <button class="color-tab" data-target="panel-rgb">RGB</button>
-          <button class="color-tab" data-target="panel-cmyk">CMYK</button>
+          <button type="button" class="color-tab active" data-target="panel-hex">HEX</button>
+          <button type="button" class="color-tab" data-target="panel-rgb">RGB</button>
+          <button type="button" class="color-tab" data-target="panel-cmyk">CMYK</button>
         </div>
 
         <!-- HEX Panel -->
@@ -54,7 +65,7 @@ include 'common/header.php';
         <!-- RGB Panel -->
         <div class="color-input-panel" id="panel-rgb">
           <div class="input-group">
-            <label>RGB Values (0–255)</label>
+            <label>RGB Values (0&ndash;255)</label>
             <div class="input-row">
               <div>
                 <input type="number" id="rgb-r" min="0" max="255" value="99" placeholder="R">
@@ -75,7 +86,7 @@ include 'common/header.php';
         <!-- CMYK Panel -->
         <div class="color-input-panel" id="panel-cmyk">
           <div class="input-group">
-            <label>CMYK Values (0–100%)</label>
+            <label>CMYK Values (0&ndash;100%)</label>
             <div class="input-row">
               <div>
                 <input type="number" id="cmyk-c" min="0" max="100" value="59" placeholder="C">
@@ -96,8 +107,17 @@ include 'common/header.php';
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- ===== RESULTS ===== -->
+    <!-- Right Column: Live Swatch & Color Values -->
+    <section class="editor-preview-panel" aria-label="Color Name Preview">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Color Match</h2>
+        <span class="typepair-badge">Live Preview</span>
+      </div>
+
+      <div class="editor-stage" style="justify-content: flex-start;">
         <div class="color-result" id="color-result">
           <!-- Color Preview -->
           <div class="color-preview-card">
@@ -106,7 +126,7 @@ include 'common/header.php';
             </div>
             <div class="color-name-display">
               <h2 id="color-name">Vivid Violet</h2>
-              <span class="match-info" id="match-info">≈ Closest match</span>
+              <span class="match-info" id="match-info">&approx; Closest match</span>
             </div>
           </div>
 
@@ -134,23 +154,25 @@ include 'common/header.php';
             </div>
           </div>
         </div>
-
-        <!-- Color Facts -->
-        <div class="color-facts" id="color-facts">
-          <div class="color-facts-header">
-            About This Color
-          </div>
-          <div class="color-facts-body" id="color-facts-content">
-            <!-- Dynamically populated by JS -->
-          </div>
-        </div>
       </div>
+    </section>
+
+  </div>
+
+  <!-- ===== ROW 3 PART 1: COLOR FACTS (Full-width Horizontal Card) ===== -->
+  <div class="color-facts" id="color-facts">
+    <div class="color-facts-header">
+      About This Color
+    </div>
+    <div class="color-facts-body" id="color-facts-content">
+      <!-- Dynamically populated by JS -->
+    </div>
+  </div>
+</div>
 
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
-
-      
-  <script src="js/color-names-db.js"></script>
-  <script src="js/tools/color-name-generator.js"></script>
+<script src="/tools/js/color-names-db.js"></script>
+<script src="/tools/js/tools/color-name-generator.js"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

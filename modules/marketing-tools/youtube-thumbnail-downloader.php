@@ -23,48 +23,82 @@ include 'common/header.php';
 
 <main class="main-content" style="grid-area: main;">
 
-<!-- ===================== TOOL WORKING AREA ===================== -->
-<div class="tool-area" id="tool-area">
-  <div class="tool-controls-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto;">
-    <!-- YouTube Link Input -->
-    <div class="control-card">
-      <h2 class="tool-section-title" style="margin-top:0;">YouTube Video URL</h2>
-      
-      <div class="input-group">
-        <label for="yt-url-input">Enter Video Link (e.g., https://www.youtube.com/watch?v=...)</label>
-        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center;">
-          <input type="url" id="yt-url-input" placeholder="Paste YouTube link here..." autocomplete="off" style="flex: 1; min-width: 250px; padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border-color); font-family: var(--font-body); font-size: var(--text-base);">
-          <button id="fetch-btn" class="btn btn-primary" style="margin: 0 auto; min-width: 180px; padding: var(--space-3) var(--space-6); white-space: nowrap; background: var(--accent);">Get Thumbnail</button>
-        </div>
-        <p id="error-msg" style="color: #ef4444; font-size: var(--text-sm); margin-top: var(--space-2); display: none;">Invalid YouTube URL. Please try again.</p>
-      </div>
-    </div>
-  </div>
+<!-- ===================== ROW 2: TOOL WORKING AREA (Left: URL Input, Right: Thumbnail Preview) ===================== -->
+<div class="tool-area editor-shell" id="tool-area">
+  <div class="editor-workspace">
 
-  <!-- ===== RESULTS: THUMBNAIL PREVIEW ===== -->
-  <div class="palette-results" id="thumbnail-results" style="display: none; max-width: 800px; margin: var(--space-8) auto 0;">
-    <h2 class="tool-section-title">Thumbnail Preview</h2>
-    
-    <div class="preview-card" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center;">
-      <div class="image-wrapper" style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: var(--space-6); background: var(--border-light); position: relative; padding-bottom: 56.25%;">
-        <img id="thumbnail-img" src="" alt="YouTube Thumbnail Preview" width="1280" height="720" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;">
+    <!-- Left Column: YouTube URL Input -->
+    <section class="editor-controls-panel" aria-label="YouTube Video URL">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">YouTube Video URL</h2>
+        <span class="typepair-badge">HD 1280&times;720</span>
       </div>
-      
-      <div class="download-actions" style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
-        <a id="download-btn-hd" href="#" download="youtube-thumbnail-hd.jpg" target="_blank" class="btn btn-primary" style="background: var(--accent);">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download HD (1280x720)
-        </a>
+
+      <div class="editor-settings-box">
+        <span class="editor-section-label">1. Paste Video Link</span>
+        <div class="input-group">
+          <label for="yt-url-input">Video URL (watch, youtu.be, or shorts)</label>
+          <input type="url" id="yt-url-input" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+          <span class="input-hint">Paste any public YouTube link &mdash; previews automatically.</span>
+        </div>
+        <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); margin-bottom: 0; display: none;">Invalid YouTube URL. Please try again.</p>
       </div>
-    </div>
+
+      <div class="editor-settings-box">
+        <span class="editor-section-label">Supported Formats</span>
+        <ul style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.84rem; color: var(--subtext); margin: 0; padding: 0;">
+          <li>&bull; Standard: youtube.com/watch?v=VIDEO_ID</li>
+          <li>&bull; Short link: youtu.be/VIDEO_ID</li>
+          <li>&bull; YouTube Shorts: youtube.com/shorts/VIDEO_ID</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: auto;">
+        <button type="button" id="fetch-btn" class="btn btn-primary btn-full">Get Thumbnail</button>
+      </div>
+    </section>
+
+    <!-- Right Column: Thumbnail Preview Canvas -->
+    <section class="editor-preview-panel" aria-label="Thumbnail Preview">
+      <div class="editor-panel-header">
+        <h2 class="editor-panel-title">Thumbnail Preview</h2>
+        <span class="typepair-badge">16:9 HD</span>
+      </div>
+
+      <div class="editor-stage">
+        <!-- Empty State (Shown before URL fetch) -->
+        <div id="preview-empty-state" class="editor-empty-state">
+          <div class="editor-empty-tile single">
+            <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Preview</span>
+            <div class="editor-empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>
+            </div>
+            <span class="editor-empty-label">HD Thumbnail Stage</span>
+            <span class="editor-empty-sub">Paste a YouTube video link on the left panel to preview and download the full-resolution thumbnail.</span>
+          </div>
+        </div>
+
+        <!-- Active Thumbnail Result -->
+        <div class="palette-results" id="thumbnail-results" style="display: none; margin-top: 0 !important;">
+          <div class="image-wrapper" style="border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-5); background: var(--card-bg); border: 1px solid var(--card-border); position: relative; padding-bottom: 56.25%;">
+            <img id="thumbnail-img" src="" alt="YouTube Thumbnail Preview" width="1280" height="720" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;">
+          </div>
+
+          <div class="download-actions" style="display: flex; justify-content: center;">
+            <a id="download-btn-hd" href="#" download="youtube-thumbnail-hd.jpg" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download HD (1280&times;720)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 </div>
 
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
-
-
-
-<script src="js/tools/youtube-thumbnail-downloader.js"></script>
+<script src="/tools/js/tools/youtube-thumbnail-downloader.js?v=4.1"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

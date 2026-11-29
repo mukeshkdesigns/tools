@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function fetchThumbnail() {
+    const emptyState = document.getElementById('preview-empty-state');
     const url = urlInput.value.trim();
     if (!url) {
       showError('Please enter a YouTube video URL.');
@@ -35,23 +36,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Set image source
     thumbnailImg.src = thumbUrl;
     
-    // For download, we unfortunately can't force cross-origin download directly via 'a download' 
-    // without a backend proxy, but we can open it in a new tab or attempt to fetch as blob if CORS allows.
-    // YouTube img server doesn't send CORS headers, so standard 'download' attribute doesn't work directly 
-    // (it opens in new tab). That is standard for client-side YT thumbnail downloaders.
     downloadBtn.href = thumbUrl;
     
     // Show results
+    if (emptyState) emptyState.style.display = 'none';
     resultsArea.style.display = 'block';
-    
-    // Scroll to results
-    resultsArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function showError(msg) {
+    const emptyState = document.getElementById('preview-empty-state');
     errorMsg.textContent = msg;
     errorMsg.style.display = 'block';
     resultsArea.style.display = 'none';
+    if (emptyState) emptyState.style.display = 'flex';
   }
 
   // Event Listeners
