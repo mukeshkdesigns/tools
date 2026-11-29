@@ -43,20 +43,17 @@ $recentTools = getRecentlyAdded($tools, 5);
         </div>
       </section>
 
-      <!-- Horizontal Ad Slot -->
+      <!-- Transparent Freely Rendered Ad Slot -->
       <div class="bottom-ad-row" style="margin-bottom: var(--space-10);">
-        <span class="ad-slot-label">Advertisement</span>
-        <div style="min-height: 120px; overflow: hidden; display: block; width: 100%; text-align: center;">
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-5727264568055843"
-               data-ad-slot="8900292214"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-5727264568055843"
+             data-ad-slot="8900292214"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
       </div>
 
       <!-- Tools Grids — one section per category -->

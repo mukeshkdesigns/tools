@@ -3,20 +3,17 @@ $bottomRowRendered = true;
 ?>
 <!-- ============ ROW 3: BOTTOM ADS & RELATED TOOLS (Horizontal, Non-Sidebar) ============ -->
 <section class="row3-bottom-wrap" aria-label="Sponsored and Related Tools">
-  <!-- Horizontal Ad Slot -->
+  <!-- Transparent Freely Rendered Ad Slot -->
   <div class="bottom-ad-row">
-    <span class="ad-slot-label">Advertisement</span>
-    <div style="display: block; width: 100%; text-align: center; min-height: 90px;">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-5727264568055843"
-           data-ad-slot="6745908570"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5727264568055843"
+         data-ad-slot="6745908570"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
   </div>
 
   <!-- Related Tools Horizontal Grid -->

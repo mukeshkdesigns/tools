@@ -69,6 +69,19 @@ function initSidebarToggle() {
   if (hamburger) hamburger.addEventListener('click', toggleSidebar);
   if (collapseBtn) collapseBtn.addEventListener('click', toggleSidebar);
 
+  // Clicking search icon while collapsed expands sidebar and focuses search input
+  const searchTrigger = document.getElementById('sidebar-search-trigger');
+  const searchInput = document.getElementById('sidebar-search');
+  if (searchTrigger && searchInput) {
+    searchTrigger.addEventListener('click', () => {
+      if (window.innerWidth > 1024 && wrapper.classList.contains('sidebar-collapsed')) {
+        wrapper.classList.remove('sidebar-collapsed');
+        try { localStorage.setItem('sidebar-collapsed', 'false'); } catch (e) {}
+        setTimeout(() => searchInput.focus(), 180);
+      }
+    });
+  }
+
   const closeBtn = document.getElementById('sidebar-close-btn');
   if (closeBtn) {
     closeBtn.addEventListener('click', () => {

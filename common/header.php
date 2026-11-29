@@ -136,7 +136,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
   </script>
 
   <!-- Common CSS Styles (Combined to fix Render Blocking & LCP) -->
-  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=4.1">
+  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=4.2">
 
   <!-- Dynamic Module CSS -->
   <?php 
@@ -151,7 +151,16 @@ if ($currentPath === '' || $currentPath === '/tools') {
   ?>
 </head>
 <body>
-  <div class="<?= $wrapperClass ?>">
+  <div class="<?= $wrapperClass ?>" id="page-wrapper">
+    <script>
+      (function() {
+        try {
+          if (window.innerWidth > 1024 && localStorage.getItem('sidebar-collapsed') === 'true') {
+            document.getElementById('page-wrapper').classList.add('sidebar-collapsed');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <?php include __DIR__ . '/sidebar.php'; ?>
 
     <!-- ============ HEADER (ROW 1) ============ -->
