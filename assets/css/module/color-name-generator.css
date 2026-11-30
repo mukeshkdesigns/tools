@@ -276,4 +276,39 @@
   color: var(--text-secondary);
 }
 
+@media (max-width: 768px) {
+  .color-swatch {
+    height: 132px;
+  }
+
+  .color-name-display {
+    padding: var(--space-4);
+  }
+
+  .color-name-display h2 {
+    font-size: var(--text-xl);
+  }
+
+  .color-value-item {
+    padding: var(--space-3) 3.4rem var(--space-3) var(--space-4);
+  }
+
+  .color-value-copy {
+    opacity: 0.9;
+    top: 50%;
+    transform: translateY(-50%);
+    right: var(--space-3);
+  }
+
+  .color-facts-header,
+  .color-facts-body {
+    padding: var(--space-4);
+  }
+
+  .color-tab {
+    padding: var(--space-2);
+    font-size: var(--text-xs);
+  }
+}
+
 

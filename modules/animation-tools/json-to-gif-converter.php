@@ -55,9 +55,9 @@ include 'common/header.php';
           <div style="margin-bottom: var(--space-4);">
             <span class="editor-section-label">Quality Preset</span>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <button type="button" class="preset-btn btn-outline" data-preset="fast" style="flex: 1; padding: 0.5rem; font-size: 0.85rem;">Fast</button>
-              <button type="button" class="preset-btn btn-primary" data-preset="balanced" style="flex: 1; padding: 0.5rem; font-size: 0.85rem;">Balanced</button>
-              <button type="button" class="preset-btn btn-outline" data-preset="premium" style="flex: 1; padding: 0.5rem; font-size: 0.85rem;">Premium</button>
+              <button type="button" class="preset-btn btn-outline" data-preset="fast" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Fast</button>
+              <button type="button" class="preset-btn btn-primary" data-preset="balanced" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Balanced</button>
+              <button type="button" class="preset-btn btn-outline" data-preset="premium" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Premium</button>
             </div>
             <p id="preset-hint" style="font-size: 0.8rem; color: var(--subtext); margin-top: 0.6rem; margin-bottom: 0; display: flex; align-items: center; gap: 6px;">Best balance of quality and speed</p>
           </div>
@@ -67,7 +67,7 @@ include 'common/header.php';
           </div>
 
           <div id="advanced-settings-container" style="display: none; padding-top: 0.75rem; border-top: 1px dashed var(--card-border); margin-bottom: 1rem;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="gif-advanced-grid">
               <div>
                 <label for="gif-fps" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--subtext);">Frame Rate</label>
                 <select id="gif-fps" style="padding: 0.5rem; font-size: 0.85rem;">

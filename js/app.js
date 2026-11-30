@@ -52,12 +52,22 @@ function initSidebarToggle() {
 
   if (!wrapper || !sidebar) return;
 
+  function closeMobileSidebar() {
+    sidebar.classList.remove('open');
+    if (overlay) overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
   function toggleSidebar() {
     const isMobile = window.innerWidth <= 1024;
     if (isMobile) {
-      sidebar.classList.toggle('open');
-      if (overlay) overlay.classList.toggle('active');
-      document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+      if (sidebar.classList.contains('open')) {
+        closeMobileSidebar();
+      } else {
+        sidebar.classList.add('open');
+        if (overlay) overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
     } else {
       wrapper.classList.toggle('sidebar-collapsed');
       try {
@@ -84,20 +94,36 @@ function initSidebarToggle() {
 
   const closeBtn = document.getElementById('sidebar-close-btn');
   if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      sidebar.classList.remove('open');
-      if (overlay) overlay.classList.remove('active');
-      document.body.style.overflow = '';
-    });
+    closeBtn.addEventListener('click', closeMobileSidebar);
   }
 
   if (overlay) {
-    overlay.addEventListener('click', () => {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('active');
-      document.body.style.overflow = '';
-    });
+    overlay.addEventListener('click', closeMobileSidebar);
   }
+
+  sidebar.querySelectorAll('.nav-tool-link, .sidebar-home-link, .nav-category-title').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 1024 && link.getAttribute('href') !== '#') {
+        closeMobileSidebar();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+      closeMobileSidebar();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && sidebar.classList.contains('open')) {
+      closeMobileSidebar();
+    }
+  });
+
+  window.addEventListener('pageshow', () => {
+    closeMobileSidebar();
+  });
 }
 
 /* ---- Sidebar Search Filter ---- */
