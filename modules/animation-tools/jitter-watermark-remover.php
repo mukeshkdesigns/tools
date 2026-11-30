@@ -77,7 +77,7 @@ include 'common/header.php';
           <span class="editor-section-label" style="margin-bottom: 0; color: var(--error);">Before (With Watermark)</span>
           <span class="typepair-badge">Original</span>
         </div>
-        <div class="editor-preview-frame checkerboard-stage" style="height: 200px; min-height: 200px;">
+        <div class="editor-preview-frame checkerboard-stage before-compact">
           <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
         </div>
       </div>

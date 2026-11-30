@@ -191,12 +191,6 @@ document.addEventListener('DOMContentLoaded', () => {
             scaledH = Math.round(scaledH * ratio);
         }
         
-        // Fix preview container aspect ratio so it matches the animation exactly
-        const previewContainer = document.getElementById('preview-container');
-        if (previewContainer) {
-            previewContainer.style.aspectRatio = `${scaledW} / ${scaledH}`;
-        }
-        
         // Store the scaled dimensions on currentJsonData for encoding
         currentJsonData._renderW = scaledW;
         currentJsonData._renderH = scaledH;

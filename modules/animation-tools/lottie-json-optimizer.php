@@ -124,14 +124,14 @@ include 'common/header.php';
             <div class="editor-preview-box">
               <p class="editor-preview-box-label">Original</p>
               <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-original" autoplay loop mode="normal" style="max-width: 100%; max-height: 230px;"></lottie-player>
+                <lottie-player id="lottie-original" autoplay loop mode="normal" style="width: 100%; height: 100%;"></lottie-player>
               </div>
             </div>
             <!-- After -->
             <div id="optimized-preview-container" class="editor-preview-box" style="opacity: 0.4; pointer-events: none; transition: opacity 0.3s;">
               <p class="editor-preview-box-label">Optimized <span id="preview-sync-status" style="color: var(--success); margin-left: 4px;"></span></p>
               <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-optimized" autoplay loop mode="normal" style="max-width: 100%; max-height: 230px;"></lottie-player>
+                <lottie-player id="lottie-optimized" autoplay loop mode="normal" style="width: 100%; height: 100%;"></lottie-player>
               </div>
             </div>
           </div>

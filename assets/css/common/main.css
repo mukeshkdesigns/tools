@@ -1130,14 +1130,26 @@ ul, ol {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 250px;
-  height: 250px;
+  width: 100%;
+  min-height: 240px;
+  height: clamp(240px, 34vh, 340px);
   overflow: hidden;
 }
 
+.editor-preview-frame lottie-player {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.editor-preview-frame.before-compact {
+  min-height: 190px;
+  height: clamp(190px, 25vh, 240px);
+}
+
 .editor-preview-frame.mp4-stage {
-  height: 320px;
-  min-height: 320px;
+  min-height: 280px;
+  height: clamp(280px, 44vh, 440px);
 }
 
 /* Dropzone inside Controls Panel */
@@ -2444,8 +2456,13 @@ textarea {
 
   .editor-preview-frame,
   .editor-preview-frame.mp4-stage {
-    height: 210px;
+    height: clamp(210px, 34vh, 280px);
     min-height: 210px;
+  }
+
+  .editor-preview-frame.before-compact {
+    height: 180px;
+    min-height: 180px;
   }
 
   input[type="text"],

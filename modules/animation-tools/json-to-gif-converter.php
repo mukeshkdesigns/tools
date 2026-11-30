@@ -137,7 +137,7 @@ include 'common/header.php';
 
         <!-- Active Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%;">
-          <div id="preview-container" class="checkerboard-stage" style="margin: 0 auto; width: 100%; max-width: 420px; max-height: 360px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--card-border);">
+          <div id="preview-container" class="editor-preview-frame checkerboard-stage mp4-stage">
             <lottie-player id="lottie-preview" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
           </div>
         </div>
@@ -159,6 +159,6 @@ include 'common/header.php';
 <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
 
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-gif-converter.js?v=8"></script>
+<script src="/tools/js/tools/json-to-gif-converter.js?v=9"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
