@@ -30,31 +30,61 @@ include 'common/header.php';
 <div class="tool-area editor-shell" id="tool-area">
   <div class="editor-workspace">
 
-    <!-- Left Column: Upload & Info Panel -->
+    <!-- Left Column: Upload & File Details Panel -->
     <section class="editor-controls-panel" aria-label="Upload Jitter JSON">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Upload &amp; Clean</h2>
         <span class="typepair-badge">.JSON</span>
       </div>
 
-      <div>
+      <div id="upload-wrapper" class="jitter-upload-wrap">
         <span class="editor-section-label">1. Upload Jitter Export</span>
-        <div id="drop-zone" class="editor-dropzone">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here &mdash; cleans automatically</p>
+        <div id="drop-zone" class="editor-dropzone is-stretch">
+          <div id="drop-zone-default">
+            <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here &mdash; cleans automatically</p>
+          </div>
+          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.65rem; text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div>
+              <strong style="display: block; font-size: 0.9rem; color: var(--text-color);">File Loaded &amp; Cleaned</strong>
+              <span style="display: block; font-size: 0.78rem; color: var(--subtext);">Click or drop another .json file to replace</span>
+            </div>
+          </div>
           <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
         </div>
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
       </div>
 
-      <div class="editor-settings-box">
-        <span class="editor-section-label">How It Works</span>
-        <ul style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: var(--subtext); margin: 0; padding: 0;">
-          <li>&bull; Detects Jitter watermark layers and metadata automatically.</li>
-          <li>&bull; Preserves 100% of vector keyframes, timing, and assets.</li>
-          <li>&bull; Runs completely locally in your browser &mdash; zero server upload.</li>
-        </ul>
+      <!-- File Details (Shown after upload) -->
+      <div id="file-details-card" class="editor-settings-box" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+          <span class="editor-section-label" style="margin-bottom: 0;">File Details</span>
+          <span class="typepair-badge" id="detail-status-badge" style="color: var(--success);">Ready</span>
+        </div>
+        <div class="file-details-grid">
+          <div class="file-detail-item" style="grid-column: 1 / -1;">
+            <span class="file-detail-label">File Name</span>
+            <span class="file-detail-value" id="detail-filename">-</span>
+          </div>
+          <div class="file-detail-item">
+            <span class="file-detail-label">Size (Before &rarr; After)</span>
+            <span class="file-detail-value" id="detail-filesize">-</span>
+          </div>
+          <div class="file-detail-item">
+            <span class="file-detail-label">Dimensions</span>
+            <span class="file-detail-value" id="detail-dimensions">-</span>
+          </div>
+          <div class="file-detail-item">
+            <span class="file-detail-label">FPS &amp; Duration</span>
+            <span class="file-detail-value" id="detail-timing">-</span>
+          </div>
+          <div class="file-detail-item">
+            <span class="file-detail-label">Layers Cleaned</span>
+            <span class="file-detail-value" id="detail-layers">-</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -162,6 +192,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/jitter-watermark-remover.js?v=6"></script>
+<script src="/tools/js/tools/jitter-watermark-remover.js?v=7"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
