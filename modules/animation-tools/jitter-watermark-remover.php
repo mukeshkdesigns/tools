@@ -45,11 +45,11 @@ include 'common/header.php';
             <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
             <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here &mdash; cleans automatically</p>
           </div>
-          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.65rem; text-align: left;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
             <div>
-              <strong style="display: block; font-size: 0.9rem; color: var(--text-color);">File Loaded &amp; Cleaned</strong>
-              <span style="display: block; font-size: 0.78rem; color: var(--subtext);">Click or drop another .json file to replace</span>
+              <strong style="display: block; font-size: 0.92rem; color: var(--text-color);">Upload Another File</strong>
+              <span style="display: block; font-size: 0.8rem; color: var(--subtext);">Click or drop a new .json file here</span>
             </div>
           </div>
           <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
@@ -57,32 +57,17 @@ include 'common/header.php';
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
       </div>
 
-      <!-- File Details (Shown after upload) -->
+      <!-- File Details (Shown after upload: only File Name and File Size) -->
       <div id="file-details-card" class="editor-settings-box" style="display: none;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
-          <span class="editor-section-label" style="margin-bottom: 0;">File Details</span>
-          <span class="typepair-badge" id="detail-status-badge" style="color: var(--success);">Ready</span>
-        </div>
+        <span class="editor-section-label">File Details</span>
         <div class="file-details-grid">
-          <div class="file-detail-item" style="grid-column: 1 / -1;">
+          <div class="file-detail-item">
             <span class="file-detail-label">File Name</span>
             <span class="file-detail-value" id="detail-filename">-</span>
           </div>
           <div class="file-detail-item">
-            <span class="file-detail-label">Size (Before &rarr; After)</span>
+            <span class="file-detail-label">File Size</span>
             <span class="file-detail-value" id="detail-filesize">-</span>
-          </div>
-          <div class="file-detail-item">
-            <span class="file-detail-label">Dimensions</span>
-            <span class="file-detail-value" id="detail-dimensions">-</span>
-          </div>
-          <div class="file-detail-item">
-            <span class="file-detail-label">FPS &amp; Duration</span>
-            <span class="file-detail-value" id="detail-timing">-</span>
-          </div>
-          <div class="file-detail-item">
-            <span class="file-detail-label">Layers Cleaned</span>
-            <span class="file-detail-value" id="detail-layers">-</span>
           </div>
         </div>
       </div>
@@ -192,6 +177,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/jitter-watermark-remover.js?v=7"></script>
+<script src="/tools/js/tools/jitter-watermark-remover.js?v=8"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

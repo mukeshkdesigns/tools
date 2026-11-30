@@ -195,14 +195,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Calculate and update sizes
-        const originalSize = originalBlob.size;
         const cleanedSize = new Blob([cleanedJson]).size;
         
         if (sizeOriginal) {
             sizeOriginal.textContent = formatBytes(cleanedSize);
         }
 
-        // Compact upload box + populate File Details card
+        // Compact upload box + populate File Details card (Name & Size only)
         const dropDefault = document.getElementById('drop-zone-default');
         const dropLoaded = document.getElementById('drop-zone-loaded');
         const detailsCard = document.getElementById('file-details-card');
@@ -216,27 +215,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (detailsCard) {
             const detailFilename = document.getElementById('detail-filename');
             const detailFilesize = document.getElementById('detail-filesize');
-            const detailDimensions = document.getElementById('detail-dimensions');
-            const detailTiming = document.getElementById('detail-timing');
-            const detailLayers = document.getElementById('detail-layers');
 
             if (detailFilename) detailFilename.textContent = filename;
-            if (detailFilesize) detailFilesize.textContent = `${formatBytes(originalSize)} → ${formatBytes(cleanedSize)}`;
-            if (detailDimensions) {
-                detailDimensions.textContent = (data.w && data.h) ? `${data.w} × ${data.h} px` : 'N/A';
-            }
-            if (detailTiming) {
-                const fps = Number(data.fr) || 0;
-                const ip = Number(data.ip) || 0;
-                const op = Number(data.op) || 0;
-                const dur = (fps > 0 && op > ip) ? ((op - ip) / fps).toFixed(2) + 's' : '-';
-                detailTiming.textContent = fps > 0 ? `${Math.round(fps)} FPS · ${dur}` : '-';
-            }
-            if (detailLayers) {
-                detailLayers.textContent = removedCount > 0
-                    ? `${originalLayerCount} → ${newLayerCount} (${removedCount} removed)`
-                    : `${newLayerCount} layers (clean)`;
-            }
+            if (detailFilesize) detailFilesize.textContent = formatBytes(cleanedSize);
             detailsCard.style.display = 'block';
         }
 
