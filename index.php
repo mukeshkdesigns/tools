@@ -9,9 +9,12 @@ $recentTools = getRecentlyAdded($tools, 5);
 ?>
 <main class="main-content" style="grid-area: main;">
       <section class="hero-section">
-        <span class="typepair-badge" style="margin-bottom: 1rem;">Browser-Based Creative Suite</span>
-        <h1>Free Online Tools for<br>Designers &amp; Marketers</h1>
-        <p>Powerful browser-based tools for graphic designers, video editors, and digital marketers. No signup, no downloads &mdash; just results.</p>
+        <div class="tool-header-text">
+          <span class="typepair-badge" style="margin-bottom: 1rem;">Browser-Based Creative Suite</span>
+          <h1>Free Online Tools for<br>Designers &amp; Marketers</h1>
+          <p>Powerful browser-based tools for graphic designers, video editors, and digital marketers. No signup, no downloads &mdash; just results.</p>
+        </div>
+        <?php include __DIR__ . '/common/tool-header-ad.php'; ?>
       </section>
 
       <!-- Discovery Section -->

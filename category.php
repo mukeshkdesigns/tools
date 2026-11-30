@@ -36,16 +36,19 @@ $breadcrumbs = [
 ];
 include 'common/header.php';
 ?>
-<!-- Category Header -->
-<section class="tool-header">
-    <h1><?= htmlspecialchars($cat['name']) ?></h1>
-    <p class="tool-tagline"><?= htmlspecialchars($cat['description']) ?></p>
-    <span class="typepair-badge" style="margin-top: 1rem;">
-        <?= $liveCount ?> tool<?= $liveCount !== 1 ? 's' : '' ?> available
-        <?php $soonCount = count($categoryTools) - $liveCount; if ($soonCount > 0): ?>
-            &middot; <?= $soonCount ?> coming soon
-        <?php endif; ?>
-    </span>
+<!-- Category Header (Left-aligned TypePair style + Right Banner Ad) -->
+<section class="tool-header has-ad">
+    <div class="tool-header-text">
+        <h1><?= htmlspecialchars($cat['name']) ?></h1>
+        <p class="tool-tagline"><?= htmlspecialchars($cat['description']) ?></p>
+        <span class="typepair-badge" style="margin-top: 1rem;">
+            <?= $liveCount ?> tool<?= $liveCount !== 1 ? 's' : '' ?> available
+            <?php $soonCount = count($categoryTools) - $liveCount; if ($soonCount > 0): ?>
+                &middot; <?= $soonCount ?> coming soon
+            <?php endif; ?>
+        </span>
+    </div>
+    <?php include __DIR__ . '/common/tool-header-ad.php'; ?>
 </section>
 
 <main class="main-content" style="grid-area: main;">

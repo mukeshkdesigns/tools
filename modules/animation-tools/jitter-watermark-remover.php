@@ -15,10 +15,13 @@ $breadcrumbs = [
 ];
 include 'common/header.php';
 ?>
-<!-- Tool Header -->
-<div class="tool-header">
-  <h1><?= htmlspecialchars($toolName) ?></h1>
-  <p class="tool-tagline"><?= htmlspecialchars($content['page']['tagline'] ?? $toolData['description'] ?? 'Remove watermark from Jitter Lottie exports.') ?></p>
+<!-- Tool Header (Left-aligned TypePair style + Right Banner Ad) -->
+<div class="tool-header has-ad">
+  <div class="tool-header-text">
+    <h1><?= htmlspecialchars($toolName) ?></h1>
+    <p class="tool-tagline"><?= htmlspecialchars($content['page']['tagline'] ?? $toolData['description'] ?? 'Remove watermark from Jitter Lottie exports.') ?></p>
+  </div>
+  <?php include __DIR__ . '/../../common/tool-header-ad.php'; ?>
 </div>
 
 <main class="main-content" style="grid-area: main;">
