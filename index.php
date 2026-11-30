@@ -19,7 +19,7 @@ $recentTools = getRecentlyAdded($tools, 5);
 
       <!-- Discovery Section -->
       <section style="margin-bottom: var(--space-10);">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-6);">
+        <div class="discovery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-6);">
           <!-- Recently Added Widget -->
           <div class="widget" style="margin-bottom: 0;">
             <h3 class="widget-title">Recently Added</h3>

@@ -160,6 +160,12 @@
   opacity: 1;
 }
 
+@media (hover: none) {
+  .color-value-copy {
+    opacity: 0.8;
+  }
+}
+
 /* Color Facts */
 .color-facts {
   margin-top: var(--space-6);

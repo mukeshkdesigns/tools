@@ -740,7 +740,9 @@ ul, ol {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  flex: 1;
   min-width: 0;
+  overflow: hidden;
 }
 
 .header-breadcrumb {
@@ -749,6 +751,7 @@ ul, ol {
   gap: var(--space-2);
   font-size: var(--text-sm);
   color: var(--subtext);
+  flex: 1;
   min-width: 0;
 }
 
@@ -1130,6 +1133,11 @@ ul, ol {
   min-height: 250px;
   height: 250px;
   overflow: hidden;
+}
+
+.editor-preview-frame.mp4-stage {
+  height: 320px;
+  min-height: 320px;
 }
 
 /* Dropzone inside Controls Panel */
@@ -1688,7 +1696,7 @@ textarea {
 
 .related-tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: var(--space-5);
 }
 
@@ -1790,7 +1798,7 @@ textarea {
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: var(--space-6);
 }
 
@@ -2156,7 +2164,7 @@ textarea {
     left: 0;
     top: 0;
     bottom: 0;
-    width: 280px;
+    width: min(290px, 85vw);
     height: 100dvh;
     transform: translateX(-100%);
     z-index: 200;
@@ -2187,10 +2195,11 @@ textarea {
 
   .tool-header-ad {
     justify-content: flex-start;
+    min-height: 0;
   }
 
   .editor-stage {
-    min-height: 260px;
+    min-height: 240px;
   }
 
   .main-header {
@@ -2228,16 +2237,29 @@ textarea {
     display: none;
   }
 
+  .header-breadcrumb {
+    font-size: 0.8rem;
+  }
+
   .tool-header {
     padding: var(--space-5) var(--space-4) var(--space-3);
   }
 
   .tool-header h1 {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
   }
 
   .tool-header .tool-tagline {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
+  }
+
+  .hero-section {
+    padding: var(--space-6) var(--space-4);
+    margin: var(--space-4) 0 var(--space-6);
+  }
+
+  .hero-section h1 {
+    font-size: 1.7rem;
   }
 
   .tool-area {
@@ -2246,7 +2268,8 @@ textarea {
 
   .tool-controls-grid,
   .input-row,
-  .editor-empty-cards {
+  .editor-empty-cards,
+  .next-steps-grid {
     grid-template-columns: 1fr !important;
   }
 
@@ -2254,6 +2277,53 @@ textarea {
   .editor-controls-panel,
   .preview-card {
     padding: var(--space-4) !important;
+    min-width: 0;
+  }
+
+  .editor-stage {
+    min-height: 200px;
+    padding: var(--space-3);
+  }
+
+  .editor-empty-tile,
+  .editor-empty-tile.single {
+    min-height: 150px;
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .editor-preview-frame,
+  .editor-preview-frame.mp4-stage {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="url"],
+  input[type="email"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  .row3-results-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .download-actions,
+  .btn-download-hero {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .row3-results-stats {
+    gap: 0.5rem;
+  }
+
+  .row3-stat-tile {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   .color-result {
@@ -2264,6 +2334,21 @@ textarea {
     grid-template-columns: 1fr 1fr;
   }
 
+  .seo-content h2 {
+    font-size: 1.38rem;
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+  }
+
+  .seo-content h3 {
+    font-size: 1.15rem;
+  }
+
+  .faq-question {
+    font-size: 0.95rem;
+    padding: var(--space-3) var(--space-4);
+  }
+
   .footer-links-grid {
     grid-template-columns: 1fr;
     gap: var(--space-6);
@@ -2271,6 +2356,35 @@ textarea {
 
   .main-footer {
     padding: var(--space-8) var(--space-4) var(--space-6);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — Small Phones (<= 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .main-header {
+    padding: 0 var(--space-3);
+  }
+
+  .tool-header {
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+
+  .main-content {
+    padding: 0 var(--space-3) var(--space-6);
+  }
+
+  .editor-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .color-values-card {
+    grid-template-columns: 1fr;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important;
   }
 }
 

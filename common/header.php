@@ -136,7 +136,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
   </script>
 
   <!-- Common CSS Styles (Combined to fix Render Blocking & LCP) -->
-  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=4.5">
+  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=4.6">
 
   <!-- Dynamic Module CSS -->
   <?php 
@@ -144,7 +144,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
       $cssFilePath = __DIR__ . '/../assets/css/module/' . $moduleCss . '.css';
       if (file_exists($cssFilePath)) {
   ?>
-    <link rel="stylesheet" href="/tools/assets/css/module/<?= htmlspecialchars($moduleCss) ?>.css?v=4.1">
+    <link rel="stylesheet" href="/tools/assets/css/module/<?= htmlspecialchars($moduleCss) ?>.css?v=4.2">
   <?php 
       }
   } 

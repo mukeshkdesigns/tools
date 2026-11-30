@@ -103,7 +103,7 @@ include 'common/header.php';
 
         <!-- Active Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%;">
-          <div class="editor-preview-frame checkerboard-stage" style="height: 320px; min-height: 320px;">
+          <div class="editor-preview-frame checkerboard-stage mp4-stage">
             <lottie-player id="lottie-preview" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
           </div>
         </div>
