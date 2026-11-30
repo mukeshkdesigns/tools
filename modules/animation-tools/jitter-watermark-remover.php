@@ -111,26 +111,20 @@ include 'common/header.php';
           </div>
         </div>
       </div>
+
+      <div id="cleaned-download-wrap" style="display: none;">
+        <button type="button" id="download-btn" class="btn btn-primary btn-full">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Cleaned JSON
+        </button>
+      </div>
     </section>
 
   </div>
 
-  <!-- ===== ROW 3 PART 1: RESULTS (Full-width Horizontal Card) ===== -->
+  <!-- ===== ROW 3 PART 1: NEXT STEPS (Full-width Horizontal Card) ===== -->
   <div class="palette-results" id="success-results" style="display: none;">
     <div class="preview-card">
-      <div class="row3-results-header">
-        <div>
-          <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--text-color);">Watermark Successfully Removed</h2>
-          <p id="stats-msg" style="color: var(--subtext); font-size: 0.95rem; margin: 0;">Your cleaned animation is ready to download.</p>
-        </div>
-        <div class="download-actions">
-          <button type="button" id="download-btn" class="btn btn-primary btn-download-hero">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Download Cleaned JSON
-          </button>
-        </div>
-      </div>
-
       <div class="row3-next-steps">
         <div class="next-steps-header">
           <h3 style="font-size: 1.05rem; margin: 0; font-weight: 700; color: var(--text-color);">What's Next?</h3>
@@ -166,6 +160,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/jitter-watermark-remover.js?v=12"></script>
+<script src="/tools/js/tools/jitter-watermark-remover.js?v=13"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const errorMsg = document.getElementById('error-msg');
     const successResults = document.getElementById('success-results');
     const downloadBtn = document.getElementById('download-btn');
-    const statsMsg = document.getElementById('stats-msg');
+    const cleanedDownloadWrap = document.getElementById('cleaned-download-wrap');
     const removeWatermarkBtn = document.getElementById('remove-watermark-btn');
     const removeActionWrap = document.getElementById('remove-action-wrap');
     
@@ -85,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const afterBadge = document.getElementById('after-status-badge');
         if (emptyState) emptyState.style.display = 'flex';
         if (activeState) activeState.style.display = 'none';
+        if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'none';
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'none';
         if (emptyTitle) emptyTitle.textContent = 'Watermark-Free Preview';
         if (emptySub) emptySub.textContent = 'Upload your Jitter scene.json file on the left, then click Remove Watermark to preview the cleaned animation.';
@@ -180,6 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (emptySub) emptySub.textContent = 'Click "Remove Watermark" on the left panel to generate and preview your cleaned animation.';
         if (emptyState) emptyState.style.display = 'flex';
         if (activeState) activeState.style.display = 'none';
+        if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'none';
 
         // Compact upload box + show File Name & original Size + show Remove Watermark button
         const dropDefault = document.getElementById('drop-zone-default');
@@ -327,9 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const activeState = document.getElementById('preview-active-state');
         if (emptyState) emptyState.style.display = 'none';
         if (activeState) activeState.style.display = 'block';
-        if (statsMsg) {
-            statsMsg.textContent = "Watermark removed! Your animation is ready to download.";
-        }
+        if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'block';
         successResults.style.display = 'block';
     }
 

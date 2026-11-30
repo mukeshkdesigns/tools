@@ -1690,6 +1690,12 @@ textarea {
   text-align: left;
 }
 
+.row3-next-steps:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
 .next-steps-header {
   display: flex;
   align-items: baseline;
