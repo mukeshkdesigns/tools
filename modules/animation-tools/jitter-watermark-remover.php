@@ -116,10 +116,6 @@ include 'common/header.php';
     <div class="preview-card">
       <div class="row3-results-header">
         <div>
-          <div class="result-meta-strip">
-            <span class="typepair-badge" style="color: var(--success);">Cleaned</span>
-            <span class="result-meta-pill">File Size: <strong id="size-original">0 KB</strong></span>
-          </div>
           <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--text-color);">Watermark Successfully Removed</h2>
           <p id="stats-msg" style="color: var(--subtext); font-size: 0.95rem; margin: 0;">Your cleaned animation is ready to download.</p>
         </div>
