@@ -130,7 +130,6 @@ include 'common/header.php';
       <div class="row3-next-steps">
         <div class="next-steps-header">
           <h3 style="font-size: 1.05rem; margin: 0; font-weight: 700; color: var(--text-color);">What's Next?</h3>
-          <p style="font-size: 0.85rem; color: var(--subtext); margin: 0;">Send your watermark-free Lottie straight to our video converter or optimizer.</p>
         </div>
         <div class="next-steps-grid">
           <button type="button" id="convert-to-mp4-btn" class="next-step-card">
