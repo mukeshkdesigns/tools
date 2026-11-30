@@ -136,7 +136,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
   </script>
 
   <!-- Common CSS Styles (Combined to fix Render Blocking & LCP) -->
-  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=4.4">
+  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=4.5">
 
   <!-- Dynamic Module CSS -->
   <?php 

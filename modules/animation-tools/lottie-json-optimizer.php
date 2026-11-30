@@ -150,47 +150,60 @@ include 'common/header.php';
     <div class="preview-card">
       <div class="row3-results-header">
         <div>
-          <span class="typepair-badge" style="margin-bottom: 0.5rem;">Result</span>
+          <span class="typepair-badge" style="margin-bottom: 0.5rem; color: var(--success);">Optimized</span>
           <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--text-color);">Optimization Complete</h2>
           <p style="font-size: 0.95rem; color: var(--subtext); margin: 0;">Your Lottie animation has been compressed in the browser.</p>
+
+          <div class="row3-results-stats">
+            <div class="row3-stat-tile">
+              <span class="row3-stat-label">Original</span>
+              <span id="size-original" class="row3-stat-value" style="color: var(--error);">0 KB</span>
+            </div>
+            <div class="row3-stat-tile">
+              <span class="row3-stat-label">Optimized</span>
+              <span id="size-optimized" class="row3-stat-value" style="color: var(--success);">0 KB</span>
+            </div>
+            <div class="row3-stat-tile">
+              <span class="row3-stat-label">Saved</span>
+              <span id="size-reduction" class="row3-stat-value">0%</span>
+            </div>
+          </div>
         </div>
         <div class="download-actions">
-          <button type="button" id="download-btn" class="btn btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <button type="button" id="download-btn" class="btn btn-primary btn-download-hero">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Download Optimized JSON
           </button>
         </div>
       </div>
 
-      <div class="row3-results-stats">
-        <div class="row3-stat-tile">
-          <div class="row3-stat-label">Original Size</div>
-          <div id="size-original" class="row3-stat-value" style="color: var(--error);">0 KB</div>
-        </div>
-        <div class="row3-stat-tile">
-          <div class="row3-stat-label">Optimized Size</div>
-          <div id="size-optimized" class="row3-stat-value" style="color: var(--success);">0 KB</div>
-        </div>
-        <div class="row3-stat-tile">
-          <div class="row3-stat-label">Reduction</div>
-          <div id="size-reduction" class="row3-stat-value">0%</div>
-        </div>
-      </div>
-
-      <!-- Next Steps Row -->
+      <!-- Next Steps Cards -->
       <div class="row3-next-steps">
-        <div>
-          <h3 style="font-size: 1rem; margin: 0 0 0.2rem; font-weight: 700; color: var(--text-color);">What's Next?</h3>
-          <p style="font-size: 0.85rem; color: var(--subtext); margin: 0;">Convert your optimized animation directly into video or GIF.</p>
+        <div class="next-steps-header">
+          <h3 style="font-size: 1.05rem; margin: 0; font-weight: 700; color: var(--text-color);">What's Next?</h3>
+          <p style="font-size: 0.85rem; color: var(--subtext); margin: 0;">Convert your optimized animation directly into GIF or MP4 video.</p>
         </div>
-        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
-          <button type="button" id="convert-to-gif-btn" class="btn btn-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            Convert to GIF
+        <div class="next-steps-grid">
+          <button type="button" id="convert-to-gif-btn" class="next-step-card">
+            <span class="next-step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </span>
+            <span class="next-step-info">
+              <span class="next-step-title">Convert to GIF</span>
+              <span class="next-step-desc">Create a transparent animated GIF with custom FPS.</span>
+            </span>
+            <svg class="next-step-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
-          <button type="button" id="convert-to-mp4-btn" class="btn btn-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            Convert to MP4
+
+          <button type="button" id="convert-to-mp4-btn" class="next-step-card">
+            <span class="next-step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </span>
+            <span class="next-step-info">
+              <span class="next-step-title">Convert to MP4</span>
+              <span class="next-step-desc">Export crisp HD video ready for social media or decks.</span>
+            </span>
+            <svg class="next-step-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
         </div>
       </div>

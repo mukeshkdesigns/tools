@@ -116,38 +116,47 @@ include 'common/header.php';
     <div class="preview-card">
       <div class="row3-results-header">
         <div>
-          <span class="typepair-badge" style="margin-bottom: 0.5rem; color: var(--success);">Cleaned</span>
+          <div class="result-meta-strip">
+            <span class="typepair-badge" style="color: var(--success);">Cleaned</span>
+            <span class="result-meta-pill">File Size: <strong id="size-original">0 KB</strong></span>
+          </div>
           <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--text-color);">Watermark Successfully Removed</h2>
           <p id="stats-msg" style="color: var(--subtext); font-size: 0.95rem; margin: 0;">Your cleaned animation is ready to download.</p>
         </div>
         <div class="download-actions">
-          <button type="button" id="download-btn" class="btn btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <button type="button" id="download-btn" class="btn btn-primary btn-download-hero">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Download Cleaned JSON
           </button>
         </div>
       </div>
 
-      <div class="row3-results-stats">
-        <div class="row3-stat-tile">
-          <div class="row3-stat-label">Cleaned File Size</div>
-          <div id="size-original" class="row3-stat-value">0 KB</div>
-        </div>
-      </div>
-
       <div class="row3-next-steps">
-        <div>
-          <h3 style="font-size: 1rem; margin: 0 0 0.2rem; font-weight: 700; color: var(--text-color);">What's Next?</h3>
-          <p style="font-size: 0.85rem; color: var(--subtext); margin: 0;">Take your watermark-free animation straight to our converter or optimizer.</p>
+        <div class="next-steps-header">
+          <h3 style="font-size: 1.05rem; margin: 0; font-weight: 700; color: var(--text-color);">What's Next?</h3>
+          <p style="font-size: 0.85rem; color: var(--subtext); margin: 0;">Send your watermark-free Lottie straight to our video converter or optimizer.</p>
         </div>
-        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
-          <button type="button" id="convert-to-mp4-btn" class="btn btn-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            Convert to MP4
+        <div class="next-steps-grid">
+          <button type="button" id="convert-to-mp4-btn" class="next-step-card">
+            <span class="next-step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </span>
+            <span class="next-step-info">
+              <span class="next-step-title">Convert to MP4</span>
+              <span class="next-step-desc">Export crisp HD video ready for social media or decks.</span>
+            </span>
+            <svg class="next-step-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
-          <button type="button" id="optimize-json-btn" class="btn btn-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            Optimize JSON
+
+          <button type="button" id="optimize-json-btn" class="next-step-card">
+            <span class="next-step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+            </span>
+            <span class="next-step-info">
+              <span class="next-step-title">Optimize JSON</span>
+              <span class="next-step-desc">Shrink Lottie file size up to 80% for faster web load.</span>
+            </span>
+            <svg class="next-step-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
         </div>
       </div>
