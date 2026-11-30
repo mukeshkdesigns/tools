@@ -1211,16 +1211,28 @@ ul, ol {
   min-height: 260px;
 }
 
-.editor-dropzone.is-compact {
+.editor-dropzone.is-compact,
+#drop-zone.is-compact {
   flex: 0 0 auto;
   min-height: 0;
   padding: 0.95rem 1rem !important;
+}
+
+.preview-file-card {
+  background: var(--bg-color);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
 .uploaded-preview-wrap {
   border-top: 1px solid var(--card-border);
   background: var(--card-bg);
   padding: 0.75rem 0.9rem;
+}
+
+.preview-file-card .uploaded-preview-wrap {
+  border-top: none;
 }
 
 .uploaded-file-list {
