@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const successResults = document.getElementById('success-results');
     const downloadBtn = document.getElementById('download-btn');
     const statsMsg = document.getElementById('stats-msg');
+    const removeWatermarkBtn = document.getElementById('remove-watermark-btn');
+    const removeActionWrap = document.getElementById('remove-action-wrap');
     
     // UI Elements for stats
     const sizeOriginal = document.getElementById('size-original');
@@ -23,6 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let originalBlobUrl = null;
     let originalFilename = 'scene_cleaned.json';
     let globalCleanedJsonStr = null;
+    let pendingLottieData = null;
+    let pendingOriginalContent = null;
+    let pendingFilename = null;
 
     // Highlight drop zone on drag over
     ['dragenter', 'dragover'].forEach(eventName => {
@@ -79,9 +84,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dropDefault) dropDefault.style.display = 'block';
         if (dropLoaded) dropLoaded.style.display = 'none';
         if (detailsCard) detailsCard.style.display = 'none';
+        if (removeActionWrap) removeActionWrap.style.display = 'none';
         if (uploadWrap) uploadWrap.style.flex = '1';
         dropZone.classList.remove('is-compact');
         dropZone.classList.add('is-stretch');
+        pendingLottieData = null;
+        pendingOriginalContent = null;
+        pendingFilename = null;
 
         if (cleanedBlobUrl) {
             URL.revokeObjectURL(cleanedBlobUrl);
@@ -107,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const jsonContent = e.target.result;
                 const lottieData = JSON.parse(jsonContent);
-                processLottie(lottieData, file.name, jsonContent);
+                prepareLoadedFile(lottieData, file.name, jsonContent);
             } catch (err) {
                 showError('Failed to parse JSON file. Ensure it is a valid Lottie file.');
                 console.error(err);
@@ -117,6 +126,82 @@ document.addEventListener('DOMContentLoaded', () => {
             showError('Error reading the file.');
         };
         reader.readAsText(file);
+    }
+
+    function prepareLoadedFile(data, filename, originalContent) {
+        if (!data || typeof data !== 'object' || !Array.isArray(data.layers)) {
+            showError('The file does not appear to be a valid Lottie animation (missing layers array).');
+            return;
+        }
+
+        pendingLottieData = data;
+        pendingOriginalContent = originalContent;
+        pendingFilename = filename;
+        globalCleanedJsonStr = null;
+
+        const originalBlob = new Blob([originalContent], { type: 'application/json' });
+        if (originalBlobUrl) {
+            URL.revokeObjectURL(originalBlobUrl);
+        }
+        originalBlobUrl = URL.createObjectURL(originalBlob);
+
+        if (cleanedBlobUrl) {
+            URL.revokeObjectURL(cleanedBlobUrl);
+            cleanedBlobUrl = null;
+        }
+
+        // Load Before preview immediately; keep After preview dimmed until button click
+        const playerBefore = document.getElementById('lottie-before');
+        const afterContainer = document.getElementById('after-preview-container');
+        const afterBadge = document.getElementById('after-status-badge');
+        const emptyState = document.getElementById('preview-empty-state');
+        const activeState = document.getElementById('preview-active-state');
+
+        if (playerBefore) playerBefore.load(originalBlobUrl);
+        if (afterContainer) {
+            afterContainer.style.opacity = '0.4';
+            afterContainer.style.pointerEvents = 'none';
+        }
+        if (afterBadge) {
+            afterBadge.textContent = '(Pending)';
+            afterBadge.style.color = 'var(--subtext)';
+        }
+        if (emptyState) emptyState.style.display = 'none';
+        if (activeState) activeState.style.display = 'block';
+
+        // Compact upload box + show File Name & original Size + show Remove Watermark button
+        const dropDefault = document.getElementById('drop-zone-default');
+        const dropLoaded = document.getElementById('drop-zone-loaded');
+        const detailsCard = document.getElementById('file-details-card');
+        const uploadWrap = document.getElementById('upload-wrapper');
+        if (dropDefault) dropDefault.style.display = 'none';
+        if (dropLoaded) dropLoaded.style.display = 'flex';
+        if (uploadWrap) uploadWrap.style.flex = '0 0 auto';
+        dropZone.classList.remove('is-stretch');
+        dropZone.classList.add('is-compact');
+
+        if (detailsCard) {
+            const detailFilename = document.getElementById('detail-filename');
+            const detailFilesize = document.getElementById('detail-filesize');
+            if (detailFilename) detailFilename.textContent = filename;
+            if (detailFilesize) detailFilesize.textContent = formatBytes(originalBlob.size);
+            detailsCard.style.display = 'block';
+        }
+
+        if (removeActionWrap) removeActionWrap.style.display = 'block';
+        if (removeWatermarkBtn) {
+            removeWatermarkBtn.disabled = false;
+            removeWatermarkBtn.textContent = 'Remove Watermark';
+        }
+        successResults.style.display = 'none';
+    }
+
+    if (removeWatermarkBtn) {
+        removeWatermarkBtn.addEventListener('click', () => {
+            if (!pendingLottieData || !pendingOriginalContent) return;
+            const dataClone = JSON.parse(JSON.stringify(pendingLottieData));
+            processLottie(dataClone, pendingFilename, pendingOriginalContent);
+        });
     }
 
     function processLottie(data, filename, originalContent) {
@@ -185,14 +270,35 @@ document.addEventListener('DOMContentLoaded', () => {
         // Generate new filename
         originalFilename = filename.replace(/\.json$/i, '') + '_cleaned.json';
         
-        // Update Previews
+        // Update Previews & un-dim After stage
         const playerBefore = document.getElementById('lottie-before');
         const playerAfter = document.getElementById('lottie-after');
+        const afterContainer = document.getElementById('after-preview-container');
+        const afterBadge = document.getElementById('after-status-badge');
         
         if (playerBefore && playerAfter) {
             playerBefore.load(originalBlobUrl);
             playerAfter.load(cleanedBlobUrl);
         }
+        if (afterContainer) {
+            afterContainer.style.opacity = '1';
+            afterContainer.style.pointerEvents = 'auto';
+        }
+        if (afterBadge) {
+            afterBadge.textContent = '(Cleaned)';
+            afterBadge.style.color = 'var(--success)';
+        }
+
+        setTimeout(() => {
+            try {
+                if (playerBefore && playerAfter) {
+                    playerBefore.seek(0);
+                    playerAfter.seek(0);
+                    playerBefore.play();
+                    playerAfter.play();
+                }
+            } catch (e) {}
+        }, 400);
 
         // Calculate and update sizes
         const cleanedSize = new Blob([cleanedJson]).size;
@@ -201,24 +307,12 @@ document.addEventListener('DOMContentLoaded', () => {
             sizeOriginal.textContent = formatBytes(cleanedSize);
         }
 
-        // Compact upload box + populate File Details card (Name & Size only)
-        const dropDefault = document.getElementById('drop-zone-default');
-        const dropLoaded = document.getElementById('drop-zone-loaded');
-        const detailsCard = document.getElementById('file-details-card');
-        const uploadWrap = document.getElementById('upload-wrapper');
-        if (dropDefault) dropDefault.style.display = 'none';
-        if (dropLoaded) dropLoaded.style.display = 'flex';
-        if (uploadWrap) uploadWrap.style.flex = '0 0 auto';
-        dropZone.classList.remove('is-stretch');
-        dropZone.classList.add('is-compact');
+        const detailFilesize = document.getElementById('detail-filesize');
+        if (detailFilesize) detailFilesize.textContent = formatBytes(cleanedSize);
 
-        if (detailsCard) {
-            const detailFilename = document.getElementById('detail-filename');
-            const detailFilesize = document.getElementById('detail-filesize');
-
-            if (detailFilename) detailFilename.textContent = filename;
-            if (detailFilesize) detailFilesize.textContent = formatBytes(cleanedSize);
-            detailsCard.style.display = 'block';
+        if (removeWatermarkBtn) {
+            removeWatermarkBtn.disabled = true;
+            removeWatermarkBtn.textContent = 'Watermark Removed ✓';
         }
 
         // Update UI

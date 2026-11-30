@@ -43,7 +43,7 @@ include 'common/header.php';
           <div id="drop-zone-default">
             <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
             <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here &mdash; cleans automatically</p>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here</p>
           </div>
           <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
@@ -70,6 +70,12 @@ include 'common/header.php';
             <span class="file-detail-value" id="detail-filesize">-</span>
           </div>
         </div>
+      </div>
+
+      <div id="remove-action-wrap" style="display: none; margin-top: auto;">
+        <button type="button" id="remove-watermark-btn" class="btn btn-primary btn-full">
+          Remove Watermark
+        </button>
       </div>
     </section>
 
@@ -101,10 +107,10 @@ include 'common/header.php';
               <span class="editor-empty-sub">Instant watermark-free animation ready for download.</span>
             </div>
           </div>
-          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload your Jitter scene.json file on the left to automatically strip the watermark.</p>
+          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload your Jitter scene.json file on the left, then click Remove Watermark.</p>
         </div>
 
-        <!-- Active Previews (Shown once processed) -->
+        <!-- Active Previews -->
         <div id="preview-active-state" style="display: none;">
           <div class="editor-preview-grid">
             <div class="editor-preview-box">
@@ -113,8 +119,8 @@ include 'common/header.php';
                 <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
               </div>
             </div>
-            <div class="editor-preview-box">
-              <p class="editor-preview-box-label" style="color: var(--success);">After (Watermark Removed)</p>
+            <div id="after-preview-container" class="editor-preview-box" style="opacity: 0.4; pointer-events: none; transition: opacity 0.3s;">
+              <p class="editor-preview-box-label" style="color: var(--success);">After (Watermark Removed) <span id="after-status-badge" style="color: var(--subtext); font-weight: 500; text-transform: none; letter-spacing: 0;">(Pending)</span></p>
               <div class="editor-preview-frame checkerboard-stage">
                 <lottie-player id="lottie-after" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
               </div>
@@ -177,6 +183,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/jitter-watermark-remover.js?v=8"></script>
+<script src="/tools/js/tools/jitter-watermark-remover.js?v=9"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
