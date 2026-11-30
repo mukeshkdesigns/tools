@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const statsMsg = document.getElementById('stats-msg');
     const removeWatermarkBtn = document.getElementById('remove-watermark-btn');
     const removeActionWrap = document.getElementById('remove-action-wrap');
+    const replaceFileBtn = document.getElementById('replace-file-btn');
+    const unifiedBox = document.getElementById('upload-unified-box');
     
     // UI Elements for stats
     const sizeOriginal = document.getElementById('size-original');
@@ -62,6 +64,13 @@ document.addEventListener('DOMContentLoaded', () => {
         fileInput.click();
     });
 
+    if (replaceFileBtn) {
+        replaceFileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.click();
+        });
+    }
+
     // Handle file selection
     fileInput.addEventListener('change', (e) => {
         if (e.target.files && e.target.files.length > 0) {
@@ -86,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (detailsCard) detailsCard.style.display = 'none';
         if (removeActionWrap) removeActionWrap.style.display = 'none';
         if (uploadWrap) uploadWrap.style.flex = '1';
+        if (unifiedBox) unifiedBox.classList.remove('has-file');
         dropZone.classList.remove('is-compact');
         dropZone.classList.add('is-stretch');
         pendingLottieData = null;
@@ -177,6 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
         if (uploadWrap) uploadWrap.style.flex = '0 0 auto';
+        if (unifiedBox) unifiedBox.classList.add('has-file');
         dropZone.classList.remove('is-stretch');
         dropZone.classList.add('is-compact');
 

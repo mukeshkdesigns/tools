@@ -39,37 +39,36 @@ include 'common/header.php';
 
       <div id="upload-wrapper" class="jitter-upload-wrap">
         <span class="editor-section-label">1. Upload Jitter Export</span>
-        <div id="drop-zone" class="editor-dropzone is-stretch">
-          <div id="drop-zone-default">
-            <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here</p>
+        <div id="upload-unified-box" class="upload-unified-box">
+          <div id="drop-zone" class="editor-dropzone is-stretch">
+            <div id="drop-zone-default">
+              <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here</p>
+            </div>
+            <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <div>
+                <strong style="display: block; font-size: 0.88rem; color: var(--text-color);">Upload Another File</strong>
+                <span style="display: block; font-size: 0.78rem; color: var(--subtext);">Drop or click here to upload another .json</span>
+              </div>
+            </div>
+            <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
           </div>
-          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            <div>
-              <strong style="display: block; font-size: 0.92rem; color: var(--text-color);">Upload Another File</strong>
-              <span style="display: block; font-size: 0.8rem; color: var(--subtext);">Click or drop a new .json file here</span>
+
+          <!-- Attached File Row (Part of Upload Box) -->
+          <div id="file-details-card" class="uploaded-file-list" style="display: none;">
+            <div class="uploaded-file-row">
+              <span class="uploaded-file-icon">JSON</span>
+              <div class="uploaded-file-meta">
+                <span class="uploaded-file-name" id="detail-filename">-</span>
+                <span class="uploaded-file-size" id="detail-filesize">-</span>
+              </div>
+              <button type="button" id="replace-file-btn" class="uploaded-file-replace-btn">Upload Another</button>
             </div>
           </div>
-          <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
         </div>
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
-      </div>
-
-      <!-- File Details (Shown after upload: only File Name and File Size) -->
-      <div id="file-details-card" class="editor-settings-box" style="display: none;">
-        <span class="editor-section-label">File Details</span>
-        <div class="file-details-grid">
-          <div class="file-detail-item">
-            <span class="file-detail-label">File Name</span>
-            <span class="file-detail-value" id="detail-filename">-</span>
-          </div>
-          <div class="file-detail-item">
-            <span class="file-detail-label">File Size</span>
-            <span class="file-detail-value" id="detail-filesize">-</span>
-          </div>
-        </div>
       </div>
 
       <div id="remove-action-wrap" style="display: none; margin-top: auto;">
@@ -183,6 +182,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/jitter-watermark-remover.js?v=9"></script>
+<script src="/tools/js/tools/jitter-watermark-remover.js?v=10"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
