@@ -56,7 +56,14 @@ include 'common/header.php';
             <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
           </div>
 
-          <!-- Attached File Row (Part of Upload Box) -->
+          <!-- Uploaded JSON Preview inside Upload Box -->
+          <div id="before-preview-wrap" class="uploaded-preview-wrap" style="display: none;">
+            <div class="editor-preview-frame checkerboard-stage before-compact">
+              <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+            </div>
+          </div>
+
+          <!-- Attached File Row below Preview Box -->
           <div id="file-details-card" class="uploaded-file-list" style="display: none;">
             <div class="uploaded-file-row">
               <span class="uploaded-file-icon">JSON</span>
@@ -69,17 +76,6 @@ include 'common/header.php';
           </div>
         </div>
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
-      </div>
-
-      <!-- Before (With Watermark) Preview inside Left Upload Container -->
-      <div id="before-preview-wrap" class="editor-settings-box" style="display: none;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
-          <span class="editor-section-label" style="margin-bottom: 0; color: var(--error);">Before (With Watermark)</span>
-          <span class="typepair-badge">Original</span>
-        </div>
-        <div class="editor-preview-frame checkerboard-stage before-compact">
-          <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
-        </div>
       </div>
 
       <div id="remove-action-wrap" style="display: none; margin-top: auto;">
