@@ -87,9 +87,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const dropDefault = document.getElementById('drop-zone-default');
         const dropLoaded = document.getElementById('drop-zone-loaded');
         const detailsCard = document.getElementById('file-details-card');
+        const beforePreviewWrap = document.getElementById('before-preview-wrap');
         const uploadWrap = document.getElementById('upload-wrapper');
+        const emptyTitle = document.getElementById('empty-preview-title');
+        const emptySub = document.getElementById('empty-preview-sub');
+        const afterBadge = document.getElementById('after-status-badge');
         if (emptyState) emptyState.style.display = 'flex';
         if (activeState) activeState.style.display = 'none';
+        if (beforePreviewWrap) beforePreviewWrap.style.display = 'none';
+        if (emptyTitle) emptyTitle.textContent = 'Watermark-Free Preview';
+        if (emptySub) emptySub.textContent = 'Upload your Jitter scene.json file on the left, then click Remove Watermark to preview the cleaned animation.';
+        if (afterBadge) {
+            afterBadge.textContent = 'Watermark Free';
+            afterBadge.style.color = '';
+        }
         if (dropDefault) dropDefault.style.display = 'block';
         if (dropLoaded) dropLoaded.style.display = 'none';
         if (detailsCard) detailsCard.style.display = 'none';
@@ -160,24 +171,25 @@ document.addEventListener('DOMContentLoaded', () => {
             cleanedBlobUrl = null;
         }
 
-        // Load Before preview immediately; keep After preview dimmed until button click
+        // Load Before preview inside Left container; keep Right panel waiting for Remove Watermark click
         const playerBefore = document.getElementById('lottie-before');
-        const afterContainer = document.getElementById('after-preview-container');
+        const beforePreviewWrap = document.getElementById('before-preview-wrap');
         const afterBadge = document.getElementById('after-status-badge');
         const emptyState = document.getElementById('preview-empty-state');
         const activeState = document.getElementById('preview-active-state');
+        const emptyTitle = document.getElementById('empty-preview-title');
+        const emptySub = document.getElementById('empty-preview-sub');
 
         if (playerBefore) playerBefore.load(originalBlobUrl);
-        if (afterContainer) {
-            afterContainer.style.opacity = '0.4';
-            afterContainer.style.pointerEvents = 'none';
-        }
+        if (beforePreviewWrap) beforePreviewWrap.style.display = 'block';
         if (afterBadge) {
-            afterBadge.textContent = '(Pending)';
+            afterBadge.textContent = 'Ready to Clean';
             afterBadge.style.color = 'var(--subtext)';
         }
-        if (emptyState) emptyState.style.display = 'none';
-        if (activeState) activeState.style.display = 'block';
+        if (emptyTitle) emptyTitle.textContent = 'Ready to Remove Watermark';
+        if (emptySub) emptySub.textContent = 'Click "Remove Watermark" on the left panel to generate and preview your cleaned animation.';
+        if (emptyState) emptyState.style.display = 'flex';
+        if (activeState) activeState.style.display = 'none';
 
         // Compact upload box + show File Name & original Size + show Remove Watermark button
         const dropDefault = document.getElementById('drop-zone-default');
@@ -281,22 +293,17 @@ document.addEventListener('DOMContentLoaded', () => {
         // Generate new filename
         originalFilename = filename.replace(/\.json$/i, '') + '_cleaned.json';
         
-        // Update Previews & un-dim After stage
+        // Update Previews & show Cleaned stage on Right
         const playerBefore = document.getElementById('lottie-before');
         const playerAfter = document.getElementById('lottie-after');
-        const afterContainer = document.getElementById('after-preview-container');
         const afterBadge = document.getElementById('after-status-badge');
         
         if (playerBefore && playerAfter) {
             playerBefore.load(originalBlobUrl);
             playerAfter.load(cleanedBlobUrl);
         }
-        if (afterContainer) {
-            afterContainer.style.opacity = '1';
-            afterContainer.style.pointerEvents = 'auto';
-        }
         if (afterBadge) {
-            afterBadge.textContent = '(Cleaned)';
+            afterBadge.textContent = 'Cleaned';
             afterBadge.style.color = 'var(--success)';
         }
 

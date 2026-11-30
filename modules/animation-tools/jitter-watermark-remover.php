@@ -71,6 +71,17 @@ include 'common/header.php';
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
       </div>
 
+      <!-- Before (With Watermark) Preview inside Left Upload Container -->
+      <div id="before-preview-wrap" class="editor-settings-box" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+          <span class="editor-section-label" style="margin-bottom: 0; color: var(--error);">Before (With Watermark)</span>
+          <span class="typepair-badge">Original</span>
+        </div>
+        <div class="editor-preview-frame checkerboard-stage" style="height: 200px; min-height: 200px;">
+          <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+        </div>
+      </div>
+
       <div id="remove-action-wrap" style="display: none; margin-top: auto;">
         <button type="button" id="remove-watermark-btn" class="btn btn-primary btn-full">
           Remove Watermark
@@ -78,51 +89,31 @@ include 'common/header.php';
       </div>
     </section>
 
-    <!-- Right Column: Before & After Preview Canvas -->
-    <section class="editor-preview-panel" aria-label="Before and After Preview">
+    <!-- Right Column: Cleaned Output Preview Canvas -->
+    <section class="editor-preview-panel" aria-label="Cleaned Animation Preview">
       <div class="editor-panel-header">
-        <h2 class="editor-panel-title">Before &amp; After Preview</h2>
-        <span class="typepair-badge">Watermark Check</span>
+        <h2 class="editor-panel-title">Cleaned Preview</h2>
+        <span class="typepair-badge" id="after-status-badge">Watermark Free</span>
       </div>
 
       <div class="editor-stage">
-        <!-- Empty State (Before Upload) -->
+        <!-- Empty / Waiting State -->
         <div id="preview-empty-state" class="editor-empty-state">
-          <div class="editor-empty-cards">
-            <div class="editor-empty-tile">
-              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Before</span>
-              <div class="editor-empty-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
-              </div>
-              <span class="editor-empty-label">With Watermark</span>
-              <span class="editor-empty-sub">Shows your uploaded Jitter export with the watermark layer.</span>
+          <div class="editor-empty-tile single">
+            <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">After</span>
+            <div class="editor-empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
             </div>
-            <div class="editor-empty-tile">
-              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">After</span>
-              <div class="editor-empty-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              </div>
-              <span class="editor-empty-label">Cleaned Output</span>
-              <span class="editor-empty-sub">Instant watermark-free animation ready for download.</span>
-            </div>
+            <span class="editor-empty-label" id="empty-preview-title">Watermark-Free Preview</span>
+            <span class="editor-empty-sub" id="empty-preview-sub">Upload your Jitter scene.json file on the left, then click Remove Watermark to preview the cleaned animation.</span>
           </div>
-          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload your Jitter scene.json file on the left, then click Remove Watermark.</p>
         </div>
 
-        <!-- Active Previews -->
-        <div id="preview-active-state" style="display: none;">
-          <div class="editor-preview-grid">
-            <div class="editor-preview-box">
-              <p class="editor-preview-box-label" style="color: var(--error);">Before (With Watermark)</p>
-              <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
-              </div>
-            </div>
-            <div id="after-preview-container" class="editor-preview-box" style="opacity: 0.4; pointer-events: none; transition: opacity 0.3s;">
-              <p class="editor-preview-box-label" style="color: var(--success);">After (Watermark Removed) <span id="after-status-badge" style="color: var(--subtext); font-weight: 500; text-transform: none; letter-spacing: 0;">(Pending)</span></p>
-              <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-after" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
-              </div>
+        <!-- Active Cleaned Preview -->
+        <div id="preview-active-state" style="display: none; width: 100%;">
+          <div id="after-preview-container" class="editor-preview-box">
+            <div class="editor-preview-frame checkerboard-stage mp4-stage">
+              <lottie-player id="lottie-after" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
             </div>
           </div>
         </div>
@@ -182,6 +173,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/jitter-watermark-remover.js?v=10"></script>
+<script src="/tools/js/tools/jitter-watermark-remover.js?v=11"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
