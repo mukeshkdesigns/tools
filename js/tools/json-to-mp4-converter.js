@@ -9,6 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const mp4ResultVideo    = document.getElementById('mp4-result-video');
     const loadedFilename    = document.getElementById('loaded-filename');
     const bgColorSelect     = document.getElementById('bg-color-select');
+    const customBgWrap      = document.getElementById('custom-bg-wrap');
+    const customBgInput     = document.getElementById('mp4-custom-bg');
+    const customBgHex       = document.getElementById('mp4-custom-bg-hex');
+    const qualitySelect     = document.getElementById('mp4-quality-select');
+    const fpsSelect         = document.getElementById('mp4-fps-select');
     const convertBtn        = document.getElementById('convert-btn');
     const cancelBtn         = document.getElementById('cancel-btn');
     const downloadBtn       = document.getElementById('download-btn');
@@ -130,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const blob = new Blob([JSON.stringify(currentJsonData)], { type: 'application/json' });
         previewBlobUrl = URL.createObjectURL(blob);
         lottiePreview.load(previewBlobUrl);
+        syncPreviewBackground();
         progressContainer.style.display = 'none';
         progressBar.style.width = '0%';
         progressBar.style.background = 'var(--accent)';
@@ -162,9 +168,56 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lottiePreview) lottiePreview.style.display = '';
     });
 
-    bgColorSelect.addEventListener('change', () => {
-        lottiePreview.style.background = bgColorSelect.value === 'transparent' ? 'transparent' : '';
-    });
+    function resolveBackgroundHex() {
+        const val = bgColorSelect ? bgColorSelect.value : 'original';
+        if (val === 'original') return '#ffffff';
+        if (val === 'transparent') return '#000000';
+        if (val === 'custom') return customBgInput ? customBgInput.value : '#ffffff';
+        return val || '#ffffff';
+    }
+
+    function syncPreviewBackground() {
+        if (!bgColorSelect) return;
+        if (customBgWrap) {
+            customBgWrap.style.display = bgColorSelect.value === 'custom' ? 'flex' : 'none';
+        }
+        if (customBgHex && customBgInput) {
+            customBgHex.textContent = customBgInput.value.toUpperCase();
+        }
+        if (lottiePreview) {
+            lottiePreview.style.background = resolveBackgroundHex();
+        }
+    }
+
+    function resetForReconvert() {
+        if (mp4ResultVideo && mp4ResultVideo.style.display !== 'none') {
+            mp4ResultVideo.pause();
+            mp4ResultVideo.removeAttribute('src');
+            mp4ResultVideo.load();
+            mp4ResultVideo.style.display = 'none';
+        }
+        if (lottiePreview) lottiePreview.style.display = '';
+        if (downloadBtn) downloadBtn.style.display = 'none';
+        if (progressContainer) progressContainer.style.display = 'none';
+        if (convertBtn && currentJsonData) convertBtn.style.display = 'inline-flex';
+        if (cancelBtn) cancelBtn.textContent = 'Upload Different File';
+    }
+
+    if (bgColorSelect) {
+        bgColorSelect.addEventListener('change', () => {
+            syncPreviewBackground();
+            resetForReconvert();
+        });
+    }
+    if (customBgInput) {
+        customBgInput.addEventListener('input', () => {
+            syncPreviewBackground();
+            resetForReconvert();
+        });
+    }
+    if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
+    if (fpsSelect) fpsSelect.addEventListener('change', resetForReconvert);
+    syncPreviewBackground();
 
     function updateProgress(pct, msg) {
         progressContainer.style.display = 'block';
@@ -193,16 +246,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Rasterize an SVG element onto a canvas at exact pixel dimensions
-    function rasterizeSVG(svgEl, width, height) {
+    // Rasterize an SVG element onto an image at target pixel dimensions while preserving original viewBox
+    function rasterizeSVG(svgEl, outWidth, outHeight, viewWidth, viewHeight) {
         return new Promise((resolve, reject) => {
             // Clone and set explicit dimensions + namespaces on the SVG
             const clone = svgEl.cloneNode(true);
             clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
             clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-            clone.setAttribute('width', width);
-            clone.setAttribute('height', height);
-            clone.setAttribute('viewBox', `0 0 ${width} ${height}`);
+            clone.setAttribute('width', outWidth);
+            clone.setAttribute('height', outHeight);
+            clone.setAttribute('viewBox', `0 0 ${viewWidth} ${viewHeight}`);
 
             const rawSvgStr = new XMLSerializer().serializeToString(clone);
             const svgStr = rawSvgStr.replace(/url\((['"]?)(?:https?:|file:|blob:)[^#)'"]*#/gi, 'url($1#');
@@ -223,12 +276,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Pick a universally playable H.264 (AVC) WebCodecs configuration (no B-frames)
-    async function selectVideoEncoderConfig(fw, fh, fps) {
+    async function selectVideoEncoderConfig(fw, fh, fps, targetBitrate) {
         const mbW = Math.ceil(fw / 16);
         const mbH = Math.ceil(fh / 16);
         const frameMBs = mbW * mbH;
         const mbRate = frameMBs * fps;
-        const bitrate = Math.min(12_000_000, Math.max(2_500_000, Math.round(fw * fh * fps * 0.15)));
+        const bitrate = targetBitrate || Math.min(12_000_000, Math.max(2_500_000, Math.round(fw * fh * fps * 0.18)));
 
         const levels = [
             { code: '1f', maxMBs: 3600, maxRate: 108000 },
@@ -318,24 +371,40 @@ document.addEventListener('DOMContentLoaded', () => {
             const jsonW = parseInt(currentJsonData.w, 10) || 800;
             const jsonH = parseInt(currentJsonData.h, 10) || 600;
             const rawFps = parseFloat(currentJsonData.fr);
-            const fps   = (Number.isFinite(rawFps) && rawFps > 0) ? rawFps : 30;
+            const nativeFps = (Number.isFinite(rawFps) && rawFps > 0) ? rawFps : 30;
             const rawIp = parseFloat(currentJsonData.ip);
             const ip    = Number.isFinite(rawIp) ? rawIp : 0;
             const rawOp = parseFloat(currentJsonData.op);
-            const op    = (Number.isFinite(rawOp) && rawOp > ip) ? rawOp : (ip + fps * 3);
+            const op    = (Number.isFinite(rawOp) && rawOp > ip) ? rawOp : (ip + nativeFps * 3);
             const totalFrames = Math.max(1, Math.round(op - ip));
-            const bgStr = bgColorSelect.value;
+            const bgHex = resolveBackgroundHex();
 
-            // Even dimensions required by YUV420 H.264 / VP9 encoders
-            const fw = Math.max(2, jsonW % 2 === 0 ? jsonW : jsonW - 1);
-            const fh = Math.max(2, jsonH % 2 === 0 ? jsonH : jsonH - 1);
+            const qualityPresets = {
+                low:      { scale: 1, bpp: 0.08, minBitrate: 1_500_000, maxBitrate: 4_000_000 },
+                balanced: { scale: 1, bpp: 0.18, minBitrate: 3_000_000, maxBitrate: 12_000_000 },
+                ultra:    { scale: 2, bpp: 0.32, minBitrate: 5_000_000, maxBitrate: 24_000_000 }
+            };
+            const qKey = (qualitySelect && qualityPresets[qualitySelect.value]) ? qualitySelect.value : 'balanced';
+            const qCfg = qualityPresets[qKey];
+
+            // Compute scaled even dimensions required by YUV420 H.264 / VP9 encoders (cap safely at 2560px)
+            const maxDim = Math.max(jsonW, jsonH);
+            const effectiveScale = (maxDim * qCfg.scale > 2560) ? (2560 / maxDim) : qCfg.scale;
+            const rawW = Math.max(2, Math.round(jsonW * effectiveScale));
+            const rawH = Math.max(2, Math.round(jsonH * effectiveScale));
+            const fw = Math.max(2, rawW % 2 === 0 ? rawW : rawW - 1);
+            const fh = Math.max(2, rawH % 2 === 0 ? rawH : rawH - 1);
+
+            const fpsRawChoice = fpsSelect ? fpsSelect.value : 'auto';
+            const fps = (fpsRawChoice !== 'auto' && parseFloat(fpsRawChoice) > 0) ? parseFloat(fpsRawChoice) : nativeFps;
+            const targetBitrate = Math.min(qCfg.maxBitrate, Math.max(qCfg.minBitrate, Math.round(fw * fh * fps * qCfg.bpp)));
 
             updateProgress(12, 'Setting up SVG renderer...');
 
             // Use SVG renderer — NO DPR scaling issues, resolution independent
             lottieContainer.innerHTML = '';
-            lottieContainer.style.width  = fw + 'px';
-            lottieContainer.style.height = fh + 'px';
+            lottieContainer.style.width  = jsonW + 'px';
+            lottieContainer.style.height = jsonH + 'px';
 
             if (typeof window.lottie.setLocationHref === 'function') {
                 window.lottie.setLocationHref('');
@@ -362,9 +431,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const svgEl = lottieContainer.querySelector('svg');
             if (!svgEl) throw new Error('Lottie SVG not found.');
 
-            const effectiveTotalFrames = Math.max(1, Math.round(animItem.totalFrames || totalFrames));
-            const selectedCodec = await selectVideoEncoderConfig(fw, fh, fps);
-            updateProgress(18, `${fw}×${fh}px — ${effectiveTotalFrames} frames @ ${fps}fps`);
+            const nativeTotalFrames = Math.max(1, animItem.totalFrames || totalFrames);
+            const durationSec = nativeTotalFrames / nativeFps;
+            const outputFrames = Math.max(1, Math.round(durationSec * fps));
+            const selectedCodec = await selectVideoEncoderConfig(fw, fh, fps, targetBitrate);
+            updateProgress(18, `${fw}×${fh}px — ${outputFrames} frames @ ${fps}fps`);
 
             // Set up output canvas at exact JSON resolution
             outputCanvas.width  = fw;
@@ -399,19 +470,19 @@ document.addEventListener('DOMContentLoaded', () => {
             updateProgress(25, 'Encoding frames...');
             const keyframeInterval = Math.max(1, Math.round(fps));
 
-            for (let i = 0; i < effectiveTotalFrames; i++) {
-                // lottie-web goToAndStop(frame, true) expects frame offset starting at 0
-                animItem.goToAndStop(i, true);
+            for (let i = 0; i < outputFrames; i++) {
+                // Resample timeline cleanly so target FPS keeps original animation speed
+                const progress = outputFrames > 1 ? (i / outputFrames) : 0;
+                const lottieFrame = Math.min(nativeTotalFrames - 0.001, progress * nativeTotalFrames);
+                animItem.goToAndStop(lottieFrame, true);
 
-                // Rasterize the SVG onto our canvas
-                const img = await rasterizeSVG(svgEl, fw, fh);
+                // Rasterize the SVG directly at target output resolution (true vector scaling)
+                const img = await rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
 
-                // Draw background + SVG frame
+                // Draw solid background + scaled SVG frame
                 outCtx.clearRect(0, 0, fw, fh);
-                if (bgStr !== 'transparent') {
-                    outCtx.fillStyle = (bgStr === 'original') ? '#ffffff' : bgStr;
-                    outCtx.fillRect(0, 0, fw, fh);
-                }
+                outCtx.fillStyle = bgHex;
+                outCtx.fillRect(0, 0, fw, fh);
                 outCtx.drawImage(img, 0, 0, fw, fh);
 
                 // Encode frame with exact timestamp and duration so players compute total length accurately
@@ -427,7 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (encError) throw encError;
-                updateProgress(25 + Math.round(((i + 1) / effectiveTotalFrames) * 63), `Frame ${i + 1} / ${effectiveTotalFrames}`);
+                updateProgress(25 + Math.round(((i + 1) / outputFrames) * 63), `Frame ${i + 1} / ${outputFrames}`);
             }
 
             animItem.destroy();

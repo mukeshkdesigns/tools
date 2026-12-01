@@ -55,12 +55,43 @@ include 'common/header.php';
 
       <!-- Active Conversion / Settings Section -->
       <div id="conversion-section" style="display: none; width: 100%;">
-        <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
-          <label for="bg-color-select" class="editor-section-label">Background Color</label>
-          <select id="bg-color-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-            <option value="transparent">Transparent (Black in MP4)</option>
-            <option value="original" selected>Original</option>
-          </select>
+        <div class="editor-settings-box" style="margin-bottom: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4);">
+          <div>
+            <label for="bg-color-select" class="editor-section-label">Background Color</label>
+            <select id="bg-color-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="original" selected>White / Original (#FFFFFF)</option>
+              <option value="#000000">Black (#000000)</option>
+              <option value="#00ff00">Green Screen (#00FF00)</option>
+              <option value="custom">Custom Color...</option>
+            </select>
+            <div id="custom-bg-wrap" style="display: none; align-items: center; gap: 0.65rem; margin-top: 0.6rem;">
+              <input type="color" id="mp4-custom-bg" value="#ffffff" aria-label="Custom MP4 background color" style="width: 40px; height: 40px; min-width: 40px; border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 2px; background: var(--bg-color); cursor: pointer;">
+              <span id="mp4-custom-bg-hex" style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: var(--text-color);">#FFFFFF</span>
+            </div>
+            <p style="font-size: 0.76rem; color: var(--subtext); margin: 0.5rem 0 0; line-height: 1.45;">
+              MP4 (H.264) does not support alpha transparency. Use Green Screen for editing, or <a href="/tools/json-to-gif-converter" style="color: var(--text-color); text-decoration: underline; font-weight: 600;">JSON to GIF</a> for transparent exports.
+            </p>
+          </div>
+
+          <div class="gif-advanced-grid" style="padding-top: var(--space-3); border-top: 1px solid var(--card-border);">
+            <div>
+              <label for="mp4-quality-select" class="editor-section-label" style="margin-bottom: 0.45rem;">Video Quality</label>
+              <select id="mp4-quality-select" style="padding: 0.5rem; font-size: 0.85rem;">
+                <option value="low">Standard (Small File)</option>
+                <option value="balanced" selected>High (Balanced)</option>
+                <option value="ultra">Ultra HD (2&times; Sharp)</option>
+              </select>
+            </div>
+            <div>
+              <label for="mp4-fps-select" class="editor-section-label" style="margin-bottom: 0.45rem;">Frame Rate</label>
+              <select id="mp4-fps-select" style="padding: 0.5rem; font-size: 0.85rem;">
+                <option value="auto" selected>Auto (Original)</option>
+                <option value="24">24 FPS</option>
+                <option value="30">30 FPS</option>
+                <option value="60">60 FPS</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         <div id="progress-container" style="display: none; margin-bottom: var(--space-4);">
@@ -123,6 +154,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=6"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=7"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
