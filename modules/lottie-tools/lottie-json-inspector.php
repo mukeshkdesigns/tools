@@ -41,43 +41,31 @@ include 'common/header.php';
       <!-- File Upload -->
       <?php renderLottieUploadDropzone('Drop your .json animation here or browse to inspect layers, assets, and metadata.'); ?>
 
-      <!-- Uploaded JSON Preview + File Details -->
-      <?php renderLottieBeforePreviewCard('lottie-preview'); ?>
-
-      <!-- Playback Controls -->
-      <div id="inspector-controls-section" style="display: none; width: 100%; margin-top: auto;">
-        <div class="editor-settings-box" style="margin-bottom: var(--space-3);">
-          <div class="mp4-settings-row">
-            <div>
-              <label for="inspector-speed-select" class="editor-section-label">Playback Speed</label>
-              <select id="inspector-speed-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-                <option value="0.25">0.25x</option>
-                <option value="0.5">0.5x</option>
-                <option value="1" selected>1x (Normal)</option>
-                <option value="1.5">1.5x</option>
-                <option value="2">2x</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="inspector-bg-select" class="editor-section-label">Preview Backdrop</label>
-              <select id="inspector-bg-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-                <option value="checkerboard" selected>Checkerboard</option>
-                <option value="white">Solid White</option>
-                <option value="dark">Solid Dark</option>
-              </select>
-            </div>
+      <!-- Uploaded JSON Player + Controls + File Details -->
+      <?php
+      $playerBarHtml = '
+      <div id="inspector-player-bar" class="inspector-player-bar">
+        <div class="inspector-player-row">
+          <button type="button" id="inspector-play-btn" class="inspector-icon-btn" aria-label="Pause animation" title="Play / Pause"></button>
+          <input type="range" id="inspector-scrubber" class="inspector-scrubber-slider" min="0" max="100" value="0" aria-label="Scrub animation frame">
+          <span id="inspector-frame-counter" class="inspector-frame-badge">0/0</span>
+        </div>
+        <div class="inspector-player-tools">
+          <div class="inspector-backdrop-group" role="group" aria-label="Preview backdrop">
+            <button type="button" class="inspector-bg-swatch swatch-checker is-active" data-bg="checkerboard" title="Checkerboard backdrop" aria-label="Checkerboard backdrop"></button>
+            <button type="button" class="inspector-bg-swatch swatch-white" data-bg="white" title="White backdrop" aria-label="White backdrop"></button>
+            <button type="button" class="inspector-bg-swatch swatch-dark" data-bg="dark" title="Dark backdrop" aria-label="Dark backdrop"></button>
           </div>
-
-          <div class="inspector-scrubber-box">
-            <div class="inspector-scrubber-top">
-              <button type="button" id="inspector-play-btn" class="btn btn-secondary btn-sm">Pause</button>
-              <span id="inspector-frame-counter" class="inspector-frame-badge">Frame 0 / 0</span>
-            </div>
-            <input type="range" id="inspector-scrubber" class="inspector-scrubber-slider" min="0" max="100" value="0" aria-label="Scrub animation frame">
+          <div class="inspector-player-toggles">
+            <button type="button" id="inspector-speed-btn" class="inspector-pill-btn" title="Change playback speed">1x</button>
+            <button type="button" id="inspector-loop-btn" class="inspector-pill-btn is-active" title="Toggle loop" aria-label="Toggle loop">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+            </button>
           </div>
         </div>
-      </div>
+      </div>';
+      renderLottieBeforePreviewCard('lottie-preview', false, $playerBarHtml);
+      ?>
     </section>
 
     <!-- Right Column: Structured JSON Inspector -->

@@ -30,7 +30,7 @@ function renderLottieUploadDropzone(string $subtitle, string $wrapperId = 'uploa
 <?php
 }
 
-function renderLottieBeforePreviewCard(string $playerId = 'lottie-preview', bool $solidBg = false): void {
+function renderLottieBeforePreviewCard(string $playerId = 'lottie-preview', bool $solidBg = false, string $middleSlotHtml = ''): void {
     $frameClass = 'editor-preview-frame checkerboard-stage before-compact' . ($solidBg ? ' solid-bg-stage' : '');
 ?>
       <div id="before-preview-wrap" class="preview-file-card" style="display: none;">
@@ -39,6 +39,7 @@ function renderLottieBeforePreviewCard(string $playerId = 'lottie-preview', bool
             <lottie-player id="<?= htmlspecialchars($playerId) ?>" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
           </div>
         </div>
+        <?= $middleSlotHtml ?>
         <div id="file-details-card" class="uploaded-file-list">
           <div class="uploaded-file-row">
             <span class="uploaded-file-icon">JSON</span>

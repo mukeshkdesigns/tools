@@ -12,13 +12,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadedFilename     = document.getElementById('detail-filename');
     const detailFilesize     = document.getElementById('detail-filesize');
     const controlsTitle      = document.getElementById('controls-panel-title');
-    const controlsSection    = document.getElementById('inspector-controls-section');
 
-    const speedSelect        = document.getElementById('inspector-speed-select');
-    const bgSelect           = document.getElementById('inspector-bg-select');
+    const speedBtn           = document.getElementById('inspector-speed-btn');
+    const loopBtn            = document.getElementById('inspector-loop-btn');
+    const bgSwatches         = document.querySelectorAll('.inspector-bg-swatch');
     const playBtn            = document.getElementById('inspector-play-btn');
     const scrubber           = document.getElementById('inspector-scrubber');
     const frameCounter       = document.getElementById('inspector-frame-counter');
+
+    const PLAY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+    const PAUSE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+    const SPEED_STEPS = [1, 1.5, 2, 0.25, 0.5];
+    let speedIndex = 0;
+    let isLooping = true;
 
     const previewEmptyState  = document.getElementById('preview-empty-state');
     const activeStage        = document.getElementById('inspector-stage-active');
@@ -353,7 +359,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateScrubberUI(frame) {
         const clamped = Math.max(0, Math.min(totalFramesCount - 1, Math.round(frame)));
         if (scrubber) scrubber.value = String(clamped);
-        if (frameCounter) frameCounter.textContent = `Frame ${clamped} / ${totalFramesCount}`;
+        if (frameCounter) frameCounter.textContent = `${clamped}/${totalFramesCount}`;
+    }
+
+    function syncPlayButton() {
+        if (!playBtn) return;
+        playBtn.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
+        playBtn.setAttribute('aria-label', isPlaying ? 'Pause animation' : 'Play animation');
     }
 
     function loadInspection(parsed, filename, rawText) {
@@ -375,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        if (controlsTitle) controlsTitle.textContent = 'Animation Playback';
+        if (controlsTitle) controlsTitle.textContent = 'Animation Player';
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
         if (uploadSection) uploadSection.style.flex = '0 0 auto';
@@ -384,7 +396,6 @@ document.addEventListener('DOMContentLoaded', () => {
             dropZone.classList.add('is-compact');
         }
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'block';
-        if (controlsSection) controlsSection.style.display = 'block';
 
         if (loadedFilename) loadedFilename.textContent = currentFilename;
         if (detailFilesize) detailFilesize.textContent = utils.formatBytes(byteSize);
@@ -397,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
         previewBlobUrl = URL.createObjectURL(new Blob([currentRawText], { type: 'application/json' }));
 
         isPlaying = true;
-        if (playBtn) playBtn.textContent = 'Pause';
+        syncPlayButton();
         if (scrubber) {
             scrubber.max = String(Math.max(0, totalFramesCount - 1));
             scrubber.value = '0';
@@ -405,8 +416,9 @@ document.addEventListener('DOMContentLoaded', () => {
         updateScrubberUI(0);
 
         if (lottiePreview) {
+            lottiePreview.loop = isLooping;
             lottiePreview.addEventListener('ready', () => {
-                lottiePreview.setSpeed(parseFloat(speedSelect?.value) || 1);
+                lottiePreview.setSpeed(SPEED_STEPS[speedIndex]);
             }, { once: true });
             lottiePreview.load(previewBlobUrl);
         }
@@ -442,17 +454,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (playBtn) {
+        syncPlayButton();
         playBtn.addEventListener('click', () => {
             if (!lottiePreview || !currentData) return;
             if (isPlaying) {
                 lottiePreview.pause();
                 isPlaying = false;
-                playBtn.textContent = 'Play';
             } else {
                 lottiePreview.play();
                 isPlaying = true;
-                playBtn.textContent = 'Pause';
             }
+            syncPlayButton();
         });
     }
 
@@ -462,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const frame = parseInt(scrubber.value, 10) || 0;
             lottiePreview.pause();
             isPlaying = false;
-            if (playBtn) playBtn.textContent = 'Play';
+            syncPlayButton();
             const lottieInst = typeof lottiePreview.getLottie === 'function' ? lottiePreview.getLottie() : null;
             if (lottieInst && typeof lottieInst.goToAndStop === 'function') {
                 lottieInst.goToAndStop(frame, true);
@@ -473,17 +485,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (speedSelect) {
-        speedSelect.addEventListener('change', () => {
-            const sp = parseFloat(speedSelect.value) || 1;
+    if (speedBtn) {
+        speedBtn.addEventListener('click', () => {
+            speedIndex = (speedIndex + 1) % SPEED_STEPS.length;
+            const sp = SPEED_STEPS[speedIndex];
+            speedBtn.textContent = sp + 'x';
             if (lottiePreview) lottiePreview.setSpeed(sp);
         });
     }
 
-    if (bgSelect) {
-        bgSelect.addEventListener('change', () => {
+    if (loopBtn) {
+        loopBtn.addEventListener('click', () => {
+            isLooping = !isLooping;
+            loopBtn.classList.toggle('is-active', isLooping);
+            if (lottiePreview) {
+                lottiePreview.loop = isLooping;
+                const lottieInst = typeof lottiePreview.getLottie === 'function' ? lottiePreview.getLottie() : null;
+                if (lottieInst) lottieInst.loop = isLooping;
+            }
+        });
+    }
+
+    bgSwatches.forEach((btn) => {
+        btn.addEventListener('click', () => {
             if (!beforePreviewFrame) return;
-            const val = bgSelect.value;
+            bgSwatches.forEach((s) => s.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            const val = btn.dataset.bg;
             beforePreviewFrame.classList.remove('solid-bg-stage');
             beforePreviewFrame.style.backgroundColor = '';
             beforePreviewFrame.style.backgroundImage = '';
@@ -494,7 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 beforePreviewFrame.style.backgroundImage = 'none';
             }
         });
-    }
+    });
 
     if (layerSearchInput) {
         layerSearchInput.addEventListener('input', () => renderLayersList(layerSearchInput.value));

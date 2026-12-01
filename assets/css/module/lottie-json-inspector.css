@@ -1,31 +1,135 @@
 /* Lottie JSON Inspector Module Styles (Minimal & Uncluttered) */
 
-.inspector-scrubber-box {
-  margin-top: 0.85rem;
-  padding-top: 0.85rem;
+.inspector-player-bar {
   border-top: 1px solid var(--card-border);
+  background: var(--card-bg);
+  padding: 0.6rem 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
-.inspector-scrubber-top {
+.inspector-player-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.6rem;
+}
+
+.inspector-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  background: var(--bg-color);
+  color: var(--text-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition-fast);
+}
+
+.inspector-icon-btn:hover {
+  border-color: var(--accent);
 }
 
 .inspector-scrubber-slider {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   accent-color: var(--accent);
   cursor: pointer;
+  margin: 0;
 }
 
 .inspector-frame-badge {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--subtext);
+  flex-shrink: 0;
+}
+
+.inspector-player-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.inspector-backdrop-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.inspector-bg-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--card-border);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.inspector-bg-swatch.swatch-checker {
+  background-color: var(--checker-b);
+  background-image:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.inspector-bg-swatch.swatch-white {
+  background: #ffffff;
+}
+
+.inspector-bg-swatch.swatch-dark {
+  background: #111111;
+}
+
+.inspector-bg-swatch.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 3.5px var(--accent);
+  transform: scale(1.06);
+}
+
+.inspector-player-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.inspector-pill-btn {
+  height: 24px;
+  min-width: 30px;
+  padding: 0 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  background: var(--bg-color);
+  color: var(--subtext);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.inspector-pill-btn:hover {
+  color: var(--text-color);
+  border-color: var(--text-color);
+}
+
+.inspector-pill-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
 
 .inspector-active-stage {
