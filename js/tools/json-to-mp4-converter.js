@@ -23,9 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const bgColorSelect     = document.getElementById('bg-color-select');
     const qualitySelect     = document.getElementById('mp4-quality-select');
     const convertBtn        = document.getElementById('convert-btn');
-    const convertBtnProgress = document.getElementById('convert-btn-progress');
-    const convertBtnLabel   = document.getElementById('convert-btn-label');
     const conversionErrorMsg = document.getElementById('conversion-error-msg');
+    const convertProgress   = window.createButtonProgress(convertBtn, {
+        errorEl: conversionErrorMsg,
+        defaultText: 'Convert to MP4'
+    });
     const downloadBtn       = document.getElementById('download-btn');
     const downloadBtnLabel  = document.getElementById('download-btn-label');
 
@@ -168,12 +170,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         syncModeUI();
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
-        if (convertBtnProgress) convertBtnProgress.style.width = '0%';
-        if (convertBtn) {
-            convertBtn.classList.remove('is-converting');
-            convertBtn.disabled = false;
-            convertBtn.style.display = 'inline-flex';
-        }
+        convertProgress.reset();
+        if (convertBtn) convertBtn.style.display = 'inline-flex';
         if (videoBlobUrl) { URL.revokeObjectURL(videoBlobUrl); videoBlobUrl = null; }
     }
 
@@ -192,9 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? '.JSON'
                 : `<span>.JSON</span>${BADGE_ARROW_SVG}<span>${isTrans ? '.WEBM' : '.MP4'}</span>`;
         }
-        if (convertBtnLabel) {
-            convertBtnLabel.textContent = isTrans ? 'Convert to WebM' : 'Convert to MP4';
-        }
+        convertProgress.setDefaultText(isTrans ? 'Convert to WebM' : 'Convert to MP4');
         if (downloadBtnLabel) {
             downloadBtnLabel.textContent = isTrans ? 'Download WebM' : 'Download MP4';
         }
@@ -218,10 +214,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (emptyState && currentJsonData) emptyState.style.display = 'flex';
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
-        if (convertBtnProgress) convertBtnProgress.style.width = '0%';
+        convertProgress.reset();
         if (convertBtn && currentJsonData) {
-            convertBtn.classList.remove('is-converting');
-            convertBtn.disabled = false;
             convertBtn.style.display = 'inline-flex';
             syncModeUI();
         }
@@ -237,28 +231,13 @@ document.addEventListener('DOMContentLoaded', () => {
     syncModeUI();
 
     function updateProgress(pct, msg) {
-        if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
-        if (convertBtn) convertBtn.classList.add('is-converting');
-        if (convertBtnProgress) {
-            convertBtnProgress.style.width = Math.max(0, Math.min(100, pct)) + '%';
-        }
-        if (convertBtnLabel && msg !== undefined) {
-            convertBtnLabel.textContent = msg;
-        }
+        convertProgress.update(pct, msg);
     }
 
     function showConversionError(msg) {
-        if (convertBtnProgress) convertBtnProgress.style.width = '0%';
-        if (convertBtn) {
-            convertBtn.classList.remove('is-converting');
-            convertBtn.disabled = false;
-            convertBtn.style.display = 'inline-flex';
-            syncModeUI();
-        }
-        if (conversionErrorMsg) {
-            conversionErrorMsg.textContent = 'Error: ' + msg;
-            conversionErrorMsg.style.display = 'block';
-        }
+        syncModeUI();
+        convertProgress.error(msg);
+        if (convertBtn) convertBtn.style.display = 'inline-flex';
     }
 
     function loadScript(src) {
@@ -542,12 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
     convertBtn.addEventListener('click', async () => {
         const isTransparent = isTransparentMode();
         outputExtension = isTransparent ? 'webm' : 'mp4';
-        convertBtn.disabled = true;
-        convertBtn.classList.add('is-converting');
-        if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
-        if (convertBtnLabel) {
-            convertBtnLabel.textContent = isTransparent ? 'Converting to WebM...' : 'Converting to MP4...';
-        }
+        convertProgress.start(isTransparent ? 'Converting to WebM...' : 'Converting to MP4...');
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         updateProgress(5, 'Checking browser...');
 
@@ -653,11 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
 
-            if (convertBtnProgress) convertBtnProgress.style.width = '0%';
-            if (convertBtn) {
-                convertBtn.classList.remove('is-converting');
-                convertBtn.disabled = false;
-            }
+            convertProgress.reset();
             syncModeUI();
 
             downloadBtn.onclick = () => {

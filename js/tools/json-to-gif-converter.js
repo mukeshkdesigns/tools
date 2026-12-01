@@ -24,10 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const convertBtn        = document.getElementById('convert-btn');
     const cancelBtn         = document.getElementById('cancel-btn');
     const downloadBtn       = document.getElementById('download-btn');
-    const progressContainer = document.getElementById('progress-container');
-    const progressBar       = document.getElementById('progress-bar');
-    const progressSpacer    = document.getElementById('progress-spacer');
-    const statusMsg         = document.getElementById('status-msg');
+    const conversionErrorMsg = document.getElementById('conversion-error-msg');
+    const convertProgress   = window.createButtonProgress(convertBtn, {
+        errorEl: conversionErrorMsg,
+        defaultText: 'Convert to GIF'
+    });
     
     // Render elements
     const lottieContainer   = document.getElementById('lottie-render-container');
@@ -39,35 +40,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- PRESETS LOGIC ---
     const presets = {
-        'fast': {
-            hint: 'Fastest encoding, lower quality.',
+        'low': {
+            hint: '15 FPS, smaller file size, faster export.',
             fps: '15',
             quality: '20'
         },
-        'balanced': {
-            hint: 'Best balance of quality and speed.',
+        'medium': {
+            hint: '30 FPS, balanced quality and file size.',
             fps: '30',
             quality: '10'
         },
-        'premium': {
-            hint: 'Highest quality, larger file size, slower encoding.',
+        'high': {
+            hint: '60 FPS, sharpest quality, larger file size.',
             fps: '60',
             quality: '1'
         }
     };
 
     function updatePreset(presetName) {
-        presetBtns.forEach(btn => {
-            if (btn.dataset.preset === presetName) {
-                btn.className = 'preset-btn btn-primary';
-            } else {
-                btn.className = 'preset-btn btn-outline';
-            }
-        });
         const p = presets[presetName];
-        presetHint.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg> ${p.hint}`;
+        if (!p) return;
+        presetBtns.forEach(btn => {
+            btn.className = (btn.dataset.preset === presetName) ? 'preset-btn btn-primary' : 'preset-btn btn-outline';
+        });
+        if (presetHint) presetHint.textContent = p.hint;
         fpsSelect.value = p.fps;
         qualitySelect.value = p.quality;
+        if (gifBlobUrl) resetUI();
     }
 
     presetBtns.forEach(btn => {
@@ -75,6 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
             updatePreset(btn.dataset.preset);
         });
     });
+
+    if (fpsSelect) fpsSelect.addEventListener('change', () => { if (gifBlobUrl) resetUI(); });
+    if (qualitySelect) qualitySelect.addEventListener('change', () => { if (gifBlobUrl) resetUI(); });
 
     if (toggleAdvancedBtn && advancedSettings) {
         toggleAdvancedBtn.addEventListener('click', () => {
@@ -207,12 +209,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resetUI() {
-        progressContainer.style.display = 'none';
-        if (progressSpacer) progressSpacer.style.display = 'block';
-        progressBar.style.width = '0%';
-        progressBar.style.background = 'var(--accent)';
-        statusMsg.style.color = '';
-        statusMsg.textContent = '';
+        convertProgress.reset();
+        if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
         downloadBtn.style.display = 'none';
         convertBtn.style.display = 'inline-flex';
         cancelBtn.style.display = 'inline-flex';
@@ -233,25 +231,21 @@ document.addEventListener('DOMContentLoaded', () => {
         currentJsonData = null;
         fileInput.value = '';
         lottieContainer.innerHTML = '';
+        resetUI();
     });
 
     transparentCheck.addEventListener('change', () => {
         lottiePreview.style.background = transparentCheck.checked ? 'transparent' : '#ffffff';
+        if (gifBlobUrl) resetUI();
     });
 
     function updateProgress(pct, msg) {
-        if (progressSpacer) progressSpacer.style.display = 'none';
-        progressContainer.style.display = 'block';
-        progressBar.style.width = pct + '%';
-        if (msg !== undefined) statusMsg.textContent = msg;
+        convertProgress.update(pct, msg);
     }
 
     function showConversionError(msg) {
-        progressBar.style.width = '100%';
-        progressBar.style.background = '#ef4444';
-        statusMsg.textContent = 'Error: ' + msg;
-        statusMsg.style.color = '#ef4444';
         convertBtn.style.display = 'inline-flex';
+        convertProgress.error(msg);
         cancelBtn.style.display = 'inline-flex';
         cancelBtn.textContent = 'Try Another File';
     }
@@ -291,8 +285,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- CONVERSION ENGINE ---
     convertBtn.addEventListener('click', async () => {
-        convertBtn.style.display = 'none';
         cancelBtn.style.display = 'none';
+        convertProgress.start('Initializing encoder...');
         updateProgress(5, 'Initializing encoder...');
 
         try {
@@ -388,11 +382,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             gif.on('finished', blob => {
-                updateProgress(100, 'Conversion Complete!');
-                progressBar.style.background = '#22c55e';
-                
+                convertProgress.reset();
+
                 gifBlobUrl = URL.createObjectURL(blob);
-                
+
                 convertBtn.style.display = 'none';
                 cancelBtn.style.display = 'inline-flex';
                 cancelBtn.textContent = 'Upload New File';

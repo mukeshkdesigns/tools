@@ -106,10 +106,7 @@ include 'common/header.php';
 
         <p id="conversion-error-msg" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
 
-        <button type="button" id="convert-btn" class="btn btn-primary btn-full btn-progress">
-          <span class="btn-progress-fill" id="convert-btn-progress" aria-hidden="true"></span>
-          <span class="btn-progress-label" id="convert-btn-label">Convert to MP4</span>
-        </button>
+        <button type="button" id="convert-btn" class="btn btn-primary btn-full btn-progress">Convert to MP4</button>
       </div>
     </section>
 
@@ -160,6 +157,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=14"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=15"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

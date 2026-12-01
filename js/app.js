@@ -522,6 +522,93 @@ function initCustomSelects(root = document) {
 
 window.initCustomSelects = initCustomSelects;
 
+/* ---- Reusable Inline Progress Button Controller ---- */
+function createButtonProgress(button, options = {}) {
+  if (!button) {
+    return {
+      setDefaultText() {},
+      start() {},
+      update() {},
+      reset() {},
+      error() {}
+    };
+  }
+
+  let defaultText = options.defaultText || button.textContent.trim();
+  const errorEl = options.errorEl || null;
+
+  button.classList.add('btn-progress');
+
+  let fillEl = button.querySelector('.btn-progress-fill');
+  let labelEl = button.querySelector('.btn-progress-label');
+
+  if (!fillEl || !labelEl) {
+    const initialText = button.textContent.trim() || defaultText;
+    button.textContent = '';
+
+    fillEl = document.createElement('span');
+    fillEl.className = 'btn-progress-fill';
+    fillEl.setAttribute('aria-hidden', 'true');
+
+    labelEl = document.createElement('span');
+    labelEl.className = 'btn-progress-label';
+    labelEl.textContent = initialText;
+
+    button.appendChild(fillEl);
+    button.appendChild(labelEl);
+  }
+
+  function clearError() {
+    if (errorEl) {
+      errorEl.textContent = '';
+      errorEl.style.display = 'none';
+    }
+  }
+
+  return {
+    setDefaultText(text) {
+      defaultText = text;
+      if (!button.classList.contains('is-converting')) {
+        labelEl.textContent = text;
+      }
+    },
+    start(initialText) {
+      clearError();
+      button.disabled = true;
+      button.classList.add('is-converting');
+      fillEl.style.width = '0%';
+      if (initialText !== undefined) {
+        labelEl.textContent = initialText;
+      }
+    },
+    update(pct, msg) {
+      clearError();
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      button.disabled = true;
+      button.classList.add('is-converting');
+      fillEl.style.width = clamped + '%';
+      if (msg !== undefined) {
+        labelEl.textContent = msg;
+      }
+    },
+    reset() {
+      fillEl.style.width = '0%';
+      button.classList.remove('is-converting');
+      button.disabled = false;
+      labelEl.textContent = defaultText;
+    },
+    error(msg) {
+      this.reset();
+      if (errorEl) {
+        errorEl.textContent = 'Error: ' + msg;
+        errorEl.style.display = 'block';
+      }
+    }
+  };
+}
+
+window.createButtonProgress = createButtonProgress;
+
 /* ---- Utility: Quick copy any text ---- */
 function quickCopy(text, element) {
   copyToClipboard(text, element);

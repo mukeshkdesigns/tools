@@ -43,7 +43,7 @@
   <!-- Sidebar Overlay (mobile) -->
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-  <script src="/tools/js/app.js?v=4.5"></script>
+  <script src="/tools/js/app.js?v=4.6"></script>
   </div>
 </body>
 </html>

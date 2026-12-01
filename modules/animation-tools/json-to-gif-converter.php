@@ -55,13 +55,13 @@ include 'common/header.php';
       <div id="conversion-section" style="display: none; width: 100%;">
         <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
           <div style="margin-bottom: var(--space-4);">
-            <span class="editor-section-label">Quality Preset</span>
+            <span class="editor-section-label">Quality</span>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <button type="button" class="preset-btn btn-outline" data-preset="fast" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Fast</button>
-              <button type="button" class="preset-btn btn-primary" data-preset="balanced" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Balanced</button>
-              <button type="button" class="preset-btn btn-outline" data-preset="premium" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Premium</button>
+              <button type="button" class="preset-btn btn-outline" data-preset="low" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Low</button>
+              <button type="button" class="preset-btn btn-primary" data-preset="medium" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Medium</button>
+              <button type="button" class="preset-btn btn-outline" data-preset="high" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">High</button>
             </div>
-            <p id="preset-hint" style="font-size: 0.8rem; color: var(--subtext); margin-top: 0.6rem; margin-bottom: 0; display: flex; align-items: center; gap: 6px;">Best balance of quality and speed</p>
+            <p id="preset-hint" style="font-size: 0.8rem; color: var(--subtext); margin-top: 0.6rem; margin-bottom: 0;">30 FPS, balanced quality and file size.</p>
           </div>
 
           <div style="margin-bottom: 0.75rem;">
@@ -81,11 +81,11 @@ include 'common/header.php';
                 </select>
               </div>
               <div>
-                <label for="gif-quality" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--subtext);">Compression</label>
+                <label for="gif-quality" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--subtext);">Color Quality</label>
                 <select id="gif-quality" style="padding: 0.5rem; font-size: 0.85rem;">
-                  <option value="1">High (Large)</option>
-                  <option value="10" selected>Medium (Balanced)</option>
-                  <option value="20">Low (Small)</option>
+                  <option value="1">High</option>
+                  <option value="10" selected>Medium</option>
+                  <option value="20">Low</option>
                 </select>
               </div>
             </div>
@@ -99,15 +99,10 @@ include 'common/header.php';
           </div>
         </div>
 
-        <div id="progress-container" style="display: none; margin-bottom: var(--space-4);">
-          <p id="status-msg" style="margin-bottom: 0.45rem; font-size: 0.85rem; font-weight: 600; color: var(--text-color);">Starting conversion...</p>
-          <div style="width: 100%; height: 8px; background: var(--bg-color); border: 1px solid var(--card-border); border-radius: 999px; overflow: hidden;">
-            <div id="progress-bar" style="height: 100%; width: 0%; background: var(--accent); transition: width 0.3s;"></div>
-          </div>
-        </div>
+        <p id="conversion-error-msg" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
 
         <div style="display: flex; flex-direction: column; gap: var(--space-3);">
-          <button type="button" id="convert-btn" class="btn btn-primary btn-full">Convert to GIF</button>
+          <button type="button" id="convert-btn" class="btn btn-primary btn-full btn-progress">Convert to GIF</button>
           <button type="button" id="download-btn" class="btn btn-success btn-full" style="display: none;">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Download GIF
@@ -161,6 +156,6 @@ include 'common/header.php';
 <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
 
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-gif-converter.js?v=11"></script>
+<script src="/tools/js/tools/json-to-gif-converter.js?v=12"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
