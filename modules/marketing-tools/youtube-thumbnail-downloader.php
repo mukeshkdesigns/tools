@@ -15,7 +15,7 @@ $breadcrumbs = [
 ];
 include 'common/header.php';
 ?>
-<!-- Tool Header (Left-aligned TypePair style + Right Banner Ad) -->
+<!-- Tool Header (Left-aligned Title + Right Banner Ad) -->
 <div class="tool-header has-ad">
   <div class="tool-header-text">
     <h1><?= htmlspecialchars($toolName) ?></h1>
@@ -34,7 +34,7 @@ include 'common/header.php';
     <section class="editor-controls-panel" aria-label="YouTube Video URL">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">YouTube Video URL</h2>
-        <span class="typepair-badge">HD 1280&times;720</span>
+        <span class="mkd-badge">HD 1280&times;720</span>
       </div>
 
       <div class="editor-settings-box">
@@ -65,14 +65,14 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Thumbnail Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Thumbnail Preview</h2>
-        <span class="typepair-badge">16:9 HD</span>
+        <span class="mkd-badge">16:9 HD</span>
       </div>
 
       <div class="editor-stage">
         <!-- Empty State (Shown before URL fetch) -->
         <div id="preview-empty-state" class="editor-empty-state">
           <div class="editor-empty-tile single">
-            <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Preview</span>
+            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Preview</span>
             <div class="editor-empty-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>
             </div>

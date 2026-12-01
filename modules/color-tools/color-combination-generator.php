@@ -15,7 +15,7 @@ $breadcrumbs = [
 ];
 include 'common/header.php';
 ?>
-<!-- Tool Header (Left-aligned TypePair style + Right Banner Ad) -->
+<!-- Tool Header (Left-aligned Title + Right Banner Ad) -->
 <div class="tool-header has-ad">
   <div class="tool-header-text">
     <h1><?= htmlspecialchars($toolName) ?></h1>
@@ -34,7 +34,7 @@ include 'common/header.php';
     <section class="editor-controls-panel" aria-label="Color and Harmony Controls">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Color Controls</h2>
-        <span class="typepair-badge">Color Theory</span>
+        <span class="mkd-badge">Color Theory</span>
       </div>
 
       <!-- Base Color -->
@@ -77,7 +77,7 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Color Palette Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Color Palette</h2>
-        <span class="typepair-badge">Live Preview</span>
+        <span class="mkd-badge">Live Preview</span>
       </div>
 
       <div class="editor-stage" style="justify-content: flex-start;">

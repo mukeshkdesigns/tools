@@ -10,10 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initSearch();
   initFAQ();
   initCopyButtons();
+  initCustomSelects();
   setActiveNav();
 });
 
-/* ---- TypePair Light/Dark Theme Toggle ---- */
+/* ---- Light/Dark Theme Toggle ---- */
 function initThemeToggle() {
   const toggleBtn = document.getElementById('theme-toggle-btn');
   if (!toggleBtn) return;
@@ -231,6 +232,288 @@ function setActiveNav() {
     }
   });
 }
+
+/* ---- Custom Styled Dropdowns ---- */
+function initCustomSelects(root = document) {
+  const selects = Array.from(root.querySelectorAll('select')).filter(
+    sel => !sel.multiple && !sel.classList.contains('no-custom-select') && !sel.closest('.mkd-select')
+  );
+  if (selects.length === 0) return;
+
+  if (!window.__mkdSelectGlobalsBound) {
+    window.__mkdSelectGlobalsBound = true;
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('.mkd-select.is-open').forEach(openEl => {
+        if (!openEl.contains(e.target) && typeof openEl.__closeMkdSelect === 'function') {
+          openEl.__closeMkdSelect(false);
+        }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.mkd-select.is-open').forEach(openEl => {
+          if (typeof openEl.__closeMkdSelect === 'function') {
+            openEl.__closeMkdSelect(true);
+          }
+        });
+      }
+    });
+  }
+
+  const nativeValueProp = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+
+  selects.forEach(select => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'mkd-select';
+
+    const parent = select.parentNode;
+    parent.insertBefore(wrapper, select);
+    wrapper.appendChild(select);
+
+    select.classList.add('mkd-native-select');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'mkd-select-trigger';
+    trigger.setAttribute('role', 'combobox');
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    if (select.disabled) trigger.disabled = true;
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'mkd-select-label';
+    trigger.appendChild(labelSpan);
+
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('viewBox', '0 0 24 24');
+    chevron.setAttribute('fill', 'none');
+    chevron.setAttribute('stroke', 'currentColor');
+    chevron.setAttribute('stroke-width', '2.2');
+    chevron.setAttribute('stroke-linecap', 'round');
+    chevron.setAttribute('stroke-linejoin', 'round');
+    chevron.setAttribute('aria-hidden', 'true');
+    chevron.classList.add('mkd-select-chevron');
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    poly.setAttribute('points', '6 9 12 15 18 9');
+    chevron.appendChild(poly);
+    trigger.appendChild(chevron);
+
+    const menu = document.createElement('div');
+    menu.className = 'mkd-select-menu';
+    menu.setAttribute('role', 'listbox');
+    const menuId = (select.id ? select.id : 'select-' + Math.random().toString(36).slice(2, 8)) + '-listbox';
+    menu.id = menuId;
+    trigger.setAttribute('aria-controls', menuId);
+
+    const optionButtons = [];
+    let focusedIdx = -1;
+
+    function buildOptions() {
+      menu.innerHTML = '';
+      optionButtons.length = 0;
+      Array.from(select.options).forEach((opt, idx) => {
+        const optBtn = document.createElement('button');
+        optBtn.type = 'button';
+        optBtn.className = 'mkd-select-option';
+        optBtn.setAttribute('role', 'option');
+        optBtn.dataset.value = opt.value;
+        optBtn.dataset.index = String(idx);
+        if (opt.disabled) optBtn.disabled = true;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'mkd-select-option-text';
+        textSpan.textContent = opt.textContent;
+        optBtn.appendChild(textSpan);
+
+        const checkSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        checkSvg.setAttribute('viewBox', '0 0 24 24');
+        checkSvg.setAttribute('fill', 'none');
+        checkSvg.setAttribute('stroke', 'currentColor');
+        checkSvg.setAttribute('stroke-width', '2.4');
+        checkSvg.setAttribute('stroke-linecap', 'round');
+        checkSvg.setAttribute('stroke-linejoin', 'round');
+        checkSvg.setAttribute('aria-hidden', 'true');
+        checkSvg.classList.add('mkd-select-check');
+        const checkPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        checkPoly.setAttribute('points', '20 6 9 17 4 12');
+        checkSvg.appendChild(checkPoly);
+        optBtn.appendChild(checkSvg);
+
+        optBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (opt.disabled) return;
+          chooseOption(idx);
+        });
+
+        optBtn.addEventListener('mouseenter', () => {
+          setFocused(idx);
+        });
+
+        menu.appendChild(optBtn);
+        optionButtons.push(optBtn);
+      });
+    }
+
+    function setFocused(idx) {
+      focusedIdx = idx;
+      optionButtons.forEach((btn, i) => {
+        btn.classList.toggle('is-focused', i === idx);
+      });
+    }
+
+    function syncFromNative() {
+      const currentVal = select.value;
+      const selectedOpt = select.options[select.selectedIndex] || select.options[0];
+      labelSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
+      optionButtons.forEach((btn, idx) => {
+        const isSel = idx === select.selectedIndex || (select.selectedIndex === -1 && btn.dataset.value === currentVal);
+        btn.classList.toggle('is-selected', isSel);
+        btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      });
+      trigger.disabled = !!select.disabled;
+    }
+
+    function updateDropdownDirection() {
+      const rect = trigger.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      const needed = Math.min(menu.scrollHeight || 220, 240) + 14;
+      wrapper.classList.toggle('is-open-up', spaceBelow < needed && spaceAbove > spaceBelow);
+    }
+
+    function openMenu() {
+      if (select.disabled) return;
+      document.querySelectorAll('.mkd-select.is-open').forEach(other => {
+        if (other !== wrapper && typeof other.__closeMkdSelect === 'function') {
+          other.__closeMkdSelect(false);
+        }
+      });
+      syncFromNative();
+      updateDropdownDirection();
+      wrapper.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      const startIdx = select.selectedIndex >= 0 ? select.selectedIndex : 0;
+      setFocused(startIdx);
+      if (optionButtons[startIdx]) {
+        optionButtons[startIdx].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function closeMenu(returnFocus) {
+      if (!wrapper.classList.contains('is-open')) return;
+      wrapper.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      setFocused(-1);
+      if (returnFocus) trigger.focus();
+    }
+
+    wrapper.__closeMkdSelect = closeMenu;
+
+    function chooseOption(idx) {
+      const targetOpt = select.options[idx];
+      if (!targetOpt || targetOpt.disabled) return;
+      const changed = select.selectedIndex !== idx;
+      if (nativeValueProp && nativeValueProp.set) {
+        nativeValueProp.set.call(select, targetOpt.value);
+      } else {
+        select.selectedIndex = idx;
+      }
+      syncFromNative();
+      closeMenu(true);
+      if (changed) {
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+
+    function moveFocus(step) {
+      if (optionButtons.length === 0) return;
+      let next = focusedIdx;
+      for (let count = 0; count < optionButtons.length; count++) {
+        next = (next + step + optionButtons.length) % optionButtons.length;
+        if (!optionButtons[next].disabled) {
+          setFocused(next);
+          optionButtons[next].scrollIntoView({ block: 'nearest' });
+          break;
+        }
+      }
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wrapper.classList.contains('is-open')) {
+        closeMenu(false);
+      } else {
+        openMenu();
+      }
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      const isOpen = wrapper.classList.contains('is-open');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!isOpen) openMenu();
+        else moveFocus(1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen) openMenu();
+        else moveFocus(-1);
+      } else if (e.key === 'Home' && isOpen) {
+        e.preventDefault();
+        setFocused(-1);
+        moveFocus(1);
+      } else if (e.key === 'End' && isOpen) {
+        e.preventDefault();
+        setFocused(optionButtons.length);
+        moveFocus(-1);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (!isOpen) {
+          openMenu();
+        } else if (focusedIdx >= 0) {
+          chooseOption(focusedIdx);
+        } else {
+          closeMenu(false);
+        }
+      } else if (e.key === 'Tab' && isOpen) {
+        closeMenu(false);
+      }
+    });
+
+    if (select.id) {
+      document.querySelectorAll(`label[for="${select.id}"]`).forEach(lbl => {
+        lbl.addEventListener('click', (e) => {
+          e.preventDefault();
+          trigger.focus();
+          openMenu();
+        });
+      });
+    }
+
+    if (nativeValueProp && nativeValueProp.get && nativeValueProp.set) {
+      Object.defineProperty(select, 'value', {
+        get() { return nativeValueProp.get.call(this); },
+        set(val) {
+          nativeValueProp.set.call(this, val);
+          syncFromNative();
+        },
+        configurable: true
+      });
+    }
+
+    select.addEventListener('change', syncFromNative);
+
+    wrapper.appendChild(trigger);
+    wrapper.appendChild(menu);
+
+    buildOptions();
+    syncFromNative();
+  });
+}
+
+window.initCustomSelects = initCustomSelects;
 
 /* ---- Utility: Quick copy any text ---- */
 function quickCopy(text, element) {

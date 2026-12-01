@@ -69,7 +69,7 @@ $bottomRowRendered = true;
           <div class="related-tool-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
           </div>
-          <span class="typepair-badge">Free Tool</span>
+          <span class="mkd-badge">Free Tool</span>
         </div>
         <h3><?= $rName ?></h3>
         <?php if ($rDesc): ?>

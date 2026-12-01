@@ -15,7 +15,7 @@ $breadcrumbs = [
 ];
 include 'common/header.php';
 ?>
-<!-- Tool Header (Left-aligned TypePair style + Right Banner Ad) -->
+<!-- Tool Header (Left-aligned Title + Right Banner Ad) -->
 <div class="tool-header has-ad">
   <div class="tool-header-text">
     <h1><?= htmlspecialchars($toolName) ?></h1>
@@ -34,7 +34,7 @@ include 'common/header.php';
     <section class="editor-controls-panel" aria-label="Upload and Optimization Settings">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Animation Controls</h2>
-        <span class="typepair-badge">.JSON</span>
+        <span class="mkd-badge">.JSON</span>
       </div>
 
       <!-- File Upload -->
@@ -58,7 +58,7 @@ include 'common/header.php';
             <input type="radio" name="opt_mode" value="balanced" checked style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
               <h4>Balanced</h4>
-              <span class="typepair-badge" style="background: var(--accent); color: var(--accent-text); border-color: var(--accent);">Recommended</span>
+              <span class="mkd-badge" style="background: var(--accent); color: var(--accent-text); border-color: var(--accent);">Recommended</span>
             </div>
             <p>Great compression, 100% safe for all animations.</p>
           </label>
@@ -90,7 +90,7 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Animation Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Live Preview</h2>
-        <span class="typepair-badge">Before &amp; After</span>
+        <span class="mkd-badge">Before &amp; After</span>
       </div>
 
       <div class="editor-stage">
@@ -98,7 +98,7 @@ include 'common/header.php';
         <div id="preview-empty-state" class="editor-empty-state">
           <div class="editor-empty-cards">
             <div class="editor-empty-tile">
-              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Original</span>
+              <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Original</span>
               <div class="editor-empty-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
               </div>
@@ -106,7 +106,7 @@ include 'common/header.php';
               <span class="editor-empty-sub">Plays your original .json file for side-by-side comparison.</span>
             </div>
             <div class="editor-empty-tile">
-              <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">Optimized</span>
+              <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Optimized</span>
               <div class="editor-empty-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
               </div>
@@ -150,7 +150,7 @@ include 'common/header.php';
     <div class="preview-card">
       <div class="row3-results-header">
         <div>
-          <span class="typepair-badge" style="margin-bottom: 0.5rem; color: var(--success);">Optimized</span>
+          <span class="mkd-badge" style="margin-bottom: 0.5rem; color: var(--success);">Optimized</span>
           <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--text-color);">Optimization Complete</h2>
           <p style="font-size: 0.95rem; color: var(--subtext); margin: 0;">Your Lottie animation has been compressed in the browser.</p>
 

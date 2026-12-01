@@ -21,7 +21,7 @@ $toolIcons = [
 ];
 $defaultToolIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle></svg>';
 ?>
-<!-- ============ LEFT SIDEBAR (COL 1 — Live3D Structure + Collapsible Icon Rail) ============ -->
+<!-- ============ LEFT SIDEBAR (COL 1 — Collapsible Icon Rail) ============ -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <a href="/tools" class="sidebar-brand-link" title="Mukesh K Designs Tools">

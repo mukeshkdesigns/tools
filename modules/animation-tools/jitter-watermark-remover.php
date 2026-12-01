@@ -15,7 +15,7 @@ $breadcrumbs = [
 ];
 include 'common/header.php';
 ?>
-<!-- Tool Header (Left-aligned TypePair style + Right Banner Ad) -->
+<!-- Tool Header (Left-aligned Title + Right Banner Ad) -->
 <div class="tool-header has-ad">
   <div class="tool-header-text">
     <h1><?= htmlspecialchars($toolName) ?></h1>
@@ -34,7 +34,7 @@ include 'common/header.php';
     <section class="editor-controls-panel" aria-label="Upload Jitter JSON">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Upload &amp; Clean</h2>
-        <span class="typepair-badge">.JSON</span>
+        <span class="mkd-badge">.JSON</span>
       </div>
 
       <div id="upload-wrapper" class="jitter-upload-wrap">
@@ -86,14 +86,14 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Cleaned Animation Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Cleaned Preview</h2>
-        <span class="typepair-badge" id="after-status-badge">Watermark Free</span>
+        <span class="mkd-badge" id="after-status-badge">Watermark Free</span>
       </div>
 
       <div class="editor-stage">
         <!-- Empty / Waiting State -->
         <div id="preview-empty-state" class="editor-empty-state">
           <div class="editor-empty-tile single">
-            <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">After</span>
+            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">After</span>
             <div class="editor-empty-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
             </div>

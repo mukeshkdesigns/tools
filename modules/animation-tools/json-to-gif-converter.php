@@ -15,7 +15,7 @@ $breadcrumbs = [
 ];
 include 'common/header.php';
 ?>
-<!-- Tool Header (Left-aligned TypePair style + Right Banner Ad) -->
+<!-- Tool Header (Left-aligned Title + Right Banner Ad) -->
 <div class="tool-header has-ad">
   <div class="tool-header-text">
     <h1><?= htmlspecialchars($toolName) ?></h1>
@@ -34,7 +34,7 @@ include 'common/header.php';
     <section class="editor-controls-panel" aria-label="GIF Export Settings">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">GIF Export Settings</h2>
-        <span class="typepair-badge">.JSON &rarr; .GIF</span>
+        <span class="mkd-badge">.JSON &rarr; .GIF</span>
       </div>
 
       <!-- File Upload -->
@@ -119,14 +119,14 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Animation Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Animation Preview</h2>
-        <span class="typepair-badge" id="loaded-filename">No file loaded</span>
+        <span class="mkd-badge" id="loaded-filename">No file loaded</span>
       </div>
 
       <div class="editor-stage">
         <!-- Empty State -->
         <div id="preview-empty-state" class="editor-empty-state">
           <div class="editor-empty-tile single">
-            <span class="typepair-badge" style="position: absolute; top: 10px; left: 10px;">GIF Canvas</span>
+            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">GIF Canvas</span>
             <div class="editor-empty-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
             </div>

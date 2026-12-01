@@ -124,7 +124,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
   <!-- Google AdSense (Global Fast Load) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5727264568055843" crossorigin="anonymous"></script>
 
-  <!-- Instant TypePair Theme Init (Light default, Dark if saved) -->
+  <!-- Instant Theme Init (Light default, Dark if saved) -->
   <script>
     (function() {
       try {
@@ -136,7 +136,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
   </script>
 
   <!-- Common CSS Styles (Combined to fix Render Blocking & LCP) -->
-  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=5.3">
+  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=5.4">
 
   <!-- Dynamic Module CSS -->
   <?php 
@@ -144,7 +144,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
       $cssFilePath = __DIR__ . '/../assets/css/module/' . $moduleCss . '.css';
       if (file_exists($cssFilePath)) {
   ?>
-    <link rel="stylesheet" href="/tools/assets/css/module/<?= htmlspecialchars($moduleCss) ?>.css?v=4.3">
+    <link rel="stylesheet" href="/tools/assets/css/module/<?= htmlspecialchars($moduleCss) ?>.css?v=4.4">
   <?php 
       }
   } 
