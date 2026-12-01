@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const emptyPreviewSub   = document.getElementById('empty-preview-sub');
     const controlsTitle     = document.getElementById('controls-panel-title');
     const exportFormatBadge = document.getElementById('export-format-badge');
+    const BADGE_ARROW_SVG   = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
     const bgColorSelect     = document.getElementById('bg-color-select');
     const qualitySelect     = document.getElementById('mp4-quality-select');
     const convertBtn        = document.getElementById('convert-btn');
@@ -189,7 +190,9 @@ document.addEventListener('DOMContentLoaded', () => {
             controlsTitle.textContent = hasFile ? 'Video Export Settings' : 'Upload Animation';
         }
         if (exportFormatBadge) {
-            exportFormatBadge.textContent = !hasFile ? '.JSON' : (isTrans ? '.JSON → .WEBM' : '.JSON → .MP4');
+            exportFormatBadge.innerHTML = !hasFile
+                ? '.JSON'
+                : `<span>.JSON</span>${BADGE_ARROW_SVG}<span>${isTrans ? '.WEBM' : '.MP4'}</span>`;
         }
         if (convertBtn) {
             convertBtn.textContent = isTrans ? 'Convert to WebM' : 'Convert to MP4';

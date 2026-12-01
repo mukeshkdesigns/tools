@@ -76,7 +76,7 @@ $recentTools = getRecentlyAdded($tools, 5);
                 <a href="<?= htmlspecialchars($tUrl) ?>" class="tool-card animate-in" id="tool-<?= htmlspecialchars($tool['id']) ?>">
                   <h3><?= htmlspecialchars($tool['name']) ?></h3>
                   <p><?= htmlspecialchars($tool['description']) ?></p>
-                  <span class="tool-card-link">Use Tool &rarr;</span>
+                  <span class="tool-card-link">Use Tool <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                 </a>
               <?php else: ?>
                 <div class="tool-card coming-soon animate-in">

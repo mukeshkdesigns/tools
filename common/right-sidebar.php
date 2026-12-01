@@ -20,7 +20,7 @@ $bottomRowRendered = true;
   <div class="related-tools-section">
     <div class="related-tools-header">
       <h2>Related Tools</h2>
-      <a href="/tools">View all tools &rarr;</a>
+      <a href="/tools">View all tools <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
     </div>
     <div class="related-tools-grid">
       <?php
@@ -75,7 +75,7 @@ $bottomRowRendered = true;
         <?php if ($rDesc): ?>
           <p><?= $rDesc ?></p>
         <?php endif; ?>
-        <span class="related-tool-link">Open Tool &rarr;</span>
+        <span class="related-tool-link">Open Tool <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
       </a>
       <?php endforeach; ?>
     </div>

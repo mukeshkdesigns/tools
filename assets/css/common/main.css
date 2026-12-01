@@ -2196,6 +2196,9 @@ textarea {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--subtext);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .related-tools-header a:hover {

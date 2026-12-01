@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadedFilename    = document.getElementById('loaded-filename');
     const controlsTitle     = document.getElementById('controls-panel-title');
     const exportFormatBadge = document.getElementById('export-format-badge');
+    const BADGE_ARROW_SVG   = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
     
     // Settings DOM Refs
     const presetBtns        = document.querySelectorAll('.preset-btn');
@@ -182,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
         conversionSection.style.display = 'block';
         loadedFilename.textContent = currentFilename;
         if (controlsTitle) controlsTitle.textContent = 'GIF Export Settings';
-        if (exportFormatBadge) exportFormatBadge.textContent = '.JSON → .GIF';
+        if (exportFormatBadge) exportFormatBadge.innerHTML = `<span>.JSON</span>${BADGE_ARROW_SVG}<span>.GIF</span>`;
         
         // Calculate dimensions from JSON
         let scaledW = parseInt(currentJsonData.w) || 800;

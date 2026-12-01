@@ -162,6 +162,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=12"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=13"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

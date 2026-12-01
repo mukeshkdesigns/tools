@@ -161,6 +161,6 @@ include 'common/header.php';
 <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
 
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-gif-converter.js?v=10"></script>
+<script src="/tools/js/tools/json-to-gif-converter.js?v=11"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
