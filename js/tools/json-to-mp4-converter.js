@@ -636,7 +636,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const emptyState = document.getElementById('preview-empty-state');
             const activeStage = document.getElementById('preview-stage-active');
             if (emptyState) emptyState.style.display = 'none';
-            if (activeStage) activeStage.style.display = 'block';
+            if (activeStage) activeStage.style.display = 'flex';
             if (outputPreviewFrame) {
                 outputPreviewFrame.classList.toggle('solid-bg-stage', !isTransparent);
             }

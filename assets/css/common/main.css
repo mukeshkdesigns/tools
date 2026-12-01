@@ -1065,6 +1065,22 @@ ul, ol {
   background-image: none !important;
 }
 
+.editor-stage.stage-direct {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.editor-preview-frame.direct-video-frame {
+  border: none;
+  padding: 0;
+  flex: 1;
+  height: 100%;
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
 .editor-empty-state {
   display: flex;
   flex-direction: column;
@@ -1574,6 +1590,27 @@ textarea {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
+}
+
+.mp4-settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.mp4-settings-row > div {
+  min-width: 0;
+}
+
+.mp4-settings-row .mkd-select-menu {
+  min-width: 100%;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 2.5rem));
+}
+
+.mp4-settings-row > div:last-child .mkd-select-menu {
+  left: auto;
+  right: 0;
 }
 
 /* — Custom Styled Dropdown Menu — */
@@ -2807,6 +2844,10 @@ textarea {
     padding: var(--space-3);
   }
 
+  .editor-stage.stage-direct {
+    padding: 0;
+  }
+
   .btn {
     min-height: 44px;
     white-space: normal;
@@ -2833,7 +2874,8 @@ textarea {
   }
 
   .editor-preview-frame,
-  .editor-preview-frame.mp4-stage {
+  .editor-preview-frame.mp4-stage,
+  .editor-preview-frame.direct-video-frame {
     height: clamp(210px, 34vh, 280px);
     min-height: 210px;
   }

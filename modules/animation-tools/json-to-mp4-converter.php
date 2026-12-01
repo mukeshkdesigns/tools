@@ -85,7 +85,7 @@ include 'common/header.php';
 
       <!-- Active Conversion / Settings Section -->
       <div id="conversion-section" style="display: none; width: 100%; margin-top: auto;">
-        <div class="editor-settings-box" style="margin-bottom: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4);">
+        <div class="editor-settings-box mp4-settings-row" style="margin-bottom: var(--space-4);">
           <div>
             <label for="bg-color-select" class="editor-section-label">Background</label>
             <select id="bg-color-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
@@ -94,7 +94,7 @@ include 'common/header.php';
             </select>
           </div>
 
-          <div style="padding-top: var(--space-3); border-top: 1px solid var(--card-border);">
+          <div>
             <label for="mp4-quality-select" class="editor-section-label">Video Quality</label>
             <select id="mp4-quality-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
               <option value="low">Low (Small File)</option>
@@ -123,10 +123,10 @@ include 'common/header.php';
         <span class="mkd-badge" id="output-status-badge">Waiting</span>
       </div>
 
-      <div class="editor-stage">
+      <div class="editor-stage stage-direct">
         <!-- Empty State -->
-        <div id="preview-empty-state" class="editor-empty-state">
-          <div class="editor-empty-tile single">
+        <div id="preview-empty-state" class="editor-empty-state" style="padding: 0; flex: 1;">
+          <div class="editor-empty-tile single" style="flex: 1; width: 100%;">
             <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Video Canvas</span>
             <div class="editor-empty-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
@@ -137,9 +137,9 @@ include 'common/header.php';
         </div>
 
         <!-- Active Converted Video Preview -->
-        <div id="preview-stage-active" style="display: none; width: 100%;">
-          <div id="output-preview-frame" class="editor-preview-frame checkerboard-stage mp4-stage">
-            <video id="mp4-result-video" controls autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: contain; border-radius: var(--radius-md); background: transparent;"></video>
+        <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
+          <div id="output-preview-frame" class="editor-preview-frame checkerboard-stage direct-video-frame">
+            <video id="mp4-result-video" controls autoplay loop muted playsinline style="width: 100%; height: 100%; display: block; object-fit: contain; background: transparent;"></video>
           </div>
         </div>
       </div>
@@ -164,6 +164,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=10"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=11"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
