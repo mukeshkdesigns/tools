@@ -7,15 +7,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const conversionSection = document.getElementById('conversion-section');
     const lottiePreview     = document.getElementById('lottie-preview');
     const mp4ResultVideo    = document.getElementById('mp4-result-video');
-    const loadedFilename    = document.getElementById('loaded-filename');
+    const loadedFilename    = document.getElementById('detail-filename');
+    const detailFilesize    = document.getElementById('detail-filesize');
+    const dropDefault       = document.getElementById('drop-zone-default');
+    const dropLoaded        = document.getElementById('drop-zone-loaded');
+    const beforePreviewWrap = document.getElementById('before-preview-wrap');
+    const beforePreviewFrame = document.getElementById('before-preview-frame');
+    const outputPreviewFrame = document.getElementById('output-preview-frame');
+    const outputStatusBadge = document.getElementById('output-status-badge');
+    const outputDownloadWrap = document.getElementById('output-download-wrap');
+    const emptyPreviewTitle = document.getElementById('empty-preview-title');
+    const emptyPreviewSub   = document.getElementById('empty-preview-sub');
     const controlsTitle     = document.getElementById('controls-panel-title');
     const exportFormatBadge = document.getElementById('export-format-badge');
     const bgColorSelect     = document.getElementById('bg-color-select');
     const qualitySelect     = document.getElementById('mp4-quality-select');
     const convertBtn        = document.getElementById('convert-btn');
-    const cancelBtn         = document.getElementById('cancel-btn');
     const downloadBtn       = document.getElementById('download-btn');
     const downloadBtnLabel  = document.getElementById('download-btn-label');
+
+    function formatBytes(bytes, decimals = 2) {
+        if (!bytes) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(decimals)) + ' ' + sizes[i];
+    }
     const progressContainer = document.getElementById('progress-container');
     const progressBar       = document.getElementById('progress-bar');
     const statusMsg         = document.getElementById('status-msg');
@@ -121,55 +138,50 @@ document.addEventListener('DOMContentLoaded', () => {
     function showPreview() {
         const emptyState = document.getElementById('preview-empty-state');
         const activeStage = document.getElementById('preview-stage-active');
-        if (emptyState) emptyState.style.display = 'none';
-        if (activeStage) activeStage.style.display = 'block';
-        uploadSection.style.display = 'none';
+        if (emptyState) emptyState.style.display = 'flex';
+        if (activeStage) activeStage.style.display = 'none';
+        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
+        if (emptyPreviewTitle) emptyPreviewTitle.textContent = 'Ready to Convert';
+        if (emptyPreviewSub) emptyPreviewSub.textContent = 'Choose Background & Quality on the left, then click Convert to preview and download your video.';
+        if (outputStatusBadge) {
+            outputStatusBadge.textContent = 'Ready';
+            outputStatusBadge.style.color = 'var(--subtext)';
+        }
+
+        if (dropDefault) dropDefault.style.display = 'none';
+        if (dropLoaded) dropLoaded.style.display = 'flex';
+        if (uploadSection) uploadSection.style.flex = '0 0 auto';
+        if (dropZone) {
+            dropZone.classList.remove('is-stretch');
+            dropZone.classList.add('is-compact');
+        }
+        if (beforePreviewWrap) beforePreviewWrap.style.display = 'block';
         conversionSection.style.display = 'block';
-        loadedFilename.textContent = currentFilename;
+
+        const blob = new Blob([JSON.stringify(currentJsonData)], { type: 'application/json' });
+        if (loadedFilename) loadedFilename.textContent = currentFilename;
+        if (detailFilesize) detailFilesize.textContent = formatBytes(blob.size);
         if (mp4ResultVideo) {
             mp4ResultVideo.pause();
             mp4ResultVideo.removeAttribute('src');
             mp4ResultVideo.load();
-            mp4ResultVideo.style.display = 'none';
         }
-        if (lottiePreview) lottiePreview.style.display = '';
         if (previewBlobUrl) { URL.revokeObjectURL(previewBlobUrl); previewBlobUrl = null; }
-        const blob = new Blob([JSON.stringify(currentJsonData)], { type: 'application/json' });
         previewBlobUrl = URL.createObjectURL(blob);
-        lottiePreview.load(previewBlobUrl);
+        if (lottiePreview) lottiePreview.load(previewBlobUrl);
+
         syncModeUI();
         progressContainer.style.display = 'none';
         progressBar.style.width = '0%';
         progressBar.style.background = 'var(--accent)';
         statusMsg.style.color = '';
         statusMsg.textContent = '';
-        downloadBtn.style.display = 'none';
-        convertBtn.style.display = 'inline-flex';
-        cancelBtn.style.display = 'inline-flex';
-        cancelBtn.textContent = 'Upload Different File';
+        if (convertBtn) {
+            convertBtn.disabled = false;
+            convertBtn.style.display = 'inline-flex';
+        }
         if (videoBlobUrl) { URL.revokeObjectURL(videoBlobUrl); videoBlobUrl = null; }
     }
-
-    cancelBtn.addEventListener('click', () => {
-        const emptyState = document.getElementById('preview-empty-state');
-        const activeStage = document.getElementById('preview-stage-active');
-        if (emptyState) emptyState.style.display = 'flex';
-        if (activeStage) activeStage.style.display = 'none';
-        loadedFilename.textContent = 'No file loaded';
-        uploadSection.style.display = 'flex';
-        conversionSection.style.display = 'none';
-        currentJsonData = null;
-        fileInput.value = '';
-        lottieContainer.innerHTML = '';
-        if (mp4ResultVideo) {
-            mp4ResultVideo.pause();
-            mp4ResultVideo.removeAttribute('src');
-            mp4ResultVideo.load();
-            mp4ResultVideo.style.display = 'none';
-        }
-        if (lottiePreview) lottiePreview.style.display = '';
-        syncModeUI();
-    });
 
     function isTransparentMode() {
         return !!(bgColorSelect && bgColorSelect.value === 'transparent');
@@ -190,23 +202,34 @@ document.addEventListener('DOMContentLoaded', () => {
         if (downloadBtnLabel) {
             downloadBtnLabel.textContent = isTrans ? 'Download WebM' : 'Download MP4';
         }
+        if (beforePreviewFrame) {
+            beforePreviewFrame.classList.toggle('solid-bg-stage', !isTrans);
+        }
         if (lottiePreview) {
             lottiePreview.style.background = isTrans ? 'transparent' : '#ffffff';
         }
     }
 
     function resetForReconvert() {
-        if (mp4ResultVideo && mp4ResultVideo.style.display !== 'none') {
+        const emptyState = document.getElementById('preview-empty-state');
+        const activeStage = document.getElementById('preview-stage-active');
+        if (mp4ResultVideo) {
             mp4ResultVideo.pause();
             mp4ResultVideo.removeAttribute('src');
             mp4ResultVideo.load();
-            mp4ResultVideo.style.display = 'none';
         }
-        if (lottiePreview) lottiePreview.style.display = '';
-        if (downloadBtn) downloadBtn.style.display = 'none';
+        if (activeStage) activeStage.style.display = 'none';
+        if (emptyState && currentJsonData) emptyState.style.display = 'flex';
+        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
+        if (outputStatusBadge && currentJsonData) {
+            outputStatusBadge.textContent = 'Ready';
+            outputStatusBadge.style.color = 'var(--subtext)';
+        }
         if (progressContainer) progressContainer.style.display = 'none';
-        if (convertBtn && currentJsonData) convertBtn.style.display = 'inline-flex';
-        if (cancelBtn) cancelBtn.textContent = 'Upload Different File';
+        if (convertBtn && currentJsonData) {
+            convertBtn.disabled = false;
+            convertBtn.style.display = 'inline-flex';
+        }
     }
 
     if (bgColorSelect) {
@@ -229,9 +252,11 @@ document.addEventListener('DOMContentLoaded', () => {
         progressBar.style.background = '#ef4444';
         statusMsg.textContent = 'Error: ' + msg;
         statusMsg.style.color = '#ef4444';
-        convertBtn.style.display = 'inline-flex';
-        cancelBtn.style.display = 'inline-flex';
-        cancelBtn.textContent = 'Try Another File';
+        if (convertBtn) {
+            convertBtn.disabled = false;
+            convertBtn.style.display = 'inline-flex';
+            syncModeUI();
+        }
     }
 
     function loadScript(src) {
@@ -515,8 +540,9 @@ document.addEventListener('DOMContentLoaded', () => {
     convertBtn.addEventListener('click', async () => {
         const isTransparent = isTransparentMode();
         outputExtension = isTransparent ? 'webm' : 'mp4';
-        convertBtn.style.display = 'none';
-        cancelBtn.style.display = 'none';
+        convertBtn.disabled = true;
+        convertBtn.textContent = isTransparent ? 'Converting to WebM...' : 'Converting to MP4...';
+        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         updateProgress(5, 'Checking browser...');
 
         try {
@@ -606,21 +632,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 URL.revokeObjectURL(videoBlobUrl);
             }
             videoBlobUrl = URL.createObjectURL(outputBlob);
+
+            const emptyState = document.getElementById('preview-empty-state');
+            const activeStage = document.getElementById('preview-stage-active');
+            if (emptyState) emptyState.style.display = 'none';
+            if (activeStage) activeStage.style.display = 'block';
+            if (outputPreviewFrame) {
+                outputPreviewFrame.classList.toggle('solid-bg-stage', !isTransparent);
+            }
             if (mp4ResultVideo) {
                 mp4ResultVideo.style.background = isTransparent ? 'transparent' : '#ffffff';
                 mp4ResultVideo.src = videoBlobUrl;
-                mp4ResultVideo.style.display = 'block';
-                if (lottiePreview) lottiePreview.style.display = 'none';
                 mp4ResultVideo.play().catch(() => {});
             }
+            if (outputStatusBadge) {
+                outputStatusBadge.textContent = isTransparent ? 'WebM Transparent' : 'MP4 Solid White';
+                outputStatusBadge.style.color = 'var(--success)';
+            }
+            if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
+
             updateProgress(100, '✅ Done!');
             progressBar.style.background = '#22c55e';
-
-            setTimeout(() => {
-                downloadBtn.style.display = 'inline-flex';
-                cancelBtn.style.display = 'inline-flex';
-                cancelBtn.textContent = 'Convert Another';
-            }, 600);
+            convertBtn.disabled = false;
+            syncModeUI();
 
             downloadBtn.onclick = () => {
                 const a = document.createElement('a');

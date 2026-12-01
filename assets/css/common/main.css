@@ -52,7 +52,7 @@
 
   --overlay-white-light: rgba(255, 255, 255, 0.2);
   --overlay-white-medium: rgba(255, 255, 255, 0.3);
-  --checker-a: #f0f0f0;
+  --checker-a: #dcdcdc;
   --checker-b: #ffffff;
 
   /* — Status / Semantic — */
@@ -156,8 +156,8 @@
   --sidebar-input-bg: #1a1a1a;
   --sidebar-input-focus-bg: #111111;
 
-  --checker-a: #1e1e1e;
-  --checker-b: #141414;
+  --checker-a: #2a2a2a;
+  --checker-b: #161616;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -1056,8 +1056,13 @@ ul, ol {
     linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
     linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
     linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+.editor-preview-frame.solid-bg-stage {
+  background-color: #ffffff !important;
+  background-image: none !important;
 }
 
 .editor-empty-state {
