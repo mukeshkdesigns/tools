@@ -156,13 +156,12 @@ document.addEventListener('DOMContentLoaded', () => {
             : parsedLayerItems;
 
         if (filtered.length === 0) {
-            layersList.innerHTML = '<div class="inspector-meta-row"><span class="inspector-meta-key">No layers match your filter.</span></div>';
+            layersList.innerHTML = '<div class="inspector-kv-row"><span class="inspector-kv-key">No layers match your search.</span></div>';
             return;
         }
 
         layersList.innerHTML = filtered.map((item) => {
-            const tagBadges = item.flags.map((f) => `<span class="mkd-badge">${escapeHtml(f)}</span>`).join('');
-            const scopeLabel = item.scope !== 'Main Comp' ? `<span class="mkd-badge">${escapeHtml(item.scope)}</span>` : '';
+            const flagBadges = item.flags.slice(0, 2).map((f) => `<span class="mkd-badge">${escapeHtml(f)}</span>`).join('');
             const parentText = item.parent !== undefined ? ` → Parent #${escapeHtml(item.parent)}` : '';
             return `
                 <div class="inspector-layer-item">
@@ -172,12 +171,11 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="inspector-layer-name">${escapeHtml(item.name)}</span>
                         </span>
                         <span class="inspector-layer-tags">
-                            ${scopeLabel}
+                            ${flagBadges}
                             <span class="mkd-badge">${escapeHtml(item.type)}</span>
-                            ${tagBadges}
                         </span>
                     </button>
-                    <pre class="inspector-layer-json">Range: ${escapeHtml(item.ip)}f – ${escapeHtml(item.op)}f${parentText}\n${escapeHtml(JSON.stringify(item.raw, null, 2))}</pre>
+                    <pre class="inspector-layer-json">${escapeHtml(item.scope)} · ${escapeHtml(item.ip)}f – ${escapeHtml(item.op)}f${parentText}\n${escapeHtml(JSON.stringify(item.raw, null, 2))}</pre>
                 </div>
             `;
         }).join('');
@@ -195,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const fonts = (data.fonts && Array.isArray(data.fonts.list)) ? data.fonts.list : [];
 
         if (assets.length === 0 && fonts.length === 0) {
-            assetsList.innerHTML = '<div class="inspector-meta-row"><span class="inspector-meta-key">No external assets, precomps, or font definitions in this JSON (pure vector shapes).</span></div>';
+            assetsList.innerHTML = '<div class="inspector-kv-row"><span class="inspector-kv-key">No external assets, precomps, or fonts (pure vector animation).</span></div>';
             return;
         }
 
@@ -205,11 +203,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!asset || typeof asset !== 'object') return;
             if (Array.isArray(asset.layers)) {
                 htmlParts.push(`
-                    <div class="inspector-asset-card">
+                    <div class="inspector-asset-row">
                         <div class="uploaded-file-icon">COMP</div>
                         <div class="inspector-asset-info">
                             <div class="inspector-asset-title">${escapeHtml(asset.nm || asset.id || ('Precomp ' + idx))}</div>
-                            <div class="inspector-asset-sub">ID: ${escapeHtml(asset.id || '-')} · ${asset.layers.length} nested layers</div>
+                            <div class="inspector-asset-sub">ID: ${escapeHtml(asset.id || '-')} · ${asset.layers.length} layers</div>
                         </div>
                         <span class="mkd-badge">Precomp</span>
                     </div>
@@ -230,11 +228,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 : `<span class="mkd-badge">External URL</span>`;
 
             htmlParts.push(`
-                <div class="inspector-asset-card">
+                <div class="inspector-asset-row">
                     ${thumbHtml}
                     <div class="inspector-asset-info">
                         <div class="inspector-asset-title">${escapeHtml(asset.id || ('asset_' + idx))}</div>
-                        <div class="inspector-asset-sub">${escapeHtml(dims)}${isDataUri ? ' · Embedded Base64 (' + utils.formatBytes(approxBytes) + ')' : ' · ' + escapeHtml(srcUrl || 'No path')}</div>
+                        <div class="inspector-asset-sub">${escapeHtml(dims)}${isDataUri ? ' · Embedded (' + utils.formatBytes(approxBytes) + ')' : ' · ' + escapeHtml(srcUrl || 'No path')}</div>
                     </div>
                     ${downloadAction}
                 </div>
@@ -243,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         fonts.forEach((font) => {
             htmlParts.push(`
-                <div class="inspector-asset-card">
+                <div class="inspector-asset-row">
                     <div class="uploaded-file-icon">FONT</div>
                     <div class="inspector-asset-info">
                         <div class="inspector-asset-title">${escapeHtml(font.fName || font.fFamily || 'Unnamed Font')}</div>
@@ -293,58 +291,47 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const metaRows = [
-            ['Composition Name', data.nm || '(Untitled)'],
-            ['Dimensions', `${timing.jsonW} × ${timing.jsonH} px`],
-            ['Frame Rate', `${timing.fps} fps`],
-            ['Frame Range', `${data.ip ?? 0} → ${data.op ?? timing.totalFrames} (${timing.totalFrames}f)`],
-            ['Duration', `${timing.durationSec.toFixed(2)} sec`],
-            ['Lottie Version', data.v || 'Unknown'],
-            ['Main Layers', Array.isArray(data.layers) ? data.layers.length : 0],
-            ['Nested Precomps', precomps.length],
-            ['Embedded Images', `${embeddedImages.length} / ${images.length}`],
-            ['Markers / Fonts', `${markers.length} markers · ${fonts.length} fonts`],
-            ['Generator Tag', data.generator || data.meta?.g || 'Not specified'],
-            ['Payload Size', utils.formatBytes(byteSize)]
+            ['Composition', data.nm || '(Untitled)'],
+            ['Frame Range', `${data.ip ?? 0} → ${data.op ?? timing.totalFrames} (${timing.totalFrames} frames)`],
+            ['Layers & Precomps', `${Array.isArray(data.layers) ? data.layers.length : 0} main · ${precomps.length} precomps`],
+            ['Assets, Markers & Fonts', `${embeddedImages.length}/${images.length} images · ${markers.length} markers · ${fonts.length} fonts`],
+            ['Generator', data.generator || data.meta?.g || 'Not specified']
         ];
 
         if (metaGrid) {
             metaGrid.innerHTML = metaRows.map(([k, v]) => `
-                <div class="inspector-meta-row">
-                    <span class="inspector-meta-key">${escapeHtml(k)}</span>
-                    <span class="inspector-meta-val">${escapeHtml(v)}</span>
+                <div class="inspector-kv-row">
+                    <span class="inspector-kv-key">${escapeHtml(k)}</span>
+                    <span class="inspector-kv-val">${escapeHtml(v)}</span>
                 </div>
             `).join('');
         }
 
         const audits = [
             {
-                title: 'AE Expressions Check',
-                desc: exprCount > 0
-                    ? `${exprCount} expression property(ies) detected. Native mobile SDKs (lottie-ios/Android) and dotLottie Lite ignore JS expressions.`
-                    : 'No After Effects expressions detected — clean cross-platform compatibility.',
+                label: 'Expressions',
+                note: exprCount > 0 ? `${exprCount} found (may not run on iOS/Android)` : 'None used',
                 ok: exprCount === 0,
                 badge: exprCount > 0 ? `${exprCount} Found` : 'Clean'
             },
             {
-                title: 'Hidden & Unused Layers',
-                desc: hiddenLayers > 0
-                    ? `${hiddenLayers} hidden layer(s) (hd: true) sit inside the JSON adding unnecessary payload size.`
-                    : 'Zero hidden layers detected.',
+                label: 'Hidden Layers',
+                note: hiddenLayers > 0 ? `${hiddenLayers} unused hidden layer(s)` : 'None found',
                 ok: hiddenLayers === 0,
                 badge: hiddenLayers > 0 ? `${hiddenLayers} Hidden` : 'Clean'
             },
             {
-                title: 'Raster Assets & Mattes',
-                desc: `${embeddedImages.length} base64 image(s), ${matteLayers} track matte(s), ${layers3d} 3D layer(s).${embeddedImages.length > 0 ? ' Use the Assets tab to inspect or extract embedded images.' : ''}`,
-                ok: embeddedImages.length === 0 && layers3d === 0,
-                badge: (embeddedImages.length > 0 || layers3d > 0) ? 'Review' : 'Vector Only'
+                label: 'Mattes & 3D',
+                note: `${matteLayers} matte(s) · ${layers3d} 3D layer(s)`,
+                ok: layers3d === 0,
+                badge: layers3d > 0 ? '3D Used' : 'Standard'
             }
         ];
 
         if (jitterWatermark) {
             audits.unshift({
-                title: 'Watermark Layer Detected',
-                desc: 'A layer mentioning Jitter/Watermark was spotted. You can strip it cleanly with Jitter Video Watermark Remover.',
+                label: 'Watermark Layer',
+                note: 'Detected Jitter/Watermark layer',
                 ok: false,
                 badge: 'Notice'
             });
@@ -352,10 +339,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (auditList) {
             auditList.innerHTML = audits.map((a) => `
-                <div class="inspector-audit-item">
+                <div class="inspector-audit-row">
                     <div>
-                        <p class="inspector-audit-title">${escapeHtml(a.title)}</p>
-                        <p class="inspector-audit-desc">${escapeHtml(a.desc)}</p>
+                        <span class="inspector-audit-label">${escapeHtml(a.label)}</span>
+                        <span class="inspector-audit-note">${escapeHtml(a.note)}</span>
                     </div>
                     <span class="inspector-status-pill ${a.ok ? 'is-ok' : 'is-warn'}">${escapeHtml(a.badge)}</span>
                 </div>
@@ -424,10 +411,10 @@ document.addEventListener('DOMContentLoaded', () => {
             lottiePreview.load(previewBlobUrl);
         }
 
-        if (statDimensions) statDimensions.textContent = `${timing.jsonW} × ${timing.jsonH} px`;
-        if (statTiming) statTiming.textContent = `${timing.fps} fps · ${timing.durationSec.toFixed(2)}s`;
+        if (statDimensions) statDimensions.textContent = `${timing.jsonW} × ${timing.jsonH}`;
+        if (statTiming) statTiming.textContent = `${timing.durationSec.toFixed(2)}s · ${timing.fps}fps`;
         if (statStructure) statStructure.textContent = `${parsedLayerItems.length} layers`;
-        if (statVersion) statVersion.textContent = parsed.v ? `v${parsed.v}` : 'Unknown';
+        if (statVersion) statVersion.textContent = (parsed.v ? `v${parsed.v} · ` : '') + utils.formatBytes(byteSize);
 
         if (tabCountLayers) tabCountLayers.textContent = String(parsedLayerItems.length);
         const assetsCount = (Array.isArray(parsed.assets) ? parsed.assets.length : 0) + ((parsed.fonts && Array.isArray(parsed.fonts.list)) ? parsed.fonts.list.length : 0);

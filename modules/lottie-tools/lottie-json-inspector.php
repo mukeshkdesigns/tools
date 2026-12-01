@@ -97,47 +97,47 @@ include 'common/header.php';
 
         <!-- Active Inspector Stage -->
         <div id="inspector-stage-active" class="inspector-active-stage" style="display: none;">
-          <div class="inspector-stats-grid">
-            <div class="inspector-stat-card">
-              <span class="inspector-stat-label">Dimensions</span>
+          <div class="inspector-stats-bar">
+            <div class="inspector-stat-cell">
+              <span class="inspector-stat-label">Resolution</span>
               <span class="inspector-stat-value" id="stat-dimensions">-</span>
             </div>
-            <div class="inspector-stat-card">
-              <span class="inspector-stat-label">Timing</span>
+            <div class="inspector-stat-cell">
+              <span class="inspector-stat-label">Duration</span>
               <span class="inspector-stat-value" id="stat-timing">-</span>
             </div>
-            <div class="inspector-stat-card">
-              <span class="inspector-stat-label">Structure</span>
+            <div class="inspector-stat-cell">
+              <span class="inspector-stat-label">Layers</span>
               <span class="inspector-stat-value" id="stat-structure">-</span>
             </div>
-            <div class="inspector-stat-card">
-              <span class="inspector-stat-label">Lottie Spec</span>
+            <div class="inspector-stat-cell">
+              <span class="inspector-stat-label">Spec &amp; Size</span>
               <span class="inspector-stat-value" id="stat-version">-</span>
             </div>
           </div>
 
           <div class="inspector-tabs" role="tablist">
-            <button type="button" class="inspector-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Checks</button>
+            <button type="button" class="inspector-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
             <button type="button" class="inspector-tab-btn" data-tab="layers" role="tab" aria-selected="false">Layers <span class="inspector-tab-count" id="tab-count-layers">0</span></button>
             <button type="button" class="inspector-tab-btn" data-tab="assets" role="tab" aria-selected="false">Assets <span class="inspector-tab-count" id="tab-count-assets">0</span></button>
             <button type="button" class="inspector-tab-btn" data-tab="raw" role="tab" aria-selected="false">Raw JSON</button>
           </div>
 
-          <div id="tab-panel-overview" class="inspector-panel-scroll">
-            <div id="inspector-meta-grid" class="inspector-meta-grid"></div>
-            <div id="inspector-audit-list" class="inspector-audit-list"></div>
+          <div id="tab-panel-overview" class="inspector-panel-body">
+            <div id="inspector-meta-grid" class="inspector-list-card"></div>
+            <div id="inspector-audit-list" class="inspector-list-card"></div>
           </div>
 
-          <div id="tab-panel-layers" class="inspector-panel-scroll" style="display: none;">
-            <input type="text" id="layer-search-input" class="inspector-search-input" placeholder="Filter layers by name, type, or index..." autocomplete="off">
-            <div id="inspector-layers-list" style="display: flex; flex-direction: column; gap: 0.45rem;"></div>
+          <div id="tab-panel-layers" class="inspector-panel-body" style="display: none;">
+            <input type="text" id="layer-search-input" class="inspector-search-input" placeholder="Search layers by name, type, or index..." autocomplete="off">
+            <div id="inspector-layers-list" class="inspector-list-card inspector-list-scroll"></div>
           </div>
 
-          <div id="tab-panel-assets" class="inspector-panel-scroll" style="display: none;">
-            <div id="inspector-assets-list" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+          <div id="tab-panel-assets" class="inspector-panel-body" style="display: none;">
+            <div id="inspector-assets-list" class="inspector-list-card inspector-list-scroll"></div>
           </div>
 
-          <div id="tab-panel-raw" class="inspector-panel-scroll" style="display: none;">
+          <div id="tab-panel-raw" class="inspector-panel-body" style="display: none;">
             <div class="inspector-actions-row">
               <button type="button" id="copy-json-btn" class="btn btn-secondary btn-sm">Copy Formatted JSON</button>
               <button type="button" id="download-pretty-btn" class="btn btn-primary btn-sm">Download Formatted .json</button>
@@ -193,3 +193,4 @@ include 'common/header.php';
 <script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/lottie-json-inspector.js')) ?>"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
+

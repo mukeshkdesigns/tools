@@ -1,12 +1,12 @@
-/* Lottie JSON Inspector Module Styles */
+/* Lottie JSON Inspector Module Styles (Minimal & Uncluttered) */
 
 .inspector-scrubber-box {
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--card-border);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .inspector-scrubber-top {
@@ -37,18 +37,23 @@
   flex: 1;
 }
 
-.inspector-stats-grid {
+/* Single unified summary strip */
+.inspector-stats-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.inspector-stat-card {
   background: var(--card-surface);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.inspector-stat-cell {
+  padding: 0.75rem 0.9rem;
   min-width: 0;
+}
+
+.inspector-stat-cell + .inspector-stat-cell {
+  border-left: 1px solid var(--card-border);
 }
 
 .inspector-stat-label {
@@ -58,12 +63,12 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--subtext);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .inspector-stat-value {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-color);
   white-space: nowrap;
@@ -71,80 +76,89 @@
   text-overflow: ellipsis;
 }
 
+/* Clean underline tabs */
 .inspector-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.25rem;
   border-bottom: 1px solid var(--card-border);
-  padding-bottom: 0.65rem;
 }
 
 .inspector-tab-btn {
   appearance: none;
-  background: var(--card-surface);
+  background: transparent;
   color: var(--subtext);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 0.45rem 0.85rem;
-  font-size: 0.82rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   transition: var(--transition-fast);
 }
 
 .inspector-tab-btn:hover {
   color: var(--text-color);
-  border-color: var(--text-color);
 }
 
 .inspector-tab-btn.is-active {
-  background: var(--accent);
-  color: var(--accent-text);
-  border-color: var(--accent);
+  color: var(--text-color);
+  border-bottom-color: var(--accent);
 }
 
 .inspector-tab-count {
   font-size: 0.72rem;
-  opacity: 0.8;
+  color: var(--subtext);
   font-family: var(--font-mono);
 }
 
-.inspector-panel-scroll {
-  max-height: 430px;
-  overflow-y: auto;
-  padding-right: 2px;
+.inspector-tab-btn.is-active .inspector-tab-count {
+  color: var(--text-color);
+}
+
+.inspector-panel-body {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  min-width: 0;
 }
 
-.inspector-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.inspector-meta-row {
+/* Unified flat list card (no nested tiny card clutter) */
+.inspector-list-card {
   background: var(--card-surface);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.inspector-list-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.inspector-kv-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.6rem;
+  gap: 1rem;
+  padding: 0.65rem 0.95rem;
 }
 
-.inspector-meta-key {
-  font-size: 0.78rem;
+.inspector-kv-row + .inspector-kv-row {
+  border-top: 1px solid var(--card-border);
+}
+
+.inspector-kv-key {
+  font-size: 0.82rem;
   color: var(--subtext);
   font-weight: 500;
 }
 
-.inspector-meta-val {
+.inspector-kv-val {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-color);
@@ -153,40 +167,34 @@
   word-break: break-word;
 }
 
-.inspector-audit-list {
+.inspector-audit-row {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.inspector-audit-item {
-  background: var(--card-surface);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 0.65rem 0.85rem;
-  display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.85rem;
+  padding: 0.65rem 0.95rem;
 }
 
-.inspector-audit-title {
-  font-size: 0.85rem;
+.inspector-audit-row + .inspector-audit-row {
+  border-top: 1px solid var(--card-border);
+}
+
+.inspector-audit-label {
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-color);
-  margin: 0 0 0.15rem;
 }
 
-.inspector-audit-desc {
-  font-size: 0.78rem;
+.inspector-audit-note {
+  font-size: 0.76rem;
   color: var(--subtext);
-  margin: 0;
-  line-height: 1.45;
+  margin-left: 0.4rem;
+  font-weight: 400;
 }
 
 .inspector-status-pill {
   flex-shrink: 0;
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -211,7 +219,7 @@
 
 .inspector-search-input {
   width: 100%;
-  padding: 0.55rem 0.85rem;
+  padding: 0.58rem 0.85rem;
   font-size: 0.85rem;
   border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
@@ -219,11 +227,8 @@
   color: var(--text-color);
 }
 
-.inspector-layer-item {
-  background: var(--card-surface);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+.inspector-layer-item + .inspector-layer-item {
+  border-top: 1px solid var(--card-border);
 }
 
 .inspector-layer-head {
@@ -231,7 +236,7 @@
   background: transparent;
   border: none;
   color: var(--text-color);
-  padding: 0.65rem 0.8rem;
+  padding: 0.62rem 0.9rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -261,7 +266,7 @@
 }
 
 .inspector-layer-name {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-color);
   overflow: hidden;
@@ -273,21 +278,20 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  flex-wrap: wrap;
   flex-shrink: 0;
 }
 
 .inspector-layer-json {
   display: none;
   margin: 0;
-  padding: 0.75rem;
+  padding: 0.75rem 0.9rem;
   border-top: 1px solid var(--card-border);
   background: var(--card-bg);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   line-height: 1.5;
   color: var(--text-secondary);
-  max-height: 220px;
+  max-height: 200px;
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-all;
@@ -297,19 +301,20 @@
   display: block;
 }
 
-.inspector-asset-card {
-  background: var(--card-surface);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 0.7rem 0.85rem;
+.inspector-asset-row {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.8rem;
+  padding: 0.68rem 0.9rem;
+}
+
+.inspector-asset-row + .inspector-asset-row {
+  border-top: 1px solid var(--card-border);
 }
 
 .inspector-asset-thumb {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--card-border);
   object-fit: contain;
@@ -330,7 +335,7 @@
 }
 
 .inspector-asset-title {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-color);
   overflow: hidden;
@@ -339,7 +344,7 @@
 }
 
 .inspector-asset-sub {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--subtext);
   font-family: var(--font-mono);
   margin-top: 2px;
@@ -347,12 +352,12 @@
 
 .inspector-raw-pre {
   margin: 0;
-  padding: 0.85rem;
+  padding: 0.85rem 0.95rem;
   background: var(--card-surface);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--text-color);
   max-height: 360px;
@@ -362,18 +367,27 @@
 
 .inspector-actions-row {
   display: flex;
-  gap: 0.65rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
 @media (max-width: 900px) {
-  .inspector-stats-grid {
+  .inspector-stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inspector-stat-cell:nth-child(3) {
+    border-left: none;
+    border-top: 1px solid var(--card-border);
+  }
+  .inspector-stat-cell:nth-child(4) {
+    border-top: 1px solid var(--card-border);
   }
 }
 
 @media (max-width: 600px) {
-  .inspector-meta-grid {
-    grid-template-columns: 1fr;
+  .inspector-audit-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
   }
 }
