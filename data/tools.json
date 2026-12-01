@@ -115,5 +115,14 @@
     "url": "lottie-to-apng-converter",
     "status": "live",
     "added_date": "2026-12-02"
+  },
+  {
+    "id": "lottie-json-inspector",
+    "name": "Lottie JSON Inspector",
+    "description": "Inspect layers, embedded assets, expressions, frame timing, and compatibility checks inside any Lottie JSON file.",
+    "category": "lottie-tools",
+    "url": "lottie-json-inspector",
+    "status": "live",
+    "added_date": "2026-12-02"
   }
 ]

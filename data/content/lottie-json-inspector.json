@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Lottie JSON Inspector — View Layers, Assets & Expressions | Mukesh K Designs Tools",
+    "description": "Inspect Lottie JSON animation internals right in your browser. View layer hierarchy, embedded images, fonts, expressions, frame timing, and compatibility checks.",
+    "canonical": "https://mukeshkdesigns.com/tools/lottie-json-inspector"
+  },
+  "page": {
+    "tagline": "Inspect layers, embedded assets, expressions, frame timing, and compatibility warnings inside any Lottie JSON file."
+  },
+  "seoContent": [
+    {
+      "heading": "Why Inspect a Lottie JSON File Before Shipping It?",
+      "paragraphs": [
+        "Most Lottie performance bugs do not look obvious while previewing an animation on screen. A 30 KB icon and a bloated 900 KB file can play side by side and look identical, while hidden After Effects layers (<code>hd: true</code>), forgotten PNG screenshots inside <code>assets[]</code>, or JavaScript expressions (<code>x</code>) quietly break playback on iOS or slow down page loads.",
+        "Our <strong>Lottie JSON Inspector</strong> breaks any <code>.json</code> export into readable metadata, searchable layer trees, extractable image assets, and compatibility audits in seconds — right inside your browser."
+      ]
+    },
+    {
+      "heading": "Understanding Lottie JSON Structure (Layers, Types & Timing)",
+      "paragraphs": [
+        "Every Lottie file stores its canvas bounds (<code>w</code> × <code>h</code>), frame rate (<code>fr</code>), start/end frame range (<code>ip</code> to <code>op</code>), Bodymovin export version (<code>v</code>), and an ordered stack of composition layers (<code>layers[]</code>).",
+        "Layer type codes identify how each element renders: <code>ty: 4</code> for vector <strong>Shape</strong> layers, <code>ty: 0</code> for nested <strong>Precomp</strong> compositions, <code>ty: 2</code> for <strong>Image</strong> assets, <code>ty: 5</code> for <strong>Text</strong> layers, <code>ty: 1</code> for <strong>Solid</strong> fills, and <code>ty: 3</code> for transform <strong>Null</strong> controllers. Checking track mattes (<code>tt</code>), masks, and 3D flags (<code>ddd: 1</code>) helps developers diagnose visual glitches between web, Android, and iOS renderers."
+      ]
+    },
+    {
+      "heading": "Audit & Extract Embedded Assets Instantly",
+      "paragraphs": [
+        "If a designer lost the source PNG artwork bundled inside a Lottie animation, the <strong>Assets</strong> tab detects base64-encoded <code>data:image/...</code> strings inside <code>assets[]</code>, displays live thumbnails alongside their byte size, and lets you download the raw image files in one click. You can also test transparency contrast against checkerboard, white, or dark backdrops while scrubbing frame-by-frame."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can this tool extract images embedded inside a Lottie JSON file?",
+      "answer": "<p>Yes. Open the <strong>Assets</strong> tab after uploading your animation — any embedded base64 PNG, JPEG, WebP, or SVG image inside <code>assets[]</code> shows a preview thumbnail, decoded size, and a <strong>Save Image</strong> button to download the original image asset directly.</p>"
+    },
+    {
+      "question": "Why does the inspector flag After Effects expressions?",
+      "answer": "<p>While <code>lottie-web</code> supports JavaScript expressions in browsers, lightweight runtimes like <code>lottie-ios</code>, Android native renderers, and certain dotLottie players skip or partially support expressions. Flagging expression properties upfront lets you bake keyframes in After Effects before shipping to mobile apps.</p>"
+    },
+    {
+      "question": "What do hidden layers (hd: true) mean for file size?",
+      "answer": "<p>Muted or eyeballed-off layers in After Effects sometimes remain inside the exported JSON marked with <code>\"hd\": true</code>. They add dead bytes without appearing on screen and can be stripped automatically using our <a href=\"/tools/lottie-json-optimizer\">Lottie JSON Optimizer</a>.</p>"
+    },
+    {
+      "question": "Can I pause on an exact frame to inspect visual glitches?",
+      "answer": "<p>Yes. Use the play/pause toggle and frame scrubber slider on the left panel to freeze or step through any frame of the animation, and switch between Checkerboard, Solid White, and Solid Dark backdrops to spot anti-aliasing or alpha edge issues.</p>"
+    },
+    {
+      "question": "Are my Lottie animations uploaded to a server?",
+      "answer": "<p>No. All JSON parsing, asset extraction, and compatibility checks run 100% locally in browser memory — your files stay completely private.</p>"
+    }
+  ]
+}
