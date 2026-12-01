@@ -66,7 +66,7 @@
     "id": "jitter-watermark-remover",
     "name": "Jitter Video Watermark Remover",
     "description": "Remove the jitter.video watermark from Lottie animations (scene.json) exported from Jitter.",
-    "category": "animation-tools",
+    "category": "lottie-tools",
     "url": "jitter-watermark-remover",
     "status": "live",
     "added_date": "2026-05-28"
@@ -75,7 +75,7 @@
     "id": "json-to-mp4-converter",
     "name": "Lottie JSON to MP4 Converter",
     "description": "Convert Lottie JSON animation files to high-quality MP4 video files directly in your browser. Fast, free, and 100% private.",
-    "category": "animation-tools",
+    "category": "lottie-tools",
     "url": "json-to-mp4-converter",
     "status": "live",
     "added_date": "2026-05-28"
@@ -84,7 +84,7 @@
     "id": "json-to-gif-converter",
     "name": "Lottie JSON to GIF Converter",
     "description": "Convert Lottie JSON animations into high-quality GIF images. Customize dimensions, framerate, and background transparency.",
-    "category": "animation-tools",
+    "category": "lottie-tools",
     "url": "json-to-gif-converter",
     "status": "live",
     "added_date": "2026-05-30"
@@ -93,7 +93,7 @@
     "id": "lottie-json-optimizer",
     "name": "Lottie JSON Optimizer",
     "description": "Minify, compress, and reduce file sizes for your Lottie animations without losing visual quality.",
-    "category": "animation-tools",
+    "category": "lottie-tools",
     "url": "lottie-json-optimizer",
     "status": "live",
     "added_date": "2026-05-30"

@@ -11,7 +11,7 @@ $toolName = $toolData['name'] ?? 'Jitter Watermark Remover';
 $moduleCss = 'jitter-watermark-remover';
 $breadcrumbs = [
     ['name' => 'Home', 'url' => '/tools'],
-    ['name' => 'Lottie Tools', 'url' => '/tools/animation-tools']
+    ['name' => 'Lottie Tools', 'url' => '/tools/lottie-tools']
 ];
 include 'common/header.php';
 ?>
