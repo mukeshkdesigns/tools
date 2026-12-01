@@ -97,10 +97,10 @@ include 'common/header.php';
           <div>
             <label for="mp4-quality-select" class="editor-section-label">Video Quality</label>
             <select id="mp4-quality-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="low">Low (Small File)</option>
-              <option value="balanced" selected>Balanced (Recommended)</option>
-              <option value="high">High (Crisp HD)</option>
-              <option value="ultra">Ultra HD (2&times; Sharp)</option>
+              <option value="low">Low</option>
+              <option value="balanced" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="ultra">Ultra (2x)</option>
             </select>
           </div>
         </div>
