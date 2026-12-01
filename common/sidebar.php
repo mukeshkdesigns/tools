@@ -54,7 +54,8 @@ $defaultToolIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="1
         </a>
 
         <?php foreach ($categories as $_sidebarCatSlug => $_sidebarCat): ?>
-          <?php $_catTools = getToolsByCategory($_sidebarCatSlug, $tools); ?>
+          <?php $_catTools = getLiveToolsByCategory($_sidebarCatSlug, $tools); ?>
+          <?php if (empty($_catTools)) continue; ?>
           <div class="nav-category open">
             <div class="nav-category-header" title="<?= htmlspecialchars($_sidebarCat['name']) ?>">
               <a href="/tools/<?= htmlspecialchars($_sidebarCatSlug) ?>" class="nav-category-title">
@@ -66,19 +67,11 @@ $defaultToolIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="1
             <div class="nav-category-list">
               <?php foreach ($_catTools as $_t): ?>
                 <?php $_tIcon = $toolIcons[$_t['id']] ?? $defaultToolIcon; ?>
-                <?php if ($_t['status'] === 'live'): ?>
-                  <?php $_toolHref = strpos($_t['url'], '/') === 0 ? $_t['url'] : '/tools/' . ltrim($_t['url'], '/'); ?>
-                  <a href="<?= htmlspecialchars($_toolHref) ?>" class="nav-tool-link" title="<?= htmlspecialchars($_t['name']) ?>">
-                    <span class="nav-tool-icon"><?= $_tIcon ?></span>
-                    <span class="nav-tool-label"><?= htmlspecialchars($_t['name']) ?></span>
-                  </a>
-                <?php else: ?>
-                  <a href="#" class="nav-tool-link" onclick="return false;" aria-disabled="true" title="<?= htmlspecialchars($_t['name']) ?> (Coming Soon)">
-                    <span class="nav-tool-icon"><?= $_tIcon ?></span>
-                    <span class="nav-tool-label"><?= htmlspecialchars($_t['name']) ?></span>
-                    <span class="tool-badge coming-soon">Soon</span>
-                  </a>
-                <?php endif; ?>
+                <?php $_toolHref = strpos($_t['url'], '/') === 0 ? $_t['url'] : '/tools/' . ltrim($_t['url'], '/'); ?>
+                <a href="<?= htmlspecialchars($_toolHref) ?>" class="nav-tool-link" title="<?= htmlspecialchars($_t['name']) ?>">
+                  <span class="nav-tool-icon"><?= $_tIcon ?></span>
+                  <span class="nav-tool-label"><?= htmlspecialchars($_t['name']) ?></span>
+                </a>
               <?php endforeach; ?>
             </div>
           </div>

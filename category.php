@@ -24,8 +24,8 @@ if (!isset($categories[$categorySlug])) {
 }
 
 $cat = $categories[$categorySlug];
-$categoryTools = getToolsByCategory($categorySlug, $tools);
-$liveCount = countLiveTools($categorySlug, $tools);
+$categoryTools = getLiveToolsByCategory($categorySlug, $tools);
+$liveCount = count($categoryTools);
 
 $pageTitle = $cat['name'] . ' — Free Online Tools | Mukesh K Designs Tools';
 $toolName = $cat['name'];
@@ -43,9 +43,6 @@ include 'common/header.php';
         <p class="tool-tagline"><?= htmlspecialchars($cat['description']) ?></p>
         <span class="mkd-badge" style="margin-top: 1rem;">
             <?= $liveCount ?> tool<?= $liveCount !== 1 ? 's' : '' ?> available
-            <?php $soonCount = count($categoryTools) - $liveCount; if ($soonCount > 0): ?>
-                &middot; <?= $soonCount ?> coming soon
-            <?php endif; ?>
         </span>
     </div>
     <?php include __DIR__ . '/common/tool-header-ad.php'; ?>
@@ -56,20 +53,12 @@ include 'common/header.php';
     <section>
         <div class="tools-grid">
             <?php foreach ($categoryTools as $tool): ?>
-                <?php if ($tool['status'] === 'live'): ?>
-                    <?php $tUrl = strpos($tool['url'], '/') === 0 ? $tool['url'] : '/tools/' . ltrim($tool['url'], '/'); ?>
-                    <a href="<?= htmlspecialchars($tUrl) ?>" class="tool-card animate-in" id="tool-<?= htmlspecialchars($tool['id']) ?>">
-                        <h3><?= htmlspecialchars($tool['name']) ?></h3>
-                        <p><?= htmlspecialchars($tool['description']) ?></p>
-                        <span class="tool-card-link">Use Tool <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                    </a>
-                <?php else: ?>
-                    <div class="tool-card coming-soon animate-in">
-                        <h3><?= htmlspecialchars($tool['name']) ?></h3>
-                        <p><?= htmlspecialchars($tool['description']) ?></p>
-                        <span class="tool-card-link">Coming Soon</span>
-                    </div>
-                <?php endif; ?>
+                <?php $tUrl = strpos($tool['url'], '/') === 0 ? $tool['url'] : '/tools/' . ltrim($tool['url'], '/'); ?>
+                <a href="<?= htmlspecialchars($tUrl) ?>" class="tool-card animate-in" id="tool-<?= htmlspecialchars($tool['id']) ?>">
+                    <h3><?= htmlspecialchars($tool['name']) ?></h3>
+                    <p><?= htmlspecialchars($tool['description']) ?></p>
+                    <span class="tool-card-link">Use Tool <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                </a>
             <?php endforeach; ?>
         </div>
     </section>
