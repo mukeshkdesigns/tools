@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const conversionSection = document.getElementById('conversion-section');
     const lottiePreview     = document.getElementById('lottie-preview');
     const loadedFilename    = document.getElementById('loaded-filename');
+    const controlsTitle     = document.getElementById('controls-panel-title');
+    const exportFormatBadge = document.getElementById('export-format-badge');
     
     // Settings DOM Refs
     const presetBtns        = document.querySelectorAll('.preset-btn');
@@ -179,6 +181,8 @@ document.addEventListener('DOMContentLoaded', () => {
         uploadSection.style.display = 'none';
         conversionSection.style.display = 'block';
         loadedFilename.textContent = currentFilename;
+        if (controlsTitle) controlsTitle.textContent = 'GIF Export Settings';
+        if (exportFormatBadge) exportFormatBadge.textContent = '.JSON → .GIF';
         
         // Calculate dimensions from JSON
         let scaledW = parseInt(currentJsonData.w) || 800;
@@ -221,8 +225,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (emptyState) emptyState.style.display = 'flex';
         if (activeStage) activeStage.style.display = 'none';
         loadedFilename.textContent = 'No file loaded';
-        uploadSection.style.display = 'block';
+        uploadSection.style.display = 'flex';
         conversionSection.style.display = 'none';
+        if (controlsTitle) controlsTitle.textContent = 'Upload Animation';
+        if (exportFormatBadge) exportFormatBadge.textContent = '.JSON';
         currentJsonData = null;
         fileInput.value = '';
         lottieContainer.innerHTML = '';

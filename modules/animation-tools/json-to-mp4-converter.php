@@ -34,20 +34,23 @@ include 'common/header.php';
 <div class="tool-area editor-shell" id="tool-area">
   <div class="editor-workspace">
 
-    <!-- Left Column: Upload & MP4 Export Settings -->
-    <section class="editor-controls-panel" aria-label="MP4 Export Settings">
+    <!-- Left Column: Upload & Video Export Settings -->
+    <section class="editor-controls-panel" aria-label="Upload Animation and Video Export Settings">
       <div class="editor-panel-header">
-        <h2 class="editor-panel-title">Video Export Settings</h2>
-        <span class="mkd-badge" id="export-format-badge">.JSON &rarr; .MP4</span>
+        <h2 class="editor-panel-title" id="controls-panel-title">Upload Animation</h2>
+        <span class="mkd-badge" id="export-format-badge">.JSON</span>
       </div>
 
       <!-- File Upload -->
-      <div id="upload-section">
-        <span class="editor-section-label">1. Upload Lottie File</span>
-        <div id="drop-zone" class="editor-dropzone">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Click or drag your Lottie .json file here to convert to MP4</p>
+      <div id="upload-section" class="jitter-upload-wrap">
+        <span class="editor-section-label">1. Select Lottie File</span>
+        <div id="drop-zone" class="editor-dropzone is-stretch">
+          <div class="dropzone-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          </div>
+          <h3 class="dropzone-title">Upload your Lottie JSON</h3>
+          <p class="dropzone-subtitle">Drop your .json animation here or browse to export crisp MP4 or transparent WebM video.</p>
+          <span class="dropzone-browse-pill">Choose .JSON File</span>
           <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
         </div>
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
@@ -104,12 +107,12 @@ include 'common/header.php';
         <!-- Empty State -->
         <div id="preview-empty-state" class="editor-empty-state">
           <div class="editor-empty-tile single">
-            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">MP4 Canvas</span>
+            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Video Canvas</span>
             <div class="editor-empty-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
             </div>
             <span class="editor-empty-label">Video Render Stage</span>
-            <span class="editor-empty-sub">Upload a Lottie .json file on the left to preview and export crisp H.264 MP4 video.</span>
+            <span class="editor-empty-sub">Upload a Lottie .json file on the left to preview and export crisp MP4 or transparent WebM video.</span>
           </div>
         </div>
 
@@ -135,6 +138,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=8"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=9"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

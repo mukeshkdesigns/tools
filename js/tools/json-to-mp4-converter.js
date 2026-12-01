@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lottiePreview     = document.getElementById('lottie-preview');
     const mp4ResultVideo    = document.getElementById('mp4-result-video');
     const loadedFilename    = document.getElementById('loaded-filename');
+    const controlsTitle     = document.getElementById('controls-panel-title');
     const exportFormatBadge = document.getElementById('export-format-badge');
     const bgColorSelect     = document.getElementById('bg-color-select');
     const qualitySelect     = document.getElementById('mp4-quality-select');
@@ -155,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (emptyState) emptyState.style.display = 'flex';
         if (activeStage) activeStage.style.display = 'none';
         loadedFilename.textContent = 'No file loaded';
-        uploadSection.style.display = 'block';
+        uploadSection.style.display = 'flex';
         conversionSection.style.display = 'none';
         currentJsonData = null;
         fileInput.value = '';
@@ -167,6 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
             mp4ResultVideo.style.display = 'none';
         }
         if (lottiePreview) lottiePreview.style.display = '';
+        syncModeUI();
     });
 
     function isTransparentMode() {
@@ -175,8 +177,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function syncModeUI() {
         const isTrans = isTransparentMode();
+        const hasFile = !!currentJsonData;
+        if (controlsTitle) {
+            controlsTitle.textContent = hasFile ? 'Video Export Settings' : 'Upload Animation';
+        }
         if (exportFormatBadge) {
-            exportFormatBadge.textContent = isTrans ? '.JSON → .WEBM' : '.JSON → .MP4';
+            exportFormatBadge.textContent = !hasFile ? '.JSON' : (isTrans ? '.JSON → .WEBM' : '.JSON → .MP4');
         }
         if (convertBtn) {
             convertBtn.textContent = isTrans ? 'Convert to WebM' : 'Convert to MP4';
