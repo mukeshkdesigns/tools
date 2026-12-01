@@ -347,14 +347,17 @@ function initCustomSelects(root = document) {
           chooseOption(idx);
         });
 
-        optBtn.addEventListener('mouseenter', () => {
-          setFocused(idx);
-        });
-
         menu.appendChild(optBtn);
         optionButtons.push(optBtn);
       });
     }
+
+    menu.addEventListener('mousemove', () => {
+      if (focusedIdx !== -1) setFocused(-1);
+    });
+    menu.addEventListener('mouseleave', () => {
+      if (focusedIdx !== -1) setFocused(-1);
+    });
 
     function setFocused(idx) {
       focusedIdx = idx;
@@ -379,11 +382,11 @@ function initCustomSelects(root = document) {
       const rect = trigger.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
       const spaceAbove = rect.top;
-      const needed = Math.min(menu.scrollHeight || 220, 240) + 14;
+      const needed = Math.min(optionButtons.length * 44 + 24, 240);
       wrapper.classList.toggle('is-open-up', spaceBelow < needed && spaceAbove > spaceBelow);
     }
 
-    function openMenu() {
+    function openMenu(viaKeyboard = false) {
       if (select.disabled) return;
       document.querySelectorAll('.mkd-select.is-open').forEach(other => {
         if (other !== wrapper && typeof other.__closeMkdSelect === 'function') {
@@ -395,9 +398,13 @@ function initCustomSelects(root = document) {
       wrapper.classList.add('is-open');
       trigger.setAttribute('aria-expanded', 'true');
       const startIdx = select.selectedIndex >= 0 ? select.selectedIndex : 0;
-      setFocused(startIdx);
-      if (optionButtons[startIdx]) {
-        optionButtons[startIdx].scrollIntoView({ block: 'nearest' });
+      if (viaKeyboard) {
+        setFocused(startIdx);
+        if (optionButtons[startIdx]) {
+          optionButtons[startIdx].scrollIntoView({ block: 'nearest' });
+        }
+      } else {
+        setFocused(-1);
       }
     }
 
@@ -454,11 +461,11 @@ function initCustomSelects(root = document) {
       const isOpen = wrapper.classList.contains('is-open');
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        if (!isOpen) openMenu();
+        if (!isOpen) openMenu(true);
         else moveFocus(1);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        if (!isOpen) openMenu();
+        if (!isOpen) openMenu(true);
         else moveFocus(-1);
       } else if (e.key === 'Home' && isOpen) {
         e.preventDefault();
@@ -471,7 +478,7 @@ function initCustomSelects(root = document) {
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (!isOpen) {
-          openMenu();
+          openMenu(true);
         } else if (focusedIdx >= 0) {
           chooseOption(focusedIdx);
         } else {

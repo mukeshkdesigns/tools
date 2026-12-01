@@ -105,6 +105,7 @@ include 'common/header.php';
         <div id="preview-stage-active" style="display: none; width: 100%;">
           <div class="editor-preview-frame checkerboard-stage mp4-stage">
             <lottie-player id="lottie-preview" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+            <video id="mp4-result-video" controls autoplay loop muted playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: var(--radius-md); background: #000;"></video>
           </div>
         </div>
       </div>
@@ -122,6 +123,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=5"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=6"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

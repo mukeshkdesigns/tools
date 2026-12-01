@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const uploadSection     = document.getElementById('upload-section');
     const conversionSection = document.getElementById('conversion-section');
     const lottiePreview     = document.getElementById('lottie-preview');
+    const mp4ResultVideo    = document.getElementById('mp4-result-video');
     const loadedFilename    = document.getElementById('loaded-filename');
     const bgColorSelect     = document.getElementById('bg-color-select');
     const convertBtn        = document.getElementById('convert-btn');
@@ -118,6 +119,13 @@ document.addEventListener('DOMContentLoaded', () => {
         uploadSection.style.display = 'none';
         conversionSection.style.display = 'block';
         loadedFilename.textContent = currentFilename;
+        if (mp4ResultVideo) {
+            mp4ResultVideo.pause();
+            mp4ResultVideo.removeAttribute('src');
+            mp4ResultVideo.load();
+            mp4ResultVideo.style.display = 'none';
+        }
+        if (lottiePreview) lottiePreview.style.display = '';
         if (previewBlobUrl) { URL.revokeObjectURL(previewBlobUrl); previewBlobUrl = null; }
         const blob = new Blob([JSON.stringify(currentJsonData)], { type: 'application/json' });
         previewBlobUrl = URL.createObjectURL(blob);
@@ -145,6 +153,13 @@ document.addEventListener('DOMContentLoaded', () => {
         currentJsonData = null;
         fileInput.value = '';
         lottieContainer.innerHTML = '';
+        if (mp4ResultVideo) {
+            mp4ResultVideo.pause();
+            mp4ResultVideo.removeAttribute('src');
+            mp4ResultVideo.load();
+            mp4ResultVideo.style.display = 'none';
+        }
+        if (lottiePreview) lottiePreview.style.display = '';
     });
 
     bgColorSelect.addEventListener('change', () => {
@@ -189,7 +204,8 @@ document.addEventListener('DOMContentLoaded', () => {
             clone.setAttribute('height', height);
             clone.setAttribute('viewBox', `0 0 ${width} ${height}`);
 
-            const svgStr = new XMLSerializer().serializeToString(clone);
+            const rawSvgStr = new XMLSerializer().serializeToString(clone);
+            const svgStr = rawSvgStr.replace(/url\((['"]?)(?:https?:|file:|blob:)[^#)'"]*#/gi, 'url($1#');
             const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
             const url = URL.createObjectURL(blob);
 
@@ -227,8 +243,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const candidateLevels = Array.from(new Set([minLevel.code, '2a', '32', '33', '1f']));
 
         const avcConfigs = [];
-        const profiles = ['42E0', '4200', '4d00', '6400'];
-        for (const hw of ['prefer-software', 'no-preference']) {
+        const profiles = ['4200', '42E0', '4d00', '6400'];
+        for (const hw of ['no-preference', 'prefer-software']) {
             for (const prof of profiles) {
                 for (const lvl of candidateLevels) {
                     avcConfigs.push({
@@ -321,6 +337,9 @@ document.addEventListener('DOMContentLoaded', () => {
             lottieContainer.style.width  = fw + 'px';
             lottieContainer.style.height = fh + 'px';
 
+            if (typeof window.lottie.setLocationHref === 'function') {
+                window.lottie.setLocationHref('');
+            }
             const animItem = window.lottie.loadAnimation({
                 container: lottieContainer,
                 renderer: 'svg',
@@ -428,6 +447,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 URL.revokeObjectURL(mp4BlobUrl);
             }
             mp4BlobUrl = URL.createObjectURL(new Blob([muxTarget.buffer], { type: 'video/mp4' }));
+            if (mp4ResultVideo) {
+                mp4ResultVideo.src = mp4BlobUrl;
+                mp4ResultVideo.style.display = 'block';
+                if (lottiePreview) lottiePreview.style.display = 'none';
+                mp4ResultVideo.play().catch(() => {});
+            }
             updateProgress(100, '✅ Done!');
             progressBar.style.background = '#22c55e';
 
