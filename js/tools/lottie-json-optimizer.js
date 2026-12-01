@@ -36,9 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const sizeReduction        = document.getElementById('size-reduction');
 
     const modeHints = {
-        balanced: 'Great compression, 100% safe for all animations.',
-        maximum:  'Smallest file size. Removes hidden & empty elements.',
-        quality:  'Light compression. Keeps all original vector precision.'
+        quality:  'Light compression. Keeps maximum vector precision and original assets.',
+        balanced: 'Recommended balance of file size and animation quality.',
+        maximum:  'Smallest file size. Removes hidden elements and compresses assets more aggressively.'
     };
 
     let originalBlobUrl        = null;

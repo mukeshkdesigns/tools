@@ -83,11 +83,11 @@ include 'common/header.php';
         <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
           <label for="opt-mode-select" class="editor-section-label">Optimization Mode</label>
           <select id="opt-mode-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-            <option value="balanced" selected>Balanced (Recommended)</option>
-            <option value="maximum">Max Compression</option>
-            <option value="quality">High Quality</option>
+            <option value="quality">Low Compression</option>
+            <option value="balanced" selected>Medium Compression</option>
+            <option value="maximum">High Compression</option>
           </select>
-          <p id="opt-mode-hint" style="font-size: 0.8rem; color: var(--subtext); margin-top: 0.55rem; margin-bottom: 0;">Great compression, 100% safe for all animations.</p>
+          <p id="opt-mode-hint" style="font-size: 0.8rem; color: var(--subtext); margin-top: 0.55rem; margin-bottom: 0;">Recommended balance of file size and animation quality.</p>
         </div>
 
         <p id="optimization-error-msg" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
@@ -187,6 +187,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/lottie-json-optimizer.js?v=7"></script>
+<script src="/tools/js/tools/lottie-json-optimizer.js?v=8"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
