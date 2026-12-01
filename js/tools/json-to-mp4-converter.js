@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const beforePreviewWrap = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
-    const outputStatusBadge = document.getElementById('output-status-badge');
     const outputDownloadWrap = document.getElementById('output-download-wrap');
     const emptyPreviewTitle = document.getElementById('empty-preview-title');
     const emptyPreviewSub   = document.getElementById('empty-preview-sub');
@@ -143,10 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         if (emptyPreviewTitle) emptyPreviewTitle.textContent = 'Ready to Convert';
         if (emptyPreviewSub) emptyPreviewSub.textContent = 'Choose Background & Quality on the left, then click Convert to preview and download your video.';
-        if (outputStatusBadge) {
-            outputStatusBadge.textContent = 'Ready';
-            outputStatusBadge.style.color = 'var(--subtext)';
-        }
 
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
@@ -221,10 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (activeStage) activeStage.style.display = 'none';
         if (emptyState && currentJsonData) emptyState.style.display = 'flex';
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
-        if (outputStatusBadge && currentJsonData) {
-            outputStatusBadge.textContent = 'Ready';
-            outputStatusBadge.style.color = 'var(--subtext)';
-        }
         if (progressContainer) progressContainer.style.display = 'none';
         if (convertBtn && currentJsonData) {
             convertBtn.disabled = false;
@@ -644,10 +635,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 mp4ResultVideo.style.background = isTransparent ? 'transparent' : '#ffffff';
                 mp4ResultVideo.src = videoBlobUrl;
                 mp4ResultVideo.play().catch(() => {});
-            }
-            if (outputStatusBadge) {
-                outputStatusBadge.textContent = isTransparent ? 'WebM Transparent' : 'MP4 Solid White';
-                outputStatusBadge.style.color = 'var(--success)';
             }
             if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
 

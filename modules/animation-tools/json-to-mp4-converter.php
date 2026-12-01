@@ -119,7 +119,6 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Converted Video Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Video Preview</h2>
-        <span class="mkd-badge" id="output-status-badge">Waiting</span>
       </div>
 
       <div class="editor-stage stage-direct">
@@ -163,6 +162,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=11"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=12"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
