@@ -43,7 +43,6 @@ include 'common/header.php';
 
       <!-- File Upload -->
       <div id="upload-section" class="jitter-upload-wrap">
-        <span class="editor-section-label">1. Select Lottie File</span>
         <div id="drop-zone" class="editor-dropzone is-stretch">
           <div id="drop-zone-default">
             <div class="dropzone-icon-wrap">
