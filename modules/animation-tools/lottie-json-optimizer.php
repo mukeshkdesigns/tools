@@ -11,7 +11,7 @@ $toolName = $toolData['name'] ?? 'Lottie JSON Optimizer';
 $moduleCss = 'lottie-json-optimizer';
 $breadcrumbs = [
     ['name' => 'Home', 'url' => '/tools'],
-    ['name' => 'Animation Tools', 'url' => '/tools/animation-tools']
+    ['name' => 'Lottie Tools', 'url' => '/tools/animation-tools']
 ];
 include 'common/header.php';
 ?>
