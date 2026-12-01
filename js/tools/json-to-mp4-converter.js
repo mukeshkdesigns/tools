@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentJsonData = null;
     let currentFilename = 'animation.json';
     let mp4BlobUrl = null;
+    let previewBlobUrl = null;
 
     // --- CROSS CONNECTION (from Watermark Remover) ---
     // Try sessionStorage first (for backward compatibility if any old tab remains)
@@ -117,8 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
         uploadSection.style.display = 'none';
         conversionSection.style.display = 'block';
         loadedFilename.textContent = currentFilename;
+        if (previewBlobUrl) { URL.revokeObjectURL(previewBlobUrl); previewBlobUrl = null; }
         const blob = new Blob([JSON.stringify(currentJsonData)], { type: 'application/json' });
-        lottiePreview.load(URL.createObjectURL(blob));
+        previewBlobUrl = URL.createObjectURL(blob);
+        lottiePreview.load(previewBlobUrl);
         progressContainer.style.display = 'none';
         progressBar.style.width = '0%';
         progressBar.style.background = 'var(--accent)';
@@ -178,8 +181,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Rasterize an SVG element onto a canvas at exact pixel dimensions
     function rasterizeSVG(svgEl, width, height) {
         return new Promise((resolve, reject) => {
-            // Clone and set explicit dimensions on the SVG
+            // Clone and set explicit dimensions + namespaces on the SVG
             const clone = svgEl.cloneNode(true);
+            clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
             clone.setAttribute('width', width);
             clone.setAttribute('height', height);
             clone.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -201,7 +206,86 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- CONVERSION ENGINE (SVG renderer approach) ---
+    // Pick a universally playable H.264 (AVC) WebCodecs configuration (no B-frames)
+    async function selectVideoEncoderConfig(fw, fh, fps) {
+        const mbW = Math.ceil(fw / 16);
+        const mbH = Math.ceil(fh / 16);
+        const frameMBs = mbW * mbH;
+        const mbRate = frameMBs * fps;
+        const bitrate = Math.min(12_000_000, Math.max(2_500_000, Math.round(fw * fh * fps * 0.15)));
+
+        const levels = [
+            { code: '1f', maxMBs: 3600, maxRate: 108000 },
+            { code: '20', maxMBs: 5120, maxRate: 216000 },
+            { code: '28', maxMBs: 8192, maxRate: 245760 },
+            { code: '2a', maxMBs: 8704, maxRate: 522240 },
+            { code: '32', maxMBs: 22080, maxRate: 589824 },
+            { code: '33', maxMBs: 36864, maxRate: 983040 },
+            { code: '34', maxMBs: 36864, maxRate: 2073600 }
+        ];
+        const minLevel = levels.find(l => frameMBs <= l.maxMBs && mbRate <= l.maxRate) || levels[levels.length - 1];
+        const candidateLevels = Array.from(new Set([minLevel.code, '2a', '32', '33', '1f']));
+
+        const avcConfigs = [];
+        const profiles = ['42E0', '4200', '4d00', '6400'];
+        for (const hw of ['prefer-software', 'no-preference']) {
+            for (const prof of profiles) {
+                for (const lvl of candidateLevels) {
+                    avcConfigs.push({
+                        muxerCodec: 'avc',
+                        encoderConfig: {
+                            codec: `avc1.${prof}${lvl}`,
+                            width: fw,
+                            height: fh,
+                            bitrate,
+                            framerate: fps,
+                            hardwareAcceleration: hw,
+                            latencyMode: 'realtime',
+                            avc: { format: 'avc' }
+                        }
+                    });
+                }
+            }
+        }
+
+        // Fallback to VP9 only if browser lacks H.264 WebCodecs support
+        const vp9Level = (frameMBs * 256 > 921600 || fps > 30) ? '41' : '31';
+        const fallbackConfigs = [
+            ...avcConfigs,
+            {
+                muxerCodec: 'vp9',
+                encoderConfig: {
+                    codec: `vp09.00.${vp9Level}.08`,
+                    width: fw,
+                    height: fh,
+                    bitrate,
+                    framerate: fps,
+                    latencyMode: 'quality'
+                }
+            }
+        ];
+
+        for (const candidate of fallbackConfigs) {
+            try {
+                const support = await VideoEncoder.isConfigSupported(candidate.encoderConfig);
+                if (support && support.supported) {
+                    const resolvedConfig = Object.assign({}, support.config || candidate.encoderConfig);
+                    if (candidate.encoderConfig.avc) {
+                        resolvedConfig.avc = candidate.encoderConfig.avc;
+                    }
+                    return {
+                        muxerCodec: candidate.muxerCodec,
+                        encoderConfig: resolvedConfig
+                    };
+                }
+            } catch (e) {
+                // Continue probing next candidate codec
+            }
+        }
+        throw new Error('No supported MP4 video encoder found in this browser.');
+    }
+
+    // --- CONVERSION ENGINE (SVG renderer + H.264 MP4) ---
     convertBtn.addEventListener('click', async () => {
         convertBtn.style.display = 'none';
         cancelBtn.style.display = 'none';
@@ -215,29 +299,31 @@ document.addEventListener('DOMContentLoaded', () => {
             await loadScript('https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js');
             if (!window.lottie) throw new Error('Lottie library failed to load.');
 
-            const jsonW = parseInt(currentJsonData.w) || 800;
-            const jsonH = parseInt(currentJsonData.h) || 600;
-            const fps   = parseFloat(currentJsonData.fr) || 30;
-            const ip    = parseFloat(currentJsonData.ip) || 0;
-            const op    = parseFloat(currentJsonData.op) || (fps * 3);
+            const jsonW = parseInt(currentJsonData.w, 10) || 800;
+            const jsonH = parseInt(currentJsonData.h, 10) || 600;
+            const rawFps = parseFloat(currentJsonData.fr);
+            const fps   = (Number.isFinite(rawFps) && rawFps > 0) ? rawFps : 30;
+            const rawIp = parseFloat(currentJsonData.ip);
+            const ip    = Number.isFinite(rawIp) ? rawIp : 0;
+            const rawOp = parseFloat(currentJsonData.op);
+            const op    = (Number.isFinite(rawOp) && rawOp > ip) ? rawOp : (ip + fps * 3);
             const totalFrames = Math.max(1, Math.round(op - ip));
             const bgStr = bgColorSelect.value;
 
-            // Even dimensions for VP9
-            const fw = jsonW % 2 === 0 ? jsonW : jsonW - 1;
-            const fh = jsonH % 2 === 0 ? jsonH : jsonH - 1;
+            // Even dimensions required by YUV420 H.264 / VP9 encoders
+            const fw = Math.max(2, jsonW % 2 === 0 ? jsonW : jsonW - 1);
+            const fh = Math.max(2, jsonH % 2 === 0 ? jsonH : jsonH - 1);
 
             updateProgress(12, 'Setting up SVG renderer...');
 
             // Use SVG renderer — NO DPR scaling issues, resolution independent
-            // This is the same renderer that <lottie-player> uses for the preview
             lottieContainer.innerHTML = '';
             lottieContainer.style.width  = fw + 'px';
             lottieContainer.style.height = fh + 'px';
 
             const animItem = window.lottie.loadAnimation({
                 container: lottieContainer,
-                renderer: 'svg',      // SVG, not canvas — avoids all DPR issues
+                renderer: 'svg',
                 loop: false,
                 autoplay: false,
                 animationData: JSON.parse(JSON.stringify(currentJsonData))
@@ -245,53 +331,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Wait for all assets to load
             updateProgress(15, 'Loading animation assets...');
-            await new Promise(resolve => {
-                const timeout = setTimeout(resolve, 10000);
-                animItem.addEventListener('DOMLoaded', () => { clearTimeout(timeout); resolve(); });
-            });
-            await new Promise(r => setTimeout(r, 500));
+            if (!animItem.isLoaded) {
+                await new Promise(resolve => {
+                    const timeout = setTimeout(resolve, 10000);
+                    animItem.addEventListener('DOMLoaded', () => { clearTimeout(timeout); resolve(); });
+                });
+            }
+            await new Promise(r => setTimeout(r, 350));
 
             // Verify SVG element exists
             const svgEl = lottieContainer.querySelector('svg');
             if (!svgEl) throw new Error('Lottie SVG not found.');
 
-            updateProgress(18, `${fw}×${fh}px — ${totalFrames} frames @ ${fps}fps`);
+            const effectiveTotalFrames = Math.max(1, Math.round(animItem.totalFrames || totalFrames));
+            const selectedCodec = await selectVideoEncoderConfig(fw, fh, fps);
+            updateProgress(18, `${fw}×${fh}px — ${effectiveTotalFrames} frames @ ${fps}fps`);
 
             // Set up output canvas at exact JSON resolution
             outputCanvas.width  = fw;
             outputCanvas.height = fh;
             const outCtx = outputCanvas.getContext('2d');
 
-            // Set up muxer
+            // Set up muxer (universal H.264 avc1 by default)
             const { Muxer, ArrayBufferTarget } = Mp4Muxer;
             const muxTarget = new ArrayBufferTarget();
             const muxer = new Muxer({
                 target: muxTarget,
-                video: { codec: 'vp9', width: fw, height: fh },
+                video: { codec: selectedCodec.muxerCodec, width: fw, height: fh },
                 fastStart: 'in-memory'
             });
 
             // Set up encoder
             let encError = null;
             const encoder = new VideoEncoder({
-                output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+                output: (chunk, meta) => {
+                    try {
+                        muxer.addVideoChunk(chunk, meta);
+                    } catch (e) {
+                        encError = e;
+                    }
+                },
                 error: e => { encError = e; }
             });
-            encoder.configure({
-                codec: 'vp09.00.10.08',
-                width: fw, height: fh,
-                bitrate: 5_000_000,
-                framerate: fps,
-                latencyMode: 'quality'
-            });
-            await new Promise(r => setTimeout(r, 150));
+            encoder.configure(selectedCodec.encoderConfig);
+            await new Promise(r => setTimeout(r, 80));
             if (encError) throw new Error('Encoder init: ' + encError.message);
 
             updateProgress(25, 'Encoding frames...');
-            const frameUs = Math.round((1 / fps) * 1_000_000);
+            const keyframeInterval = Math.max(1, Math.round(fps));
 
-            for (let i = 0; i < totalFrames; i++) {
-                // Seek animation to frame i
+            for (let i = 0; i < effectiveTotalFrames; i++) {
+                // lottie-web goToAndStop(frame, true) expects frame offset starting at 0
                 animItem.goToAndStop(i, true);
 
                 // Rasterize the SVG onto our canvas
@@ -305,13 +395,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 outCtx.drawImage(img, 0, 0, fw, fh);
 
-                // Encode frame
-                const vf = new VideoFrame(outputCanvas, { timestamp: i * frameUs });
-                encoder.encode(vf, { keyFrame: i % Math.round(fps * 2) === 0 });
+                // Encode frame with exact timestamp and duration so players compute total length accurately
+                const timestamp = Math.round((i / fps) * 1_000_000);
+                const nextTimestamp = Math.round(((i + 1) / fps) * 1_000_000);
+                const duration = Math.max(1, nextTimestamp - timestamp);
+                const vf = new VideoFrame(outputCanvas, { timestamp, duration });
+                encoder.encode(vf, { keyFrame: i === 0 || (i % keyframeInterval === 0) });
                 vf.close();
 
+                if (encoder.encodeQueueSize > 8) {
+                    await new Promise(r => setTimeout(r, 10));
+                }
+
                 if (encError) throw encError;
-                updateProgress(25 + Math.round((i / totalFrames) * 63), `Frame ${i + 1} / ${totalFrames}`);
+                updateProgress(25 + Math.round(((i + 1) / effectiveTotalFrames) * 63), `Frame ${i + 1} / ${effectiveTotalFrames}`);
             }
 
             animItem.destroy();
@@ -320,9 +417,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             updateProgress(90, 'Finalizing...');
             await encoder.flush();
+            encoder.close();
             if (encError) throw encError;
             muxer.finalize();
+            if (!muxTarget.buffer || muxTarget.buffer.byteLength === 0) {
+                throw new Error('Generated MP4 file was empty.');
+            }
 
+            if (mp4BlobUrl) {
+                URL.revokeObjectURL(mp4BlobUrl);
+            }
             mp4BlobUrl = URL.createObjectURL(new Blob([muxTarget.buffer], { type: 'video/mp4' }));
             updateProgress(100, '✅ Done!');
             progressBar.style.background = '#22c55e';
