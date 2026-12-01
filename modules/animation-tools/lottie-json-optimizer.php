@@ -33,151 +33,124 @@ include 'common/header.php';
     <!-- Left Column: Upload & Optimization Controls -->
     <section class="editor-controls-panel" aria-label="Upload and Optimization Settings">
       <div class="editor-panel-header">
-        <h2 class="editor-panel-title">Animation Controls</h2>
-        <span class="mkd-badge">.JSON</span>
+        <h2 class="editor-panel-title" id="controls-panel-title">Upload Animation</h2>
+        <span class="mkd-badge" id="export-format-badge">.JSON</span>
       </div>
 
       <!-- File Upload -->
-      <div>
-        <span class="editor-section-label">1. Upload Lottie File</span>
-        <div id="drop-zone" class="editor-dropzone">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-          <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Click or drag a Lottie .json file here</p>
+      <div id="upload-section" class="jitter-upload-wrap">
+        <div id="drop-zone" class="editor-dropzone is-stretch">
+          <div id="drop-zone-default">
+            <div class="dropzone-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            </div>
+            <h3 class="dropzone-title">Upload your Lottie JSON</h3>
+            <p class="dropzone-subtitle">Drop your .json animation here or browse to shrink file size without losing quality.</p>
+            <span class="dropzone-browse-pill">Choose .JSON File</span>
+          </div>
+          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <div>
+              <strong style="display: block; font-size: 0.88rem; color: var(--text-color);">Upload Another File</strong>
+              <span style="display: block; font-size: 0.78rem; color: var(--subtext);">Drop or click here to upload another .json</span>
+            </div>
+          </div>
           <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
         </div>
         <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
       </div>
 
-      <!-- Optimization Modes -->
-      <div>
-        <span class="editor-section-label">2. Optimization Mode</span>
-        <div class="opt-modes opt-modes-stack">
-          <!-- Balanced -->
-          <label class="mode-card is-selected">
-            <input type="radio" name="opt_mode" value="balanced" checked style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
-              <h4>Balanced</h4>
-              <span class="mkd-badge" style="background: var(--accent); color: var(--accent-text); border-color: var(--accent);">Recommended</span>
+      <!-- Uploaded JSON Preview + File Details -->
+      <div id="before-preview-wrap" class="preview-file-card" style="display: none;">
+        <div class="uploaded-preview-wrap">
+          <div class="editor-preview-frame checkerboard-stage before-compact">
+            <lottie-player id="lottie-original" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+          </div>
+        </div>
+        <div id="file-details-card" class="uploaded-file-list">
+          <div class="uploaded-file-row">
+            <span class="uploaded-file-icon">JSON</span>
+            <div class="uploaded-file-meta">
+              <span class="uploaded-file-name" id="detail-filename">-</span>
+              <span class="uploaded-file-size" id="detail-filesize">-</span>
             </div>
-            <p>Great compression, 100% safe for all animations.</p>
-          </label>
-
-          <!-- Maximum Compression -->
-          <label class="mode-card">
-            <input type="radio" name="opt_mode" value="maximum" style="display: none;">
-            <h4>Max Compression</h4>
-            <p>Smallest file size. Removes hidden &amp; empty elements.</p>
-          </label>
-
-          <!-- High Quality -->
-          <label class="mode-card">
-            <input type="radio" name="opt_mode" value="quality">
-            <h4>High Quality</h4>
-            <p>Light compression. Keeps all original vector precision.</p>
-          </label>
+          </div>
         </div>
       </div>
 
-      <div style="margin-top: auto;">
-        <button type="button" id="trigger-optimization-btn" class="btn btn-primary btn-full" disabled>
-          Optimize Animation
-        </button>
+      <!-- Active Optimization Settings & Trigger -->
+      <div id="optimization-section" style="display: none; width: 100%; margin-top: auto;">
+        <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
+          <label for="opt-mode-select" class="editor-section-label">Optimization Mode</label>
+          <select id="opt-mode-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+            <option value="balanced" selected>Balanced (Recommended)</option>
+            <option value="maximum">Max Compression</option>
+            <option value="quality">High Quality</option>
+          </select>
+          <p id="opt-mode-hint" style="font-size: 0.8rem; color: var(--subtext); margin-top: 0.55rem; margin-bottom: 0;">Great compression, 100% safe for all animations.</p>
+        </div>
+
+        <p id="optimization-error-msg" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
+
+        <button type="button" id="trigger-optimization-btn" class="btn btn-primary btn-full btn-progress">Optimize Animation</button>
       </div>
     </section>
 
-    <!-- Right Column: Live Preview Canvas -->
-    <section class="editor-preview-panel" aria-label="Animation Preview">
+    <!-- Right Column: Optimized Output Preview -->
+    <section class="editor-preview-panel" aria-label="Optimized Animation Preview">
       <div class="editor-panel-header">
-        <h2 class="editor-panel-title">Live Preview</h2>
-        <span class="mkd-badge">Before &amp; After</span>
+        <h2 class="editor-panel-title">Optimized Preview</h2>
       </div>
 
-      <div class="editor-stage">
-        <!-- Empty State (Shown before file upload) -->
-        <div id="preview-empty-state" class="editor-empty-state">
-          <div class="editor-empty-cards">
-            <div class="editor-empty-tile">
-              <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Original</span>
-              <div class="editor-empty-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
-              <span class="editor-empty-label">Source Lottie</span>
-              <span class="editor-empty-sub">Plays your original .json file for side-by-side comparison.</span>
+      <div class="editor-stage stage-direct">
+        <!-- Empty State (Shown before optimization) -->
+        <div id="preview-empty-state" class="editor-empty-state" style="padding: 0; flex: 1;">
+          <div class="editor-empty-tile single" style="flex: 1; width: 100%;">
+            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Optimized Canvas</span>
+            <div class="editor-empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
             </div>
-            <div class="editor-empty-tile">
-              <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Optimized</span>
-              <div class="editor-empty-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-              </div>
-              <span class="editor-empty-label">Compressed Output</span>
-              <span class="editor-empty-sub">Synced playback after optimization to verify zero visual loss.</span>
-            </div>
+            <span class="editor-empty-label" id="empty-preview-title">Optimized Lottie Preview</span>
+            <span class="editor-empty-sub" id="empty-preview-sub">Upload a Lottie .json file on the left, then click Optimize to preview and download your compressed file.</span>
           </div>
-          <p class="editor-empty-sub" style="max-width: 420px; margin: 0;">Upload a Lottie .json file on the left panel to preview both versions live in your browser.</p>
         </div>
 
-        <!-- Active Live Preview Section (Shown when file is loaded) -->
-        <div id="preview-section" style="display: none;">
-          <div class="editor-preview-grid">
-            <!-- Before -->
-            <div class="editor-preview-box">
-              <p class="editor-preview-box-label">Original</p>
-              <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-original" autoplay loop mode="normal" style="width: 100%; height: 100%;"></lottie-player>
-              </div>
-            </div>
-            <!-- After -->
-            <div id="optimized-preview-container" class="editor-preview-box" style="opacity: 0.4; pointer-events: none; transition: opacity 0.3s;">
-              <p class="editor-preview-box-label">Optimized <span id="preview-sync-status" style="color: var(--success); margin-left: 4px;"></span></p>
-              <div class="editor-preview-frame checkerboard-stage">
-                <lottie-player id="lottie-optimized" autoplay loop mode="normal" style="width: 100%; height: 100%;"></lottie-player>
-              </div>
-            </div>
+        <!-- Active Optimized Preview -->
+        <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
+          <div id="output-preview-frame" class="editor-preview-frame checkerboard-stage direct-video-frame">
+            <lottie-player id="lottie-optimized" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
           </div>
         </div>
+      </div>
+
+      <div id="output-download-wrap" style="display: none;">
+        <div class="row3-results-stats" style="margin-top: 0; margin-bottom: var(--space-3);">
+          <div class="row3-stat-tile">
+            <span class="row3-stat-label">Original</span>
+            <span id="size-original" class="row3-stat-value">0 KB</span>
+          </div>
+          <div class="row3-stat-tile">
+            <span class="row3-stat-label">Optimized</span>
+            <span id="size-optimized" class="row3-stat-value" style="color: var(--success);">0 KB</span>
+          </div>
+          <div class="row3-stat-tile">
+            <span class="row3-stat-label">Saved</span>
+            <span id="size-reduction" class="row3-stat-value">0%</span>
+          </div>
+        </div>
+
+        <button type="button" id="download-btn" class="btn btn-primary btn-full">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Optimized JSON
+        </button>
       </div>
     </section>
 
   </div>
 
-  <style>
-    .mode-card input[type="radio"] { display: none; }
-  </style>
-
-  <!-- ===== ROW 3 PART 1: RESULTS (Full-width Horizontal Card) ===== -->
+  <!-- ===== ROW 3 PART 1: NEXT STEPS (Full-width Horizontal Card) ===== -->
   <div class="palette-results" id="success-results" style="display: none;">
     <div class="preview-card">
-      <div class="row3-results-header">
-        <div>
-          <span class="mkd-badge" style="margin-bottom: 0.5rem; color: var(--success);">Optimized</span>
-          <h2 style="font-size: 1.5rem; font-weight: 700; margin: 0 0 0.25rem; color: var(--text-color);">Optimization Complete</h2>
-          <p style="font-size: 0.95rem; color: var(--subtext); margin: 0;">Your Lottie animation has been compressed in the browser.</p>
-
-          <div class="row3-results-stats">
-            <div class="row3-stat-tile">
-              <span class="row3-stat-label">Original</span>
-              <span id="size-original" class="row3-stat-value" style="color: var(--error);">0 KB</span>
-            </div>
-            <div class="row3-stat-tile">
-              <span class="row3-stat-label">Optimized</span>
-              <span id="size-optimized" class="row3-stat-value" style="color: var(--success);">0 KB</span>
-            </div>
-            <div class="row3-stat-tile">
-              <span class="row3-stat-label">Saved</span>
-              <span id="size-reduction" class="row3-stat-value">0%</span>
-            </div>
-          </div>
-        </div>
-        <div class="download-actions">
-          <button type="button" id="download-btn" class="btn btn-primary btn-download-hero">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Download Optimized JSON
-          </button>
-        </div>
-      </div>
-
-      <!-- Next Steps Cards -->
       <div class="row3-next-steps">
         <div class="next-steps-header">
           <h3 style="font-size: 1.05rem; margin: 0; font-weight: 700; color: var(--text-color);">What's Next?</h3>
@@ -214,6 +187,6 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/lottie-json-optimizer.js?v=6"></script>
+<script src="/tools/js/tools/lottie-json-optimizer.js?v=7"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
