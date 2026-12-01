@@ -81,40 +81,24 @@ include 'common/header.php';
       <!-- Active Conversion / Settings Section -->
       <div id="conversion-section" style="display: none; width: 100%; margin-top: auto;">
         <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
-          <div style="margin-bottom: var(--space-4);">
-            <span class="editor-section-label">Quality</span>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <button type="button" class="preset-btn btn-outline" data-preset="low" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Low</button>
-              <button type="button" class="preset-btn btn-primary" data-preset="medium" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">Medium</button>
-              <button type="button" class="preset-btn btn-outline" data-preset="high" style="flex: 1; min-width: 82px; padding: 0.5rem; font-size: 0.85rem;">High</button>
+          <div class="mp4-settings-row" style="margin-bottom: 0.9rem;">
+            <div>
+              <label for="gif-fps" class="editor-section-label">Frame Rate</label>
+              <select id="gif-fps" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+                <option value="15">15 FPS</option>
+                <option value="24">24 FPS</option>
+                <option value="30" selected>30 FPS</option>
+                <option value="50">50 FPS</option>
+                <option value="60">60 FPS</option>
+              </select>
             </div>
-            <p id="preset-hint" style="font-size: 0.8rem; color: var(--subtext); margin-top: 0.6rem; margin-bottom: 0;">30 FPS, balanced quality and file size.</p>
-          </div>
-
-          <div style="margin-bottom: 0.75rem;">
-            <a href="javascript:void(0)" id="toggle-advanced-btn" style="font-size: 0.82rem; color: var(--text-color); font-weight: 600; text-decoration: underline;">+ Advanced Settings</a>
-          </div>
-
-          <div id="advanced-settings-container" style="display: none; padding-top: 0.75rem; border-top: 1px dashed var(--card-border); margin-bottom: 1rem;">
-            <div class="gif-advanced-grid">
-              <div>
-                <label for="gif-fps" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--subtext);">Frame Rate</label>
-                <select id="gif-fps" style="padding: 0.5rem; font-size: 0.85rem;">
-                  <option value="15">15 FPS</option>
-                  <option value="24">24 FPS</option>
-                  <option value="30" selected>30 FPS</option>
-                  <option value="50">50 FPS</option>
-                  <option value="60">60 FPS</option>
-                </select>
-              </div>
-              <div>
-                <label for="gif-quality" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--subtext);">Color Quality</label>
-                <select id="gif-quality" style="padding: 0.5rem; font-size: 0.85rem;">
-                  <option value="1">High</option>
-                  <option value="10" selected>Medium</option>
-                  <option value="20">Low</option>
-                </select>
-              </div>
+            <div>
+              <label for="gif-quality" class="editor-section-label">Color Quality</label>
+              <select id="gif-quality" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+                <option value="1">High</option>
+                <option value="10" selected>Medium</option>
+                <option value="20">Low</option>
+              </select>
             </div>
           </div>
 
@@ -182,6 +166,6 @@ include 'common/header.php';
 <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
 
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-gif-converter.js?v=13"></script>
+<script src="/tools/js/tools/json-to-gif-converter.js?v=14"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

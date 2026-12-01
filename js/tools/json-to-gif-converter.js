@@ -22,14 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const BADGE_ARROW_SVG    = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
 
     // Settings DOM Refs
-    const presetBtns         = document.querySelectorAll('.preset-btn');
-    const presetHint         = document.getElementById('preset-hint');
     const fpsSelect          = document.getElementById('gif-fps');
     const qualitySelect      = document.getElementById('gif-quality');
     const transparentCheck   = document.getElementById('gif-transparent');
-
-    const toggleAdvancedBtn  = document.getElementById('toggle-advanced-btn');
-    const advancedSettings   = document.getElementById('advanced-settings-container');
 
     const convertBtn         = document.getElementById('convert-btn');
     const downloadBtn        = document.getElementById('download-btn');
@@ -56,57 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return parseFloat((bytes / Math.pow(k, i)).toFixed(decimals)) + ' ' + sizes[i];
     }
 
-    // --- PRESETS LOGIC ---
-    const presets = {
-        'low': {
-            hint: '15 FPS, smaller file size, faster export.',
-            fps: '15',
-            quality: '20'
-        },
-        'medium': {
-            hint: '30 FPS, balanced quality and file size.',
-            fps: '30',
-            quality: '10'
-        },
-        'high': {
-            hint: '60 FPS, sharpest quality, larger file size.',
-            fps: '60',
-            quality: '1'
-        }
-    };
-
-    function updatePreset(presetName) {
-        const p = presets[presetName];
-        if (!p) return;
-        presetBtns.forEach(btn => {
-            btn.className = (btn.dataset.preset === presetName) ? 'preset-btn btn-primary' : 'preset-btn btn-outline';
-        });
-        if (presetHint) presetHint.textContent = p.hint;
-        fpsSelect.value = p.fps;
-        qualitySelect.value = p.quality;
-        resetForReconvert();
-    }
-
-    presetBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            updatePreset(btn.dataset.preset);
-        });
-    });
-
     if (fpsSelect) fpsSelect.addEventListener('change', resetForReconvert);
     if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
-
-    if (toggleAdvancedBtn && advancedSettings) {
-        toggleAdvancedBtn.addEventListener('click', () => {
-            if (advancedSettings.style.display === 'none') {
-                advancedSettings.style.display = 'block';
-                toggleAdvancedBtn.textContent = '- Hide Advanced Settings';
-            } else {
-                advancedSettings.style.display = 'none';
-                toggleAdvancedBtn.textContent = '+ Advanced Settings';
-            }
-        });
-    }
 
     // --- CROSS CONNECTION (from Watermark Remover / Optimizer) ---
     try {
