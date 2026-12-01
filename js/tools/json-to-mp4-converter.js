@@ -8,15 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const lottiePreview     = document.getElementById('lottie-preview');
     const mp4ResultVideo    = document.getElementById('mp4-result-video');
     const loadedFilename    = document.getElementById('loaded-filename');
+    const exportFormatBadge = document.getElementById('export-format-badge');
     const bgColorSelect     = document.getElementById('bg-color-select');
-    const customBgWrap      = document.getElementById('custom-bg-wrap');
-    const customBgInput     = document.getElementById('mp4-custom-bg');
-    const customBgHex       = document.getElementById('mp4-custom-bg-hex');
     const qualitySelect     = document.getElementById('mp4-quality-select');
-    const fpsSelect         = document.getElementById('mp4-fps-select');
     const convertBtn        = document.getElementById('convert-btn');
     const cancelBtn         = document.getElementById('cancel-btn');
     const downloadBtn       = document.getElementById('download-btn');
+    const downloadBtnLabel  = document.getElementById('download-btn-label');
     const progressContainer = document.getElementById('progress-container');
     const progressBar       = document.getElementById('progress-bar');
     const statusMsg         = document.getElementById('status-msg');
@@ -25,8 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentJsonData = null;
     let currentFilename = 'animation.json';
-    let mp4BlobUrl = null;
+    let videoBlobUrl = null;
+    let outputExtension = 'mp4';
     let previewBlobUrl = null;
+    let ffmpegInstance = null;
+    let activeFFmpegProgress = null;
 
     // --- CROSS CONNECTION (from Watermark Remover) ---
     // Try sessionStorage first (for backward compatibility if any old tab remains)
@@ -135,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const blob = new Blob([JSON.stringify(currentJsonData)], { type: 'application/json' });
         previewBlobUrl = URL.createObjectURL(blob);
         lottiePreview.load(previewBlobUrl);
-        syncPreviewBackground();
+        syncModeUI();
         progressContainer.style.display = 'none';
         progressBar.style.width = '0%';
         progressBar.style.background = 'var(--accent)';
@@ -145,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
         convertBtn.style.display = 'inline-flex';
         cancelBtn.style.display = 'inline-flex';
         cancelBtn.textContent = 'Upload Different File';
-        if (mp4BlobUrl) { URL.revokeObjectURL(mp4BlobUrl); mp4BlobUrl = null; }
+        if (videoBlobUrl) { URL.revokeObjectURL(videoBlobUrl); videoBlobUrl = null; }
     }
 
     cancelBtn.addEventListener('click', () => {
@@ -168,24 +169,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lottiePreview) lottiePreview.style.display = '';
     });
 
-    function resolveBackgroundHex() {
-        const val = bgColorSelect ? bgColorSelect.value : 'original';
-        if (val === 'original') return '#ffffff';
-        if (val === 'transparent') return '#000000';
-        if (val === 'custom') return customBgInput ? customBgInput.value : '#ffffff';
-        return val || '#ffffff';
+    function isTransparentMode() {
+        return !!(bgColorSelect && bgColorSelect.value === 'transparent');
     }
 
-    function syncPreviewBackground() {
-        if (!bgColorSelect) return;
-        if (customBgWrap) {
-            customBgWrap.style.display = bgColorSelect.value === 'custom' ? 'flex' : 'none';
+    function syncModeUI() {
+        const isTrans = isTransparentMode();
+        if (exportFormatBadge) {
+            exportFormatBadge.textContent = isTrans ? '.JSON → .WEBM' : '.JSON → .MP4';
         }
-        if (customBgHex && customBgInput) {
-            customBgHex.textContent = customBgInput.value.toUpperCase();
+        if (convertBtn) {
+            convertBtn.textContent = isTrans ? 'Convert to WebM' : 'Convert to MP4';
+        }
+        if (downloadBtnLabel) {
+            downloadBtnLabel.textContent = isTrans ? 'Download WebM' : 'Download MP4';
         }
         if (lottiePreview) {
-            lottiePreview.style.background = resolveBackgroundHex();
+            lottiePreview.style.background = isTrans ? 'transparent' : '#ffffff';
         }
     }
 
@@ -205,19 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (bgColorSelect) {
         bgColorSelect.addEventListener('change', () => {
-            syncPreviewBackground();
-            resetForReconvert();
-        });
-    }
-    if (customBgInput) {
-        customBgInput.addEventListener('input', () => {
-            syncPreviewBackground();
+            syncModeUI();
             resetForReconvert();
         });
     }
     if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
-    if (fpsSelect) fpsSelect.addEventListener('change', resetForReconvert);
-    syncPreviewBackground();
+    syncModeUI();
 
     function updateProgress(pct, msg) {
         progressContainer.style.display = 'block';
@@ -354,15 +347,177 @@ document.addEventListener('DOMContentLoaded', () => {
         throw new Error('No supported MP4 video encoder found in this browser.');
     }
 
-    // --- CONVERSION ENGINE (SVG renderer + H.264 MP4) ---
+    async function ensureFFmpegLoaded() {
+        if (ffmpegInstance && ffmpegInstance.loaded) return ffmpegInstance;
+        await loadScript('/tools/js/ffmpeg/ffmpeg.js');
+        if (!window.FFmpegWASM || typeof window.FFmpegWASM.FFmpeg !== 'function') {
+            throw new Error('FFmpeg library failed to load.');
+        }
+        ffmpegInstance = new window.FFmpegWASM.FFmpeg();
+        ffmpegInstance.on('progress', ({ progress }) => {
+            if (typeof activeFFmpegProgress === 'function' && Number.isFinite(progress)) {
+                activeFFmpegProgress(progress);
+            }
+        });
+        const base = window.location.origin + '/tools/js/ffmpeg/';
+        await ffmpegInstance.load({
+            coreURL: base + 'ffmpeg-core.js',
+            wasmURL: base + 'ffmpeg-core.wasm'
+        });
+        return ffmpegInstance;
+    }
+
+    async function encodeTransparentWebM({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, totalFrames, qCfg, targetBitrate }) {
+        updateProgress(16, 'Loading transparent WebM encoder...');
+        const ffmpeg = await ensureFFmpegLoaded();
+
+        outputCanvas.width  = fw;
+        outputCanvas.height = fh;
+        const outCtx = outputCanvas.getContext('2d', { alpha: true });
+
+        updateProgress(20, `${fw}×${fh}px — ${totalFrames} frames @ ${fps}fps (Alpha WebM)`);
+        const writtenFiles = [];
+
+        try {
+            for (let i = 0; i < totalFrames; i++) {
+                animItem.goToAndStop(i, true);
+                const img = await rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
+                outCtx.clearRect(0, 0, fw, fh);
+                outCtx.drawImage(img, 0, 0, fw, fh);
+
+                const pngBlob = await new Promise((resolve, reject) => {
+                    outputCanvas.toBlob(
+                        b => b ? resolve(b) : reject(new Error('Failed to capture transparent frame.')),
+                        'image/png'
+                    );
+                });
+                const fname = `f_${String(i).padStart(5, '0')}.png`;
+                await ffmpeg.writeFile(fname, new Uint8Array(await pngBlob.arrayBuffer()));
+                writtenFiles.push(fname);
+
+                updateProgress(20 + Math.round(((i + 1) / totalFrames) * 45), `Preparing frame ${i + 1} / ${totalFrames}`);
+            }
+
+            updateProgress(68, 'Encoding transparent WebM...');
+            activeFFmpegProgress = (p) => {
+                const clamped = Math.max(0, Math.min(1, p));
+                updateProgress(68 + Math.round(clamped * 28), `Encoding WebM... ${Math.round(clamped * 100)}%`);
+            };
+
+            const exitCode = await ffmpeg.exec([
+                '-framerate', String(fps),
+                '-i', 'f_%05d.png',
+                '-c:v', 'libvpx',
+                '-pix_fmt', 'yuva420p',
+                '-auto-alt-ref', '0',
+                '-deadline', 'realtime',
+                '-cpu-used', qCfg.vpxCpu,
+                '-crf', qCfg.vpxCrf,
+                '-b:v', String(targetBitrate),
+                '-y',
+                'output.webm'
+            ]);
+            activeFFmpegProgress = null;
+            if (exitCode !== 0) {
+                throw new Error('Transparent WebM encoder exited with code ' + exitCode);
+            }
+
+            const webmData = await ffmpeg.readFile('output.webm');
+            if (!webmData || webmData.byteLength === 0) {
+                throw new Error('Generated WebM file was empty.');
+            }
+            return new Blob([webmData.buffer], { type: 'video/webm' });
+        } finally {
+            activeFFmpegProgress = null;
+            for (const f of writtenFiles) {
+                try { await ffmpeg.deleteFile(f); } catch (e) {}
+            }
+            try { await ffmpeg.deleteFile('output.webm'); } catch (e) {}
+        }
+    }
+
+    async function encodeOpaqueMP4({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, totalFrames, targetBitrate }) {
+        const selectedCodec = await selectVideoEncoderConfig(fw, fh, fps, targetBitrate);
+        updateProgress(18, `${fw}×${fh}px — ${totalFrames} frames @ ${fps}fps`);
+
+        outputCanvas.width  = fw;
+        outputCanvas.height = fh;
+        const outCtx = outputCanvas.getContext('2d');
+
+        const { Muxer, ArrayBufferTarget } = Mp4Muxer;
+        const muxTarget = new ArrayBufferTarget();
+        const muxer = new Muxer({
+            target: muxTarget,
+            video: { codec: selectedCodec.muxerCodec, width: fw, height: fh },
+            fastStart: 'in-memory'
+        });
+
+        let encError = null;
+        const encoder = new VideoEncoder({
+            output: (chunk, meta) => {
+                try {
+                    muxer.addVideoChunk(chunk, meta);
+                } catch (e) {
+                    encError = e;
+                }
+            },
+            error: e => { encError = e; }
+        });
+        encoder.configure(selectedCodec.encoderConfig);
+        await new Promise(r => setTimeout(r, 80));
+        if (encError) throw new Error('Encoder init: ' + encError.message);
+
+        updateProgress(25, 'Encoding frames...');
+        const keyframeInterval = Math.max(1, Math.round(fps));
+
+        for (let i = 0; i < totalFrames; i++) {
+            animItem.goToAndStop(i, true);
+            const img = await rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
+
+            outCtx.clearRect(0, 0, fw, fh);
+            outCtx.fillStyle = '#ffffff';
+            outCtx.fillRect(0, 0, fw, fh);
+            outCtx.drawImage(img, 0, 0, fw, fh);
+
+            const timestamp = Math.round((i / fps) * 1_000_000);
+            const nextTimestamp = Math.round(((i + 1) / fps) * 1_000_000);
+            const duration = Math.max(1, nextTimestamp - timestamp);
+            const vf = new VideoFrame(outputCanvas, { timestamp, duration });
+            encoder.encode(vf, { keyFrame: i === 0 || (i % keyframeInterval === 0) });
+            vf.close();
+
+            if (encoder.encodeQueueSize > 8) {
+                await new Promise(r => setTimeout(r, 10));
+            }
+
+            if (encError) throw encError;
+            updateProgress(25 + Math.round(((i + 1) / totalFrames) * 63), `Frame ${i + 1} / ${totalFrames}`);
+        }
+
+        updateProgress(90, 'Finalizing...');
+        await encoder.flush();
+        encoder.close();
+        if (encError) throw encError;
+        muxer.finalize();
+        if (!muxTarget.buffer || muxTarget.buffer.byteLength === 0) {
+            throw new Error('Generated MP4 file was empty.');
+        }
+        return new Blob([muxTarget.buffer], { type: 'video/mp4' });
+    }
+
+    // --- CONVERSION ENGINE (Original -> MP4 | Transparent -> Alpha WebM) ---
     convertBtn.addEventListener('click', async () => {
+        const isTransparent = isTransparentMode();
+        outputExtension = isTransparent ? 'webm' : 'mp4';
         convertBtn.style.display = 'none';
         cancelBtn.style.display = 'none';
         updateProgress(5, 'Checking browser...');
 
         try {
-            if (typeof VideoEncoder === 'undefined') throw new Error('WebCodecs not supported. Use Chrome 94+.');
-            if (typeof Mp4Muxer === 'undefined') throw new Error('MP4 library not loaded. Hard refresh (Ctrl+F5).');
+            if (!isTransparent) {
+                if (typeof VideoEncoder === 'undefined') throw new Error('WebCodecs not supported. Use Chrome 94+.');
+                if (typeof Mp4Muxer === 'undefined') throw new Error('MP4 library not loaded. Hard refresh (Ctrl+F5).');
+            }
 
             updateProgress(8, 'Loading animation engine...');
             await loadScript('https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js');
@@ -371,37 +526,35 @@ document.addEventListener('DOMContentLoaded', () => {
             const jsonW = parseInt(currentJsonData.w, 10) || 800;
             const jsonH = parseInt(currentJsonData.h, 10) || 600;
             const rawFps = parseFloat(currentJsonData.fr);
-            const nativeFps = (Number.isFinite(rawFps) && rawFps > 0) ? rawFps : 30;
+            const fps   = (Number.isFinite(rawFps) && rawFps > 0) ? rawFps : 30;
             const rawIp = parseFloat(currentJsonData.ip);
             const ip    = Number.isFinite(rawIp) ? rawIp : 0;
             const rawOp = parseFloat(currentJsonData.op);
-            const op    = (Number.isFinite(rawOp) && rawOp > ip) ? rawOp : (ip + nativeFps * 3);
-            const totalFrames = Math.max(1, Math.round(op - ip));
-            const bgHex = resolveBackgroundHex();
+            const op    = (Number.isFinite(rawOp) && rawOp > ip) ? rawOp : (ip + fps * 3);
+            const fallbackFrames = Math.max(1, Math.round(op - ip));
 
             const qualityPresets = {
-                low:      { scale: 1, bpp: 0.08, minBitrate: 1_500_000, maxBitrate: 4_000_000 },
-                balanced: { scale: 1, bpp: 0.18, minBitrate: 3_000_000, maxBitrate: 12_000_000 },
-                ultra:    { scale: 2, bpp: 0.32, minBitrate: 5_000_000, maxBitrate: 24_000_000 }
+                low:      { scale: 1, bpp: 0.08, minBitrate: 1_000_000, maxBitrate: 3_500_000, vpxCpu: '6', vpxCrf: '32' },
+                balanced: { scale: 1, bpp: 0.18, minBitrate: 2_500_000, maxBitrate: 10_000_000, vpxCpu: '4', vpxCrf: '22' },
+                high:     { scale: 1, bpp: 0.28, minBitrate: 4_000_000, maxBitrate: 16_000_000, vpxCpu: '3', vpxCrf: '15' },
+                ultra:    { scale: 2, bpp: 0.35, minBitrate: 6_000_000, maxBitrate: 24_000_000, vpxCpu: '3', vpxCrf: '10' }
             };
             const qKey = (qualitySelect && qualityPresets[qualitySelect.value]) ? qualitySelect.value : 'balanced';
             const qCfg = qualityPresets[qKey];
 
-            // Compute scaled even dimensions required by YUV420 H.264 / VP9 encoders (cap safely at 2560px)
+            // Compute scaled even dimensions required by YUV420 encoders
             const maxDim = Math.max(jsonW, jsonH);
-            const effectiveScale = (maxDim * qCfg.scale > 2560) ? (2560 / maxDim) : qCfg.scale;
+            const maxAllowedDim = isTransparent ? 1920 : 2560;
+            const effectiveScale = (maxDim * qCfg.scale > maxAllowedDim) ? (maxAllowedDim / maxDim) : qCfg.scale;
             const rawW = Math.max(2, Math.round(jsonW * effectiveScale));
             const rawH = Math.max(2, Math.round(jsonH * effectiveScale));
             const fw = Math.max(2, rawW % 2 === 0 ? rawW : rawW - 1);
             const fh = Math.max(2, rawH % 2 === 0 ? rawH : rawH - 1);
 
-            const fpsRawChoice = fpsSelect ? fpsSelect.value : 'auto';
-            const fps = (fpsRawChoice !== 'auto' && parseFloat(fpsRawChoice) > 0) ? parseFloat(fpsRawChoice) : nativeFps;
             const targetBitrate = Math.min(qCfg.maxBitrate, Math.max(qCfg.minBitrate, Math.round(fw * fh * fps * qCfg.bpp)));
 
             updateProgress(12, 'Setting up SVG renderer...');
 
-            // Use SVG renderer — NO DPR scaling issues, resolution independent
             lottieContainer.innerHTML = '';
             lottieContainer.style.width  = jsonW + 'px';
             lottieContainer.style.height = jsonH + 'px';
@@ -417,7 +570,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 animationData: JSON.parse(JSON.stringify(currentJsonData))
             });
 
-            // Wait for all assets to load
             updateProgress(15, 'Loading animation assets...');
             if (!animItem.isLoaded) {
                 await new Promise(resolve => {
@@ -427,99 +579,30 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             await new Promise(r => setTimeout(r, 350));
 
-            // Verify SVG element exists
             const svgEl = lottieContainer.querySelector('svg');
             if (!svgEl) throw new Error('Lottie SVG not found.');
 
-            const nativeTotalFrames = Math.max(1, animItem.totalFrames || totalFrames);
-            const durationSec = nativeTotalFrames / nativeFps;
-            const outputFrames = Math.max(1, Math.round(durationSec * fps));
-            const selectedCodec = await selectVideoEncoderConfig(fw, fh, fps, targetBitrate);
-            updateProgress(18, `${fw}×${fh}px — ${outputFrames} frames @ ${fps}fps`);
+            const totalFrames = Math.max(1, Math.round(animItem.totalFrames || fallbackFrames));
+            let outputBlob;
 
-            // Set up output canvas at exact JSON resolution
-            outputCanvas.width  = fw;
-            outputCanvas.height = fh;
-            const outCtx = outputCanvas.getContext('2d');
-
-            // Set up muxer (universal H.264 avc1 by default)
-            const { Muxer, ArrayBufferTarget } = Mp4Muxer;
-            const muxTarget = new ArrayBufferTarget();
-            const muxer = new Muxer({
-                target: muxTarget,
-                video: { codec: selectedCodec.muxerCodec, width: fw, height: fh },
-                fastStart: 'in-memory'
-            });
-
-            // Set up encoder
-            let encError = null;
-            const encoder = new VideoEncoder({
-                output: (chunk, meta) => {
-                    try {
-                        muxer.addVideoChunk(chunk, meta);
-                    } catch (e) {
-                        encError = e;
-                    }
-                },
-                error: e => { encError = e; }
-            });
-            encoder.configure(selectedCodec.encoderConfig);
-            await new Promise(r => setTimeout(r, 80));
-            if (encError) throw new Error('Encoder init: ' + encError.message);
-
-            updateProgress(25, 'Encoding frames...');
-            const keyframeInterval = Math.max(1, Math.round(fps));
-
-            for (let i = 0; i < outputFrames; i++) {
-                // Resample timeline cleanly so target FPS keeps original animation speed
-                const progress = outputFrames > 1 ? (i / outputFrames) : 0;
-                const lottieFrame = Math.min(nativeTotalFrames - 0.001, progress * nativeTotalFrames);
-                animItem.goToAndStop(lottieFrame, true);
-
-                // Rasterize the SVG directly at target output resolution (true vector scaling)
-                const img = await rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
-
-                // Draw solid background + scaled SVG frame
-                outCtx.clearRect(0, 0, fw, fh);
-                outCtx.fillStyle = bgHex;
-                outCtx.fillRect(0, 0, fw, fh);
-                outCtx.drawImage(img, 0, 0, fw, fh);
-
-                // Encode frame with exact timestamp and duration so players compute total length accurately
-                const timestamp = Math.round((i / fps) * 1_000_000);
-                const nextTimestamp = Math.round(((i + 1) / fps) * 1_000_000);
-                const duration = Math.max(1, nextTimestamp - timestamp);
-                const vf = new VideoFrame(outputCanvas, { timestamp, duration });
-                encoder.encode(vf, { keyFrame: i === 0 || (i % keyframeInterval === 0) });
-                vf.close();
-
-                if (encoder.encodeQueueSize > 8) {
-                    await new Promise(r => setTimeout(r, 10));
+            try {
+                if (isTransparent) {
+                    outputBlob = await encodeTransparentWebM({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, totalFrames, qCfg, targetBitrate });
+                } else {
+                    outputBlob = await encodeOpaqueMP4({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, totalFrames, targetBitrate });
                 }
-
-                if (encError) throw encError;
-                updateProgress(25 + Math.round(((i + 1) / outputFrames) * 63), `Frame ${i + 1} / ${outputFrames}`);
+            } finally {
+                animItem.destroy();
+                lottieContainer.innerHTML = '';
             }
 
-            animItem.destroy();
-            lottieContainer.innerHTML = '';
-            if (encError) throw encError;
-
-            updateProgress(90, 'Finalizing...');
-            await encoder.flush();
-            encoder.close();
-            if (encError) throw encError;
-            muxer.finalize();
-            if (!muxTarget.buffer || muxTarget.buffer.byteLength === 0) {
-                throw new Error('Generated MP4 file was empty.');
+            if (videoBlobUrl) {
+                URL.revokeObjectURL(videoBlobUrl);
             }
-
-            if (mp4BlobUrl) {
-                URL.revokeObjectURL(mp4BlobUrl);
-            }
-            mp4BlobUrl = URL.createObjectURL(new Blob([muxTarget.buffer], { type: 'video/mp4' }));
+            videoBlobUrl = URL.createObjectURL(outputBlob);
             if (mp4ResultVideo) {
-                mp4ResultVideo.src = mp4BlobUrl;
+                mp4ResultVideo.style.background = isTransparent ? 'transparent' : '#ffffff';
+                mp4ResultVideo.src = videoBlobUrl;
                 mp4ResultVideo.style.display = 'block';
                 if (lottiePreview) lottiePreview.style.display = 'none';
                 mp4ResultVideo.play().catch(() => {});
@@ -528,23 +611,22 @@ document.addEventListener('DOMContentLoaded', () => {
             progressBar.style.background = '#22c55e';
 
             setTimeout(() => {
-                // Keep the progress bar visible at 100% instead of hiding it
                 downloadBtn.style.display = 'inline-flex';
                 cancelBtn.style.display = 'inline-flex';
                 cancelBtn.textContent = 'Convert Another';
-            }, 800);
+            }, 600);
 
             downloadBtn.onclick = () => {
                 const a = document.createElement('a');
-                a.href = mp4BlobUrl;
-                a.download = currentFilename.replace(/\.json$/i, '') + '.mp4';
+                a.href = videoBlobUrl;
+                a.download = currentFilename.replace(/\.json$/i, '') + '.' + outputExtension;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
             };
 
         } catch (err) {
-            console.error('[JSON→MP4]', err);
+            console.error('[JSON→VIDEO]', err);
             showConversionError((err instanceof Error) ? err.message : String(err));
         }
     });
