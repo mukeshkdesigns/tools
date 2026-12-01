@@ -104,14 +104,12 @@ include 'common/header.php';
           </div>
         </div>
 
-        <div id="progress-container" style="display: none; margin-bottom: var(--space-4);">
-          <p id="status-msg" style="margin-bottom: 0.45rem; font-size: 0.85rem; font-weight: 600; color: var(--text-color);">Starting conversion...</p>
-          <div style="width: 100%; height: 8px; background: var(--bg-color); border: 1px solid var(--card-border); border-radius: 999px; overflow: hidden;">
-            <div id="progress-bar" style="height: 100%; width: 0%; background: var(--accent); transition: width 0.3s;"></div>
-          </div>
-        </div>
+        <p id="conversion-error-msg" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
 
-        <button type="button" id="convert-btn" class="btn btn-primary btn-full">Convert to MP4</button>
+        <button type="button" id="convert-btn" class="btn btn-primary btn-full btn-progress">
+          <span class="btn-progress-fill" id="convert-btn-progress" aria-hidden="true"></span>
+          <span class="btn-progress-label" id="convert-btn-label">Convert to MP4</span>
+        </button>
       </div>
     </section>
 
@@ -162,6 +160,6 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=13"></script>
+<script src="/tools/js/tools/json-to-mp4-converter.js?v=14"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

@@ -1892,6 +1892,43 @@ textarea {
   width: 100%;
 }
 
+.btn-progress {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--accent);
+  opacity: 0;
+  transition: width 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-progress-label {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-progress.is-converting:disabled {
+  opacity: 1;
+  background: var(--bg-color) !important;
+  border-color: var(--card-border) !important;
+}
+
+.btn-progress.is-converting .btn-progress-fill {
+  opacity: 1;
+}
+
+.btn-progress.is-converting .btn-progress-label {
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
 .preset-btn {
   border: 1px solid var(--card-border);
   background: var(--bg-color);
