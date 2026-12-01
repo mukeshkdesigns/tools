@@ -72,3 +72,15 @@ function getToolContent(string $toolSlug): array {
     }
     return [];
 }
+
+/**
+ * Append filemtime-based version query string for automatic cache busting
+ */
+function assetUrl(string $webPath): string {
+    $cleanPath = parse_url($webPath, PHP_URL_PATH) ?: $webPath;
+    $relPath = preg_replace('#^/?tools/#', '', $cleanPath);
+    $diskPath = dirname(__DIR__) . '/' . ltrim($relPath, '/');
+    $ver = file_exists($diskPath) ? (string) filemtime($diskPath) : '1';
+    $normalized = strpos($cleanPath, '/') === 0 ? $cleanPath : '/tools/' . ltrim($cleanPath, '/');
+    return $normalized . '?v=' . $ver;
+}

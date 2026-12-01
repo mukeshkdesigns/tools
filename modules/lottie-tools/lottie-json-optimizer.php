@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../data/tools_registry.php';
+require_once __DIR__ . '/../../common/lottie-editor-partials.php';
 $toolSlug = 'lottie-json-optimizer';
 $content = getToolContent($toolSlug);
 $toolData = array_filter($tools, fn($t) => $t['id'] === $toolSlug);
@@ -38,45 +39,10 @@ include 'common/header.php';
       </div>
 
       <!-- File Upload -->
-      <div id="upload-section" class="jitter-upload-wrap">
-        <div id="drop-zone" class="editor-dropzone is-stretch">
-          <div id="drop-zone-default">
-            <div class="dropzone-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            </div>
-            <h3 class="dropzone-title">Upload your Lottie JSON</h3>
-            <p class="dropzone-subtitle">Drop your .json animation here or browse to shrink file size without losing quality.</p>
-            <span class="dropzone-browse-pill">Choose .JSON File</span>
-          </div>
-          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            <div>
-              <strong style="display: block; font-size: 0.88rem; color: var(--text-color);">Upload Another File</strong>
-              <span style="display: block; font-size: 0.78rem; color: var(--subtext);">Drop or click here to upload another .json</span>
-            </div>
-          </div>
-          <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
-        </div>
-        <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
-      </div>
+      <?php renderLottieUploadDropzone('Drop your .json animation here or browse to shrink file size without losing quality.'); ?>
 
       <!-- Uploaded JSON Preview + File Details -->
-      <div id="before-preview-wrap" class="preview-file-card" style="display: none;">
-        <div class="uploaded-preview-wrap">
-          <div class="editor-preview-frame checkerboard-stage before-compact">
-            <lottie-player id="lottie-original" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
-          </div>
-        </div>
-        <div id="file-details-card" class="uploaded-file-list">
-          <div class="uploaded-file-row">
-            <span class="uploaded-file-icon">JSON</span>
-            <div class="uploaded-file-meta">
-              <span class="uploaded-file-name" id="detail-filename">-</span>
-              <span class="uploaded-file-size" id="detail-filesize">-</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php renderLottieBeforePreviewCard('lottie-original'); ?>
 
       <!-- Active Optimization Settings & Trigger -->
       <div id="optimization-section" style="display: none; width: 100%; margin-top: auto;">
@@ -104,16 +70,12 @@ include 'common/header.php';
 
       <div class="editor-stage stage-direct">
         <!-- Empty State (Shown before optimization) -->
-        <div id="preview-empty-state" class="editor-empty-state" style="padding: 0; flex: 1;">
-          <div class="editor-empty-tile single" style="flex: 1; width: 100%;">
-            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Optimized Canvas</span>
-            <div class="editor-empty-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-            </div>
-            <span class="editor-empty-label" id="empty-preview-title">Optimized Lottie Preview</span>
-            <span class="editor-empty-sub" id="empty-preview-sub">Upload a Lottie .json file on the left, then click Optimize to preview and download your compressed file.</span>
-          </div>
-        </div>
+        <?php renderLottieEmptyPreviewState(
+          'Optimized Canvas',
+          'Optimized Lottie Preview',
+          'Upload a Lottie .json file on the left, then click Optimize to preview and download your compressed file.',
+          '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>'
+        ); ?>
 
         <!-- Active Optimized Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
@@ -187,6 +149,7 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/lottie-json-optimizer.js?v=8"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/lottie-tool-utils.js')) ?>"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/lottie-json-optimizer.js')) ?>"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

@@ -83,11 +83,12 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         try {
-          const parsed = JSON.parse(ev.target.result);
+          const rawText = ev.target.result;
+          const parsed = JSON.parse(rawText);
           if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.layers)) {
             throw new Error('Missing Lottie layers array.');
           }
-          onLoaded(parsed, file.name);
+          onLoaded(parsed, file.name, rawText);
         } catch {
           if (errorMsg) {
             errorMsg.textContent = 'Failed to parse Lottie .json file.';
@@ -155,6 +156,100 @@
     return { jsonW, jsonH, sourceFps, fps, totalFrames, durationSec };
   }
 
+  function readTransferJson(onLoaded, defaultFilename = 'cleaned_animation.json') {
+    const transferData = sessionStorage.getItem('transfer_json_data');
+    if (transferData) {
+      try {
+        const parsed = JSON.parse(transferData);
+        sessionStorage.removeItem('transfer_json_data');
+        onLoaded(parsed, defaultFilename, transferData);
+        return;
+      } catch (e) {
+        console.error('Failed to parse transferred JSON', e);
+      }
+    }
+
+    try {
+      const request = indexedDB.open('LottieTransferDB', 3);
+      request.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('transfers')) {
+          db.createObjectStore('transfers');
+        }
+      };
+      request.onblocked = () => console.warn('IndexedDB blocked because another tab is open.');
+      request.onsuccess = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('transfers')) {
+          db.close();
+          return;
+        }
+        const tx = db.transaction('transfers', 'readonly');
+        const getReq = tx.objectStore('transfers').get('transfer_json_data');
+        getReq.onsuccess = () => {
+          if (!getReq.result) {
+            db.close();
+            return;
+          }
+          try {
+            const rawText = getReq.result;
+            const parsed = JSON.parse(rawText);
+            onLoaded(parsed, defaultFilename, rawText);
+            const delTx = db.transaction('transfers', 'readwrite');
+            delTx.objectStore('transfers').delete('transfer_json_data');
+            delTx.oncomplete = () => db.close();
+          } catch (err) {
+            console.error('Failed to parse transferred IndexedDB JSON', err);
+            db.close();
+          }
+        };
+        getReq.onerror = () => db.close();
+      };
+    } catch (err) {
+      console.warn('Could not check IndexedDB', err);
+    }
+  }
+
+  function writeTransferJson(jsonStr, targetPath) {
+    if (!jsonStr) {
+      console.error('No JSON data available to transfer.');
+      return;
+    }
+    try {
+      const request = indexedDB.open('LottieTransferDB', 3);
+      request.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('transfers')) {
+          db.createObjectStore('transfers');
+        }
+      };
+      request.onblocked = () => {
+        alert('Please close other tool tabs to allow the database to update, then try again.');
+      };
+      request.onsuccess = (e) => {
+        const db = e.target.result;
+        const tx = db.transaction('transfers', 'readwrite');
+        tx.objectStore('transfers').put(jsonStr, 'transfer_json_data');
+        tx.oncomplete = () => {
+          db.close();
+          global.location.href = targetPath + '?nocache=' + Date.now();
+        };
+        tx.onerror = () => {
+          db.close();
+          console.error('Transaction error', tx.error);
+          alert('Error saving file to database.');
+        };
+      };
+      request.onerror = (e) => {
+        console.error('IndexedDB error', e.target.error);
+        alert('Error opening database for transfer.');
+      };
+    } catch (err) {
+      console.error('Error transferring data', err);
+      alert('Failed to initiate transfer.');
+    }
+  }
+
   global.MkdLottieUtils = {
     formatBytes,
     loadScript,
@@ -162,6 +257,8 @@
     bindLottieUpload,
     ensureFFmpeg,
     setFFmpegProgressHandler,
-    extractTiming
+    extractTiming,
+    readTransferJson,
+    writeTransferJson
   };
 })(window);

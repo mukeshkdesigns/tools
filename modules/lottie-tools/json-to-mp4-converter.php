@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../data/tools_registry.php';
+require_once __DIR__ . '/../../common/lottie-editor-partials.php';
 $toolSlug = 'json-to-mp4-converter';
 $content = getToolContent($toolSlug);
 $toolData = array_filter($tools, fn($t) => $t['id'] === $toolSlug);
@@ -17,7 +18,7 @@ include 'common/header.php';
 ?>
 
 <!-- mp4-muxer loaded statically so Mp4Muxer global is available before JS runs -->
-<script src="/tools/js/ffmpeg/mp4-muxer.js"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/ffmpeg/mp4-muxer.js')) ?>"></script>
 
 <!-- Tool Header (Left-aligned Title + Right Banner Ad) -->
 <div class="tool-header has-ad">
@@ -42,45 +43,10 @@ include 'common/header.php';
       </div>
 
       <!-- File Upload -->
-      <div id="upload-section" class="jitter-upload-wrap">
-        <div id="drop-zone" class="editor-dropzone is-stretch">
-          <div id="drop-zone-default">
-            <div class="dropzone-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            </div>
-            <h3 class="dropzone-title">Upload your Lottie JSON</h3>
-            <p class="dropzone-subtitle">Drop your .json animation here or browse to export crisp MP4 or transparent WebM video.</p>
-            <span class="dropzone-browse-pill">Choose .JSON File</span>
-          </div>
-          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            <div>
-              <strong style="display: block; font-size: 0.88rem; color: var(--text-color);">Upload Another File</strong>
-              <span style="display: block; font-size: 0.78rem; color: var(--subtext);">Drop or click here to upload another .json</span>
-            </div>
-          </div>
-          <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
-        </div>
-        <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
-      </div>
+      <?php renderLottieUploadDropzone('Drop your .json animation here or browse to export crisp MP4 or transparent WebM video.'); ?>
 
-      <!-- Uploaded JSON Preview + File Details (inside Upload Container like Watermark Remover) -->
-      <div id="before-preview-wrap" class="preview-file-card" style="display: none;">
-        <div class="uploaded-preview-wrap">
-          <div id="before-preview-frame" class="editor-preview-frame checkerboard-stage before-compact solid-bg-stage">
-            <lottie-player id="lottie-preview" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
-          </div>
-        </div>
-        <div id="file-details-card" class="uploaded-file-list">
-          <div class="uploaded-file-row">
-            <span class="uploaded-file-icon">JSON</span>
-            <div class="uploaded-file-meta">
-              <span class="uploaded-file-name" id="detail-filename">-</span>
-              <span class="uploaded-file-size" id="detail-filesize">-</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- Uploaded JSON Preview + File Details -->
+      <?php renderLottieBeforePreviewCard('lottie-preview', true); ?>
 
       <!-- Active Conversion / Settings Section -->
       <div id="conversion-section" style="display: none; width: 100%; margin-top: auto;">
@@ -118,16 +84,12 @@ include 'common/header.php';
 
       <div class="editor-stage stage-direct">
         <!-- Empty State -->
-        <div id="preview-empty-state" class="editor-empty-state" style="padding: 0; flex: 1;">
-          <div class="editor-empty-tile single" style="flex: 1; width: 100%;">
-            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">Video Canvas</span>
-            <div class="editor-empty-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            </div>
-            <span class="editor-empty-label" id="empty-preview-title">Converted Video Preview</span>
-            <span class="editor-empty-sub" id="empty-preview-sub">Upload a Lottie .json file on the left, then click Convert to preview and download your MP4 or transparent WebM video.</span>
-          </div>
-        </div>
+        <?php renderLottieEmptyPreviewState(
+          'Video Canvas',
+          'Converted Video Preview',
+          'Upload a Lottie .json file on the left, then click Convert to preview and download your MP4 or transparent WebM video.',
+          '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>'
+        ); ?>
 
         <!-- Active Converted Video Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
@@ -137,12 +99,7 @@ include 'common/header.php';
         </div>
       </div>
 
-      <div id="output-download-wrap" style="display: none;">
-        <button type="button" id="download-btn" class="btn btn-primary btn-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span id="download-btn-label">Download MP4</span>
-        </button>
-      </div>
+      <?php renderLottieDownloadButton('Download MP4', 'output-download-wrap', 'download-btn-label'); ?>
     </section>
 
   </div>
@@ -157,6 +114,7 @@ include 'common/header.php';
 <!-- External Scripts -->
 <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 <!-- Main Application Logic -->
-<script src="/tools/js/tools/json-to-mp4-converter.js?v=15"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/lottie-tool-utils.js')) ?>"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/json-to-mp4-converter.js')) ?>"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

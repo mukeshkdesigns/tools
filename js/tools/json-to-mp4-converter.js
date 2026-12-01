@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const {
+        formatBytes,
+        loadScript,
+        rasterizeSVG,
+        bindLottieUpload,
+        ensureFFmpeg,
+        setFFmpegProgressHandler,
+        readTransferJson
+    } = window.MkdLottieUtils;
     // --- DOM REFS ---
     const dropZone          = document.getElementById('drop-zone');
     const fileInput         = document.getElementById('json-file-input');
@@ -30,14 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const downloadBtn       = document.getElementById('download-btn');
     const downloadBtnLabel  = document.getElementById('download-btn-label');
-
-    function formatBytes(bytes, decimals = 2) {
-        if (!bytes) return '0 Bytes';
-        const k = 1024;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(decimals)) + ' ' + sizes[i];
-    }
     const lottieContainer   = document.getElementById('lottie-render-container');
     const outputCanvas      = document.getElementById('render-canvas');
 
@@ -46,96 +47,25 @@ document.addEventListener('DOMContentLoaded', () => {
     let videoBlobUrl = null;
     let outputExtension = 'mp4';
     let previewBlobUrl = null;
-    let ffmpegInstance = null;
-    let activeFFmpegProgress = null;
 
-    // --- CROSS CONNECTION (from Watermark Remover) ---
-    // Try sessionStorage first (for backward compatibility if any old tab remains)
-    const transferData = sessionStorage.getItem('transfer_json_data');
-    if (transferData) {
-        try {
-            currentJsonData = JSON.parse(transferData);
-            currentFilename = 'cleaned_animation.json';
-            sessionStorage.removeItem('transfer_json_data');
-            showPreview();
-        } catch (e) {
-            console.error('Failed to parse transferred JSON', e);
-        }
-    } else {
-        // Check IndexedDB for large file transfers
-        const request = indexedDB.open("LottieTransferDB", 3);
-        request.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains('transfers')) {
-                db.createObjectStore('transfers');
-            }
-        };
-        request.onblocked = () => {
-            console.warn("IndexedDB blocked because another tab is open.");
-        };
-        request.onsuccess = (e) => {
-            const db = e.target.result;
-            if (db.objectStoreNames.contains('transfers')) {
-                const tx = db.transaction('transfers', 'readonly');
-                const store = tx.objectStore('transfers');
-                const getReq = store.get('transfer_json_data');
-                getReq.onsuccess = () => {
-                    if (getReq.result) {
-                        try {
-                            currentJsonData = JSON.parse(getReq.result);
-                            currentFilename = 'cleaned_animation.json';
-                            showPreview();
-                            
-                            // Delete it after reading so it doesn't show up again
-                            const delTx = db.transaction('transfers', 'readwrite');
-                            delTx.objectStore('transfers').delete('transfer_json_data');
-                            delTx.oncomplete = () => db.close();
-                        } catch (err) {
-                            console.error('Failed to parse transferred IndexedDB JSON', err);
-                            db.close();
-                        }
-                    } else {
-                        db.close();
-                    }
-                };
-                getReq.onerror = () => db.close();
-            } else {
-                db.close();
-            }
-        };
-    }
+    // --- CROSS CONNECTION (from Watermark Remover / Optimizer) ---
+    readTransferJson((parsed, filename) => {
+        currentJsonData = parsed;
+        currentFilename = filename;
+        showPreview();
+    }, 'cleaned_animation.json');
 
     // --- DRAG & DROP ---
-    ['dragenter', 'dragover'].forEach(evt => {
-        dropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dropZone.style.background = 'var(--bg-muted, #f3f4f6)'; }, false);
-    });
-    ['dragleave', 'drop'].forEach(evt => {
-        dropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dropZone.style.background = 'var(--bg-color)'; }, false);
-    });
-    dropZone.addEventListener('drop', e => { if (e.dataTransfer.files?.length) handleFile(e.dataTransfer.files[0]); });
-    dropZone.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', e => { if (e.target.files?.length) handleFile(e.target.files[0]); });
-
-    function handleFile(file) {
-        errorMsg.style.display = 'none';
-        if (!file.name.endsWith('.json') && file.type !== 'application/json') {
-            errorMsg.textContent = 'Please upload a valid Lottie .json file.';
-            errorMsg.style.display = 'block';
-            return;
+    bindLottieUpload({
+        dropZone,
+        fileInput,
+        errorMsg,
+        onLoaded: (parsed, filename) => {
+            currentJsonData = parsed;
+            currentFilename = filename;
+            showPreview();
         }
-        const reader = new FileReader();
-        reader.onload = ev => {
-            try {
-                currentJsonData = JSON.parse(ev.target.result);
-                currentFilename = file.name;
-                showPreview();
-            } catch {
-                errorMsg.textContent = 'Failed to parse JSON file.';
-                errorMsg.style.display = 'block';
-            }
-        };
-        reader.readAsText(file);
-    }
+    });
 
     function showPreview() {
         const emptyState = document.getElementById('preview-empty-state');
@@ -240,46 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (convertBtn) convertBtn.style.display = 'inline-flex';
     }
 
-    function loadScript(src) {
-        return new Promise((resolve, reject) => {
-            if (document.querySelector(`script[src="${src}"]`)) { resolve(); return; }
-            const s = document.createElement('script');
-            s.src = src;
-            s.onload = resolve;
-            s.onerror = () => reject(new Error('Failed to load: ' + src));
-            document.head.appendChild(s);
-        });
-    }
-
-    // Rasterize an SVG element onto an image at target pixel dimensions while preserving original viewBox
-    function rasterizeSVG(svgEl, outWidth, outHeight, viewWidth, viewHeight) {
-        return new Promise((resolve, reject) => {
-            // Clone and set explicit dimensions + namespaces on the SVG
-            const clone = svgEl.cloneNode(true);
-            clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-            clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-            clone.setAttribute('width', outWidth);
-            clone.setAttribute('height', outHeight);
-            clone.setAttribute('viewBox', `0 0 ${viewWidth} ${viewHeight}`);
-
-            const rawSvgStr = new XMLSerializer().serializeToString(clone);
-            const svgStr = rawSvgStr.replace(/url\((['"]?)(?:https?:|file:|blob:)[^#)'"]*#/gi, 'url($1#');
-            const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-
-            const img = new Image();
-            img.onload = () => {
-                resolve(img);
-                URL.revokeObjectURL(url);
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(url);
-                reject(new Error('Failed to rasterize SVG frame'));
-            };
-            img.src = url;
-        });
-    }
-
     // Pick a universally playable H.264 (AVC) WebCodecs configuration (no B-frames)
     async function selectVideoEncoderConfig(fw, fh, fps, targetBitrate) {
         const mbW = Math.ceil(fw / 16);
@@ -359,29 +249,9 @@ document.addEventListener('DOMContentLoaded', () => {
         throw new Error('No supported MP4 video encoder found in this browser.');
     }
 
-    async function ensureFFmpegLoaded() {
-        if (ffmpegInstance && ffmpegInstance.loaded) return ffmpegInstance;
-        await loadScript('/tools/js/ffmpeg/ffmpeg.js');
-        if (!window.FFmpegWASM || typeof window.FFmpegWASM.FFmpeg !== 'function') {
-            throw new Error('FFmpeg library failed to load.');
-        }
-        ffmpegInstance = new window.FFmpegWASM.FFmpeg();
-        ffmpegInstance.on('progress', ({ progress }) => {
-            if (typeof activeFFmpegProgress === 'function' && Number.isFinite(progress)) {
-                activeFFmpegProgress(progress);
-            }
-        });
-        const base = window.location.origin + '/tools/js/ffmpeg/';
-        await ffmpegInstance.load({
-            coreURL: base + 'ffmpeg-core.js',
-            wasmURL: base + 'ffmpeg-core.wasm'
-        });
-        return ffmpegInstance;
-    }
-
     async function encodeTransparentWebM({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, totalFrames, qCfg, targetBitrate }) {
         updateProgress(16, 'Loading transparent WebM encoder...');
-        const ffmpeg = await ensureFFmpegLoaded();
+        const ffmpeg = await ensureFFmpeg();
 
         outputCanvas.width  = fw;
         outputCanvas.height = fh;
@@ -411,10 +281,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             updateProgress(68, 'Encoding transparent WebM...');
-            activeFFmpegProgress = (p) => {
+            setFFmpegProgressHandler((p) => {
                 const clamped = Math.max(0, Math.min(1, p));
                 updateProgress(68 + Math.round(clamped * 28), `Encoding WebM... ${Math.round(clamped * 100)}%`);
-            };
+            });
 
             const exitCode = await ffmpeg.exec([
                 '-framerate', String(fps),
@@ -429,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 '-y',
                 'output.webm'
             ]);
-            activeFFmpegProgress = null;
+            setFFmpegProgressHandler(null);
             if (exitCode !== 0) {
                 throw new Error('Transparent WebM encoder exited with code ' + exitCode);
             }
@@ -440,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             return new Blob([webmData.buffer], { type: 'video/webm' });
         } finally {
-            activeFFmpegProgress = null;
+            setFFmpegProgressHandler(null);
             for (const f of writtenFiles) {
                 try { await ffmpeg.deleteFile(f); } catch (e) {}
             }

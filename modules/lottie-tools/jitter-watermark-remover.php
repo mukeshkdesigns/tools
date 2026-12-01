@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../data/tools_registry.php';
+require_once __DIR__ . '/../../common/lottie-editor-partials.php';
 $toolSlug = 'jitter-watermark-remover';
 $content = getToolContent($toolSlug);
 $toolData = array_filter($tools, fn($t) => $t['id'] === $toolSlug);
@@ -37,42 +38,10 @@ include 'common/header.php';
         <span class="mkd-badge">.JSON</span>
       </div>
 
-      <div id="upload-wrapper" class="jitter-upload-wrap">
-        <div id="drop-zone" class="editor-dropzone is-stretch">
-          <div id="drop-zone-default">
-            <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.75rem; color: var(--subtext);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            <h3 style="margin: 0 0 0.25rem 0; font-size: 1rem; font-weight: 600; color: var(--text-color);">Upload your JSON file</h3>
-            <p style="margin: 0; font-size: 0.85rem; color: var(--subtext);">Drop your Jitter .json export here</p>
-          </div>
-          <div id="drop-zone-loaded" style="display: none; align-items: center; justify-content: center; gap: 0.75rem; text-align: left;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; color: var(--text-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            <div>
-              <strong style="display: block; font-size: 0.88rem; color: var(--text-color);">Upload Another File</strong>
-              <span style="display: block; font-size: 0.78rem; color: var(--subtext);">Drop or click here to upload another .json</span>
-            </div>
-          </div>
-          <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;">
-        </div>
-        <p id="error-msg" style="color: var(--error); font-size: var(--text-sm); margin-top: var(--space-3); display: none; text-align: center;"></p>
-      </div>
+      <?php renderLottieUploadDropzone('Drop your Jitter .json export here or browse to strip jitter.video watermarks.', 'upload-wrapper'); ?>
 
       <!-- Separate Preview & File Info Container -->
-      <div id="before-preview-wrap" class="preview-file-card" style="display: none;">
-        <div class="uploaded-preview-wrap">
-          <div class="editor-preview-frame checkerboard-stage before-compact">
-            <lottie-player id="lottie-before" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
-          </div>
-        </div>
-        <div id="file-details-card" class="uploaded-file-list" style="display: none;">
-          <div class="uploaded-file-row">
-            <span class="uploaded-file-icon">JSON</span>
-            <div class="uploaded-file-meta">
-              <span class="uploaded-file-name" id="detail-filename">-</span>
-              <span class="uploaded-file-size" id="detail-filesize">-</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <?php renderLottieBeforePreviewCard('lottie-before'); ?>
 
       <div id="remove-action-wrap" style="display: none; margin-top: auto;">
         <button type="button" id="remove-watermark-btn" class="btn btn-primary btn-full">
@@ -90,16 +59,13 @@ include 'common/header.php';
 
       <div class="editor-stage">
         <!-- Empty / Waiting State -->
-        <div id="preview-empty-state" class="editor-empty-state">
-          <div class="editor-empty-tile single">
-            <span class="mkd-badge" style="position: absolute; top: 10px; left: 10px;">After</span>
-            <div class="editor-empty-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-            </div>
-            <span class="editor-empty-label" id="empty-preview-title">Watermark-Free Preview</span>
-            <span class="editor-empty-sub" id="empty-preview-sub">Upload your Jitter scene.json file on the left, then click Remove Watermark to preview the cleaned animation.</span>
-          </div>
-        </div>
+        <?php renderLottieEmptyPreviewState(
+          'After',
+          'Watermark-Free Preview',
+          'Upload your Jitter scene.json file on the left, then click Remove Watermark to preview the cleaned animation.',
+          '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+          false
+        ); ?>
 
         <!-- Active Cleaned Preview -->
         <div id="preview-active-state" style="display: none; width: 100%;">
@@ -111,12 +77,7 @@ include 'common/header.php';
         </div>
       </div>
 
-      <div id="cleaned-download-wrap" style="display: none;">
-        <button type="button" id="download-btn" class="btn btn-primary btn-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download Cleaned JSON
-        </button>
-      </div>
+      <?php renderLottieDownloadButton('Download Cleaned JSON', 'cleaned-download-wrap'); ?>
     </section>
 
   </div>
@@ -159,6 +120,7 @@ include 'common/header.php';
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
-<script src="/tools/js/tools/jitter-watermark-remover.js?v=13"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/lottie-tool-utils.js')) ?>"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/jitter-watermark-remover.js')) ?>"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

@@ -175,7 +175,7 @@ include 'common/header.php';
 
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
-<script src="/tools/js/color-names-db.js"></script>
-<script src="/tools/js/tools/color-name-generator.js"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/color-names-db.js')) ?>"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/color-name-generator.js')) ?>"></script>
 </main>
 <?php include 'common/bottom.php'; ?>

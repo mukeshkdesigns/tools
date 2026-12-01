@@ -1,4 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const {
+        formatBytes,
+        rasterizeSVG,
+        bindLottieUpload,
+        readTransferJson
+    } = window.MkdLottieUtils;
     // --- DOM REFS ---
     const dropZone           = document.getElementById('drop-zone');
     const fileInput          = document.getElementById('json-file-input');
@@ -43,106 +49,27 @@ document.addEventListener('DOMContentLoaded', () => {
     let gifBlobUrl = null;
     let previewBlobUrl = null;
 
-    function formatBytes(bytes, decimals = 2) {
-        if (!bytes) return '0 Bytes';
-        const k = 1024;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(decimals)) + ' ' + sizes[i];
-    }
-
     if (fpsSelect) fpsSelect.addEventListener('change', resetForReconvert);
     if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
 
     // --- CROSS CONNECTION (from Watermark Remover / Optimizer) ---
-    try {
-        const request = indexedDB.open('LottieTransferDB', 3);
-        request.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains('transfers')) {
-                db.createObjectStore('transfers');
-            }
-        };
-        request.onsuccess = (e) => {
-            const db = e.target.result;
-            if (db.objectStoreNames.contains('transfers')) {
-                const tx = db.transaction('transfers', 'readonly');
-                const store = tx.objectStore('transfers');
-                const getReq = store.get('transfer_json_data');
-                getReq.onsuccess = () => {
-                    if (getReq.result) {
-                        try {
-                            currentJsonData = JSON.parse(getReq.result);
-                            currentFilename = 'cleaned_animation.json';
-                            showPreview();
-
-                            const delTx = db.transaction('transfers', 'readwrite');
-                            delTx.objectStore('transfers').delete('transfer_json_data');
-                            delTx.oncomplete = () => db.close();
-                        } catch (err) {
-                            console.error('Failed to parse transferred IndexedDB JSON', err);
-                            db.close();
-                        }
-                    } else {
-                        db.close();
-                    }
-                };
-                getReq.onerror = () => db.close();
-            } else {
-                db.close();
-            }
-        };
-    } catch (err) {
-        console.warn('Could not check IndexedDB', err);
-    }
+    readTransferJson((parsed) => {
+        currentJsonData = parsed;
+        currentFilename = 'animation.json';
+        showPreview();
+    }, 'animation.json');
 
     // --- UPLOAD LOGIC ---
-    ['dragenter', 'dragover'].forEach(ev => {
-        dropZone.addEventListener(ev, e => {
-            e.preventDefault();
-            e.stopPropagation();
-            dropZone.style.background = 'var(--bg-muted)';
-            dropZone.style.borderColor = 'var(--accent)';
-        }, false);
-    });
-    ['dragleave', 'drop'].forEach(ev => {
-        dropZone.addEventListener(ev, e => {
-            e.preventDefault();
-            e.stopPropagation();
-            dropZone.style.background = 'var(--bg-color)';
-            dropZone.style.borderColor = 'var(--border-color)';
-        }, false);
-    });
-
-    dropZone.addEventListener('drop', e => {
-        const dt = e.dataTransfer;
-        if (dt.files && dt.files.length > 0) handleFile(dt.files[0]);
-    });
-    dropZone.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', e => {
-        if (e.target.files && e.target.files.length > 0) handleFile(e.target.files[0]);
-    });
-
-    function handleFile(file) {
-        errorMsg.style.display = 'none';
-        if (!file.name.endsWith('.json') && file.type !== 'application/json') {
-            errorMsg.textContent = 'Please upload a valid Lottie .json file.';
-            errorMsg.style.display = 'block';
-            return;
+    bindLottieUpload({
+        dropZone,
+        fileInput,
+        errorMsg,
+        onLoaded: (parsed, filename) => {
+            currentJsonData = parsed;
+            currentFilename = filename;
+            showPreview();
         }
-        const reader = new FileReader();
-        reader.onload = ev => {
-            try {
-                currentJsonData = JSON.parse(ev.target.result);
-                currentFilename = file.name;
-                showPreview();
-            } catch {
-                errorMsg.textContent = 'Failed to parse JSON file.';
-                errorMsg.style.display = 'block';
-            }
-        };
-        reader.readAsText(file);
-    }
+    });
 
     function syncBackgroundUI() {
         const isTrans = transparentCheck ? !!transparentCheck.checked : true;
@@ -254,34 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function showConversionError(msg) {
         convertProgress.error(msg);
         if (convertBtn) convertBtn.style.display = 'inline-flex';
-    }
-
-    // Rasterize SVG onto a canvas preserving source viewBox
-    function rasterizeSVG(svgEl, width, height, viewWidth, viewHeight) {
-        return new Promise((resolve, reject) => {
-            const clone = svgEl.cloneNode(true);
-            clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-            clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-            clone.setAttribute('width', width);
-            clone.setAttribute('height', height);
-            clone.setAttribute('viewBox', `0 0 ${viewWidth} ${viewHeight}`);
-
-            const rawSvgStr = new XMLSerializer().serializeToString(clone);
-            const svgStr = rawSvgStr.replace(/url\((['"]?)(?:https?:|file:|blob:)[^#)'"]*#/gi, 'url($1#');
-            const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-
-            const img = new Image();
-            img.onload = () => {
-                resolve(img);
-                URL.revokeObjectURL(url);
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(url);
-                reject(new Error('Failed to rasterize SVG frame'));
-            };
-            img.src = url;
-        });
     }
 
     // Fetch the web worker as a blob to bypass cross-origin restrictions on Web Workers

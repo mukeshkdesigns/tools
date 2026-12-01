@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const utils                = window.MkdLottieUtils;
     const dropZone             = document.getElementById('drop-zone');
     const fileInput            = document.getElementById('json-file-input');
     const errorMsg             = document.getElementById('error-msg');
@@ -50,84 +51,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let globalOptimizedJsonStr = null;
 
     // --- CROSS CONNECTION (from Watermark Remover) ---
-    try {
-        const request = indexedDB.open('LottieTransferDB', 3);
-        request.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains('transfers')) {
-                db.createObjectStore('transfers');
-            }
-        };
-        request.onsuccess = (e) => {
-            const db = e.target.result;
-            if (db.objectStoreNames.contains('transfers')) {
-                const tx = db.transaction('transfers', 'readonly');
-                const store = tx.objectStore('transfers');
-                const getReq = store.get('transfer_json_data');
-                getReq.onsuccess = () => {
-                    if (getReq.result) {
-                        try {
-                            const transferStr = getReq.result;
-                            const parsed = JSON.parse(transferStr);
-                            loadLottieData(parsed, 'cleaned_animation.json', transferStr);
-
-                            const delTx = db.transaction('transfers', 'readwrite');
-                            delTx.objectStore('transfers').delete('transfer_json_data');
-                            delTx.oncomplete = () => db.close();
-                        } catch (err) {
-                            console.error('Error auto-loading file from DB:', err);
-                            db.close();
-                        }
-                    } else {
-                        db.close();
-                    }
-                };
-                getReq.onerror = () => db.close();
-            } else {
-                db.close();
-            }
-        };
-    } catch (err) {
-        console.warn('Could not check IndexedDB', err);
-    }
-
-    function formatBytes(bytes, decimals = 2) {
-        if (!+bytes) return '0 Bytes';
-        const k = 1024;
-        const dm = decimals < 0 ? 0 : decimals;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
-    }
+    utils.readTransferJson((parsed, filename, rawText) => {
+        loadLottieData(parsed, filename, rawText);
+    }, 'cleaned_animation.json');
 
     // --- DRAG & DROP ---
-    ['dragenter', 'dragover'].forEach(eventName => {
-        dropZone.addEventListener(eventName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            dropZone.style.background = 'var(--bg-muted, #f3f4f6)';
-            dropZone.style.borderColor = 'var(--accent)';
-        }, false);
-    });
-
-    ['dragleave', 'drop'].forEach(eventName => {
-        dropZone.addEventListener(eventName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            dropZone.style.background = 'var(--bg-color)';
-            dropZone.style.borderColor = 'var(--border-color)';
-        }, false);
-    });
-
-    dropZone.addEventListener('drop', (e) => {
-        const files = e.dataTransfer?.files;
-        if (files && files.length > 0) handleFile(files[0]);
-    });
-
-    dropZone.addEventListener('click', () => fileInput.click());
-
-    fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files.length > 0) handleFile(e.target.files[0]);
+    utils.bindLottieUpload({
+        dropZone,
+        fileInput,
+        errorMsg,
+        onLoaded: (parsed, filename, rawText) => loadLottieData(parsed, filename, rawText)
     });
 
     function showError(msg) {
@@ -164,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (lottieOriginal) lottieOriginal.load(originalBlobUrl);
         if (loadedFilename) loadedFilename.textContent = filename;
-        if (detailFilesize) detailFilesize.textContent = formatBytes(currentOriginalSize);
+        if (detailFilesize) detailFilesize.textContent = utils.formatBytes(currentOriginalSize);
 
         if (controlsTitle) controlsTitle.textContent = 'Optimization Settings';
         if (emptyPreviewTitle) emptyPreviewTitle.textContent = 'Ready to Optimize';
@@ -181,29 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (optimizationSection) optimizationSection.style.display = 'block';
 
         resetForReoptimize();
-    }
-
-    function handleFile(file) {
-        errorMsg.style.display = 'none';
-
-        if (!file.name.endsWith('.json') && file.type !== 'application/json') {
-            showError('Please upload a valid JSON file.');
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                const jsonContent = e.target.result;
-                const parsed = JSON.parse(jsonContent);
-                loadLottieData(parsed, file.name, jsonContent);
-            } catch (err) {
-                showError('Failed to parse JSON file. Ensure it is a valid Lottie file.');
-                console.error(err);
-            }
-        };
-        reader.onerror = () => showError('Error reading the file.');
-        reader.readAsText(file);
     }
 
     if (optModeSelect) {
@@ -370,8 +280,8 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadFilename = filename.replace(/\.json$/i, '') + '_optimized.json';
 
         // 5. Update stats & preview
-        if (sizeOriginal) sizeOriginal.textContent = formatBytes(originalSize);
-        if (sizeOptimized) sizeOptimized.textContent = formatBytes(optimizedSize);
+        if (sizeOriginal) sizeOriginal.textContent = utils.formatBytes(originalSize);
+        if (sizeOptimized) sizeOptimized.textContent = utils.formatBytes(optimizedSize);
 
         let reductionPercent = 0;
         if (originalSize > 0 && originalSize > optimizedSize) {
@@ -399,53 +309,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function transferToTool(targetPath) {
-        if (!globalOptimizedJsonStr) {
-            console.error('No JSON data available to transfer.');
-            return;
-        }
-        try {
-            const request = indexedDB.open('LottieTransferDB', 3);
-            request.onupgradeneeded = (e) => {
-                const db = e.target.result;
-                if (!db.objectStoreNames.contains('transfers')) {
-                    db.createObjectStore('transfers');
-                }
-            };
-            request.onblocked = () => {
-                alert('Please close other tool tabs to allow the database to update, then try again.');
-            };
-            request.onsuccess = (e) => {
-                const db = e.target.result;
-                const tx = db.transaction('transfers', 'readwrite');
-                tx.objectStore('transfers').put(globalOptimizedJsonStr, 'transfer_json_data');
-                tx.oncomplete = () => {
-                    db.close();
-                    window.location.href = targetPath + '?nocache=' + Date.now();
-                };
-                tx.onerror = () => {
-                    db.close();
-                    console.error('Transaction error', tx.error);
-                    alert('Error saving file to database.');
-                };
-            };
-            request.onerror = (e) => {
-                console.error('IndexedDB error', e.target.error);
-                alert('Error opening database for transfer.');
-            };
-        } catch (err) {
-            console.error('Error transferring data', err);
-            alert('Failed to initiate transfer.');
-        }
-    }
-
     const convertToMp4Btn = document.getElementById('convert-to-mp4-btn');
     if (convertToMp4Btn) {
-        convertToMp4Btn.addEventListener('click', () => transferToTool('/tools/json-to-mp4-converter'));
+        convertToMp4Btn.addEventListener('click', () => utils.writeTransferJson(globalOptimizedJsonStr, '/tools/json-to-mp4-converter'));
     }
 
     const convertToGifBtn = document.getElementById('convert-to-gif-btn');
     if (convertToGifBtn) {
-        convertToGifBtn.addEventListener('click', () => transferToTool('/tools/json-to-gif-converter'));
+        convertToGifBtn.addEventListener('click', () => utils.writeTransferJson(globalOptimizedJsonStr, '/tools/json-to-gif-converter'));
     }
 });

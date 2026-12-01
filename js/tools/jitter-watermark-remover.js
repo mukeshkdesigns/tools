@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const utils = window.MkdLottieUtils;
     const dropZone = document.getElementById('drop-zone');
     const fileInput = document.getElementById('json-file-input');
     const errorMsg = document.getElementById('error-msg');
@@ -12,14 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sizeOriginal = document.getElementById('size-original');
 
     // Utility: Format bytes
-    function formatBytes(bytes, decimals = 2) {
-        if (bytes === 0) return '0 Bytes';
-        const k = 1024;
-        const dm = decimals < 0 ? 0 : decimals;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
-    }
+    const formatBytes = utils.formatBytes;
 
     let cleanedBlobUrl = null;
     let originalBlobUrl = null;
@@ -346,91 +340,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const convertToMp4Btn = document.getElementById('convert-to-mp4-btn');
     if (convertToMp4Btn) {
-        convertToMp4Btn.addEventListener('click', () => {
-            if (!globalCleanedJsonStr) {
-                console.error("No JSON data available to transfer.");
-                return;
-            }
-            try {
-                // Use IndexedDB to bypass 5MB storage limit
-                const request = indexedDB.open("LottieTransferDB", 3);
-                request.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('transfers')) {
-                        db.createObjectStore('transfers');
-                    }
-                };
-                request.onblocked = () => {
-                    alert("Please close other tool tabs to allow the database to update, then try again.");
-                };
-                request.onsuccess = (e) => {
-                    const db = e.target.result;
-                    const tx = db.transaction('transfers', 'readwrite');
-                    const store = tx.objectStore('transfers');
-                    store.put(globalCleanedJsonStr, 'transfer_json_data');
-                    tx.oncomplete = () => {
-                        db.close();
-                        window.location.href = '/tools/json-to-mp4-converter?nocache=' + Date.now();
-                    };
-                    tx.onerror = () => {
-                        db.close();
-                        console.error("Transaction error", tx.error);
-                        alert("Error saving file to database.");
-                    };
-                };
-                request.onerror = (e) => {
-                    console.error("IndexedDB error", e.target.error);
-                    alert("Error opening database for transfer.");
-                };
-            } catch (err) {
-                console.error("Error transferring data", err);
-                alert("Failed to initiate transfer.");
-            }
-        });
+        convertToMp4Btn.addEventListener('click', () => utils.writeTransferJson(globalCleanedJsonStr, '/tools/json-to-mp4-converter'));
     }
 
     const optimizeJsonBtn = document.getElementById('optimize-json-btn');
     if (optimizeJsonBtn) {
-        optimizeJsonBtn.addEventListener('click', () => {
-            if (!globalCleanedJsonStr) {
-                console.error("No JSON data available to transfer.");
-                return;
-            }
-            try {
-                // Use IndexedDB to bypass 5MB storage limit
-                const request = indexedDB.open("LottieTransferDB", 3);
-                request.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('transfers')) {
-                        db.createObjectStore('transfers');
-                    }
-                };
-                request.onblocked = () => {
-                    alert("Please close other tool tabs to allow the database to update, then try again.");
-                };
-                request.onsuccess = (e) => {
-                    const db = e.target.result;
-                    const tx = db.transaction('transfers', 'readwrite');
-                    const store = tx.objectStore('transfers');
-                    store.put(globalCleanedJsonStr, 'transfer_json_data');
-                    tx.oncomplete = () => {
-                        db.close();
-                        window.location.href = '/tools/lottie-json-optimizer?nocache=' + Date.now();
-                    };
-                    tx.onerror = () => {
-                        db.close();
-                        console.error("Transaction error", tx.error);
-                        alert("Error saving file to database.");
-                    };
-                };
-                request.onerror = (e) => {
-                    console.error("IndexedDB error", e.target.error);
-                    alert("Error opening database for transfer.");
-                };
-            } catch (err) {
-                console.error("Error transferring data", err);
-                alert("Failed to initiate transfer.");
-            }
-        });
+        optimizeJsonBtn.addEventListener('click', () => utils.writeTransferJson(globalCleanedJsonStr, '/tools/lottie-json-optimizer'));
     }
 });

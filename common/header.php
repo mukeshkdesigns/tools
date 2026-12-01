@@ -1,4 +1,7 @@
 <?php
+if (!function_exists('assetUrl')) {
+    require_once __DIR__ . '/../data/tools_registry.php';
+}
 $pageTitle = $pageTitle ?? 'Mukesh K Designs Tools';
 $isHome = $isHome ?? false;
 $wrapperClass = $isHome ? 'page-wrapper is-home' : 'page-wrapper';
@@ -136,7 +139,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
   </script>
 
   <!-- Common CSS Styles (Combined to fix Render Blocking & LCP) -->
-  <link rel="stylesheet" href="/tools/assets/css/common/main.css?v=5.11">
+  <link rel="stylesheet" href="<?= htmlspecialchars(assetUrl('/tools/assets/css/common/main.css')) ?>">
 
   <!-- Dynamic Module CSS -->
   <?php 
@@ -144,7 +147,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
       $cssFilePath = __DIR__ . '/../assets/css/module/' . $moduleCss . '.css';
       if (file_exists($cssFilePath)) {
   ?>
-    <link rel="stylesheet" href="/tools/assets/css/module/<?= htmlspecialchars($moduleCss) ?>.css?v=4.4">
+    <link rel="stylesheet" href="<?= htmlspecialchars(assetUrl('/tools/assets/css/module/' . $moduleCss . '.css')) ?>">
   <?php 
       }
   } 

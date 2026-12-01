@@ -102,6 +102,6 @@ include 'common/header.php';
 
 <?php include __DIR__ . '/../../common/tool-content.php'; ?>
 
-<script src="/tools/js/tools/youtube-thumbnail-downloader.js?v=4.1"></script>
+<script src="<?= htmlspecialchars(assetUrl('/tools/js/tools/youtube-thumbnail-downloader.js')) ?>"></script>
 </main>
 <?php include 'common/bottom.php'; ?>
