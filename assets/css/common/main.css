@@ -1330,6 +1330,14 @@ ul, ol {
 
 .preview-file-card .uploaded-preview-wrap {
   border-top: none;
+  padding: 0;
+  background: transparent;
+}
+
+.preview-file-card .editor-preview-frame {
+  border: none;
+  border-radius: 0;
+  padding: 0.75rem;
 }
 
 .uploaded-file-list {
