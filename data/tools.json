@@ -97,5 +97,23 @@
     "url": "lottie-json-optimizer",
     "status": "live",
     "added_date": "2026-05-30"
+  },
+  {
+    "id": "lottie-to-webm-converter",
+    "name": "Lottie to WebM Converter",
+    "description": "Convert Lottie JSON animations into transparent alpha WebM videos directly in your browser. Ideal for OBS overlays and video editors.",
+    "category": "lottie-tools",
+    "url": "lottie-to-webm-converter",
+    "status": "live",
+    "added_date": "2026-12-02"
+  },
+  {
+    "id": "lottie-to-apng-converter",
+    "name": "Lottie to APNG Converter",
+    "description": "Export Lottie JSON animations to lossless 32-bit transparent APNG images without GIF color banding or jagged edges.",
+    "category": "lottie-tools",
+    "url": "lottie-to-apng-converter",
+    "status": "live",
+    "added_date": "2026-12-02"
   }
 ]

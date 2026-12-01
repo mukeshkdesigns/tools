@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Lottie to APNG Converter (Lossless Transparent Animated PNG) | Mukesh K Designs Tools",
+    "description": "Convert Lottie JSON animations into lossless 32-bit transparent APNG files in your browser. Zero color banding, smooth alpha edges, and no watermarks.",
+    "canonical": "https://mukeshkdesigns.com/tools/lottie-to-apng-converter"
+  },
+  "page": {
+    "tagline": "Turn Lottie JSON animations into lossless 32-bit transparent APNGs — crisp edges without GIF color banding."
+  },
+  "seoContent": [
+    {
+      "heading": "Why APNG Outperforms Animated GIF for UI & Motion Design",
+      "paragraphs": [
+        "If you have ever converted a polished After Effects or Jitter animation to GIF and noticed jagged white halos around rounded shapes or blotchy gradients, you ran into GIF's 1987 technical ceiling: at most 256 colors per frame and binary on/off transparency.",
+        "<strong>APNG (Animated Portable Network Graphics)</strong> fixes both limitations completely. Each frame holds full 24-bit RGB color plus an 8-bit alpha transparency channel — meaning smooth anti-aliased edges, soft drop shadows, glassmorphism blurs, and vibrant gradients survive conversion intact. Better still, APNG drops straight into a normal <code>&lt;img&gt;</code> tag with zero JavaScript player required."
+      ]
+    },
+    {
+      "heading": "Where Animated PNG Works Best",
+      "paragraphs": [
+        "APNG is natively supported across <strong>Chrome, Safari (macOS & iOS), Firefox, and Edge</strong>, making it one of the most reliable transparent animation formats for cross-platform web design. It is also the standard format for animated sticker packs on LINE and iMessage, Discord custom stickers, interactive Notion/documentation graphics, and Figma/web prototypes where Lottie scripts cannot run."
+      ]
+    },
+    {
+      "heading": "Practical Tips for File Size & Resolution",
+      "paragraphs": [
+        "Because APNG compresses frames <strong>losslessly</strong> (just like standard PNG images), file sizes are noticeably larger than WebM or MP4 for long, full-screen scenes. Keep animations short (1–4 seconds) and pick <strong>Low (0.5x)</strong> when exporting large canvases like 1080×1080 down to badge or icon size, <strong>Medium (1x)</strong> for pixel-accurate UI assets, and <strong>High (2x)</strong> for Retina/HiDPI display embeds."
+      ]
+    },
+    {
+      "heading": "Built for Privacy & Instant Speed",
+      "paragraphs": [
+        "Our converter builds standard 32-bit RGBA APNG chunks (<code>IHDR</code>, <code>acTL</code>, <code>fcTL</code>, <code>IDAT</code>/<code>fdAT</code>) directly inside your browser using native zlib compression streams. There are no server uploads, zero file size paywalls, and no watermarks stamped onto your artwork."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does the downloaded APNG file end with .png instead of .apng?",
+      "answer": "<p>By specification, standard Animated PNG files use the regular <code>.png</code> extension and <code>image/png</code> MIME type so browsers, macOS Preview, Figma, and messaging apps render them automatically. Older viewers that do not animate simply show the crisp first frame cleanly.</p>"
+    },
+    {
+      "question": "Is APNG supported on iPhone Safari as well as Chrome?",
+      "answer": "<p>Yes! Unlike transparent WebM, APNG has full native playback support on both iOS Safari and macOS Safari, alongside Chrome, Firefox, and Edge — making it ideal when you want transparent animations in standard <code>&lt;img&gt;</code> tags everywhere.</p>"
+    },
+    {
+      "question": "What happens to semi-transparent glows and soft shadows?",
+      "answer": "<p>Because APNG uses a full 8-bit alpha channel (256 levels of transparency), semi-transparent glows, feathering, and soft drop shadows remain smooth on light, dark, or colorful backgrounds without ugly white fringe outlines.</p>"
+    },
+    {
+      "question": "When should I use Lottie to WebM instead of APNG?",
+      "answer": "<p>If your animation is longer than a few seconds or meant for OBS overlays, video editors, or hero backgrounds where small file size matters, try our <a href=\"/tools/lottie-to-webm-converter\">Lottie to WebM Converter</a> — video compression delivers much smaller files than lossless PNG frames.</p>"
+    },
+    {
+      "question": "Are my Lottie JSON files uploaded anywhere?",
+      "answer": "<p>No. Every frame is rendered and compressed 100% locally in browser memory and never transmitted to a backend server.</p>"
+    }
+  ]
+}

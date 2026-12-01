@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "title": "Lottie to WebM Converter (Transparent Alpha Video) | Mukesh K Designs Tools",
+    "description": "Export Lottie JSON animations to transparent alpha WebM video right in your browser. Ideal for OBS overlays, video editors, and lightweight web loops.",
+    "canonical": "https://mukeshkdesigns.com/tools/lottie-to-webm-converter"
+  },
+  "page": {
+    "tagline": "Export Lottie animations to alpha-transparent WebM video right in your browser — no watermark, no server upload."
+  },
+  "seoContent": [
+    {
+      "heading": "Why Designers Convert Lottie JSON to Transparent WebM",
+      "paragraphs": [
+        "Lottie JSON files are unbeatable for interactive UI and app animations, yet plenty of everyday production workflows do not accept a <code>.json</code> player. Streaming tools like OBS Studio, video editors such as Premiere Pro and DaVinci Resolve, presentation decks, and many CMS hero banners expect a real video file — and standard MP4 cannot hold a transparent background.",
+        "WebM solves that gap cleanly. Using the VP8 codec with the <strong>yuva420p</strong> pixel format, WebM stores a full alpha transparency channel alongside smooth 60 FPS video at a fraction of the size of uncompressed MOV ProRes 4444 renders. You get clean edges, soft shadows, and semi-transparent glows that drop straight onto any dark or light backdrop."
+      ]
+    },
+    {
+      "heading": "Lottie to WebM vs. GIF vs. MP4: Which Format Should You Pick?",
+      "paragraphs": [
+        "<strong>Pick WebM</strong> when you need smooth gradients, high frame rates, and true alpha transparency in desktop browsers (Chrome, Firefox, Edge, Android), OBS scenes, or video editing timelines without blocky GIF pixelation.",
+        "<strong>Pick MP4</strong> when universal playback across iOS Safari, Instagram, LinkedIn, and WhatsApp matters more than background transparency. <strong>Pick APNG or GIF</strong> when an <code>&lt;img&gt;</code> tag, Slack reaction, or email client prevents you from embedding a <code>&lt;video&gt;</code> element."
+      ]
+    },
+    {
+      "heading": "Choosing the Right Quality Preset",
+      "paragraphs": [
+        "<strong>Low</strong> keeps bitrates lean for tiny UI loaders or quick draft reviews. <strong>Medium</strong> (default) matches your Lottie JSON's original dimensions and frame rate for sharp everyday web playback. <strong>High</strong> increases VP8 bitrate precision to protect thin typography and subtle gradients, while <strong>Ultra (2x)</strong> renders every vector frame at double resolution before encoding — useful when exporting crisp overlays for 1080p or 4K video timelines."
+      ]
+    },
+    {
+      "heading": "How Client-Side Encoding Protects Your Client Files",
+      "paragraphs": [
+        "Everything runs locally inside your browser tab using Lottie's SVG engine and a sandboxed WebAssembly FFmpeg core. Client brand marks, unreleased product reveals, and Jitter/After Effects exports never leave your computer or touch a third-party server."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the exported WebM actually keep a real transparent background?",
+      "answer": "<p>Yes. With <strong>Transparent (Alpha)</strong> selected, each frame is rasterized with an alpha channel and encoded using VP8 with <code>-pix_fmt yuva420p</code>. You will immediately see the gray-and-white checkerboard behind your animation in the preview player, confirming genuine transparency.</p>"
+    },
+    {
+      "question": "Why does transparent WebM look fine in Chrome/OBS but not on older iPhones?",
+      "answer": "<p>Apple Safari and iOS WebKit have historically had partial or codec-specific support for VP8/VP9 alpha WebM compared to HEVC with Alpha (.mov). If your animation needs to run as an animated transparent graphic inside an <code>&lt;img&gt;</code> tag on iOS and macOS Safari as well as Chrome, use our <a href=\"/tools/lottie-to-apng-converter\">Lottie to APNG Converter</a> instead.</p>"
+    },
+    {
+      "question": "What frame rate does the converter use?",
+      "answer": "<p>The exporter reads the exact frame rate (<code>fr</code>) and frame range stored inside your Lottie JSON file automatically, so timing, easing curves, and loop duration stay accurate without manual FPS guesswork.</p>"
+    },
+    {
+      "question": "Can I switch between transparent WebM and solid white background?",
+      "answer": "<p>Yes. Use the <strong>Background</strong> dropdown before converting. Choosing <strong>Solid White</strong> skips alpha overhead and produces slightly smaller, faster encodes when you plan to drop the video onto a bright page.</p>"
+    },
+    {
+      "question": "Are embedded images, gradients, and masks supported?",
+      "answer": "<p>Yes. Vector shapes, text layers, gradients, clip paths, and embedded base64 artwork are rendered through Bodymovin's SVG renderer with local reference sanitization before encoding to WebM frames.</p>"
+    }
+  ]
+}
