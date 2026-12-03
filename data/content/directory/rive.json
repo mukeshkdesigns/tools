@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Rive Review — Interactive Motion Design & State Machine Editor",
+    "description": "Learn how motion designers use Rive to build interactive vector animations, responsive characters, and lightweight UI motion for apps and web."
+  },
+  "highlights": [
+    "Visual vector motion editor paired with interactive State Machines triggered by clicks, hover, or scroll",
+    "Ultra-lightweight binary runtime files (.riv) far smaller than video or GIF animations",
+    "Supports mesh deformation, bones/IK rigging, listeners, and data-driven variables",
+    "Open-source runtimes for Web/Canvas, React, Flutter, iOS, Android, and Unity"
+  ],
+  "pros": [
+    "Goes far beyond timeline-only Lottie animations with interactive logic and nested state machines",
+    "Tiny file payloads render crisp 60fps+ vector motion on mobile apps and websites",
+    "Generous free tier lets solo motion designers experiment and build interactive showcases"
+  ],
+  "cons": [
+    "Requires embedding the Rive runtime (.riv) rather than universal .json Lottie players",
+    "State Machine workflows have a steeper learning curve than basic timeline exporters"
+  ],
+  "pricingNote": "Free Starter plan for individual personal/editor files; paid Cadet & Voyager plans unlock unlimited files, team collaboration, and commercial library sharing.",
+  "seoContent": [
+    {
+      "heading": "When Motion Designers Choose Rive vs Lottie",
+      "paragraphs": [
+        "If you need a simple looping icon animation or MP4 social clip, standard Lottie JSON tools (like <em>LottieFiles</em>, <em>Jitter</em>, and our built-in Lottie converters) are the fastest path. When an interface needs animations that react live to cursor position, toggles, loading states, or game inputs, <strong>Rive</strong> shines.",
+        "Its built-in State Machine eliminates endless back-and-forth developer code: motion designers wire transitions visually once, and frontend engineers trigger states cleanly across iOS, Android, Flutter, and Web."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between Rive and Lottie?",
+      "answer": "<p>Lottie excels at portable timeline playback (`.json`) and exporting to MP4/GIF/WebM, while Rive adds interactive State Machines, bone rigging, and real-time input responsiveness using `.riv` runtimes.</p>"
+    }
+  ]
+}

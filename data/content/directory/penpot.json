@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Penpot Review — Open-Source UI/UX Design & Prototyping Platform",
+    "description": "Explore Penpot for open-source UI design, design systems, CSS Grid & Flexbox layouts, and developer handoff without vendor lock-in."
+  },
+  "highlights": [
+    "First major open-source UI/UX design and prototyping platform (MIT/MPL open source)",
+    "Built directly around native SVG, CSS Flexbox, and CSS Grid layout behavior",
+    "Design tokens, shared component libraries, interactive prototypes, and inspect code built in",
+    "Can be used free in the cloud or self-hosted via Docker on team servers"
+  ],
+  "pros": [
+    "No per-seat surprise price hikes or forced dev-mode paywalls for inspecting CSS specs",
+    "CSS Grid & Flexbox frame layouts translate cleanly to frontend React/CSS implementations",
+    "Supports importing community UI kits and exporting clean SVG assets"
+  ],
+  "cons": [
+    "Plugin ecosystem is still much smaller than Figma's massive marketplace",
+    "Complex multi-hundred-component files can feel slower than Figma's custom WebGL engine"
+  ],
+  "pricingNote": "Free & open source for cloud teams and unlimited self-hosted deployments; paid managed cloud tiers add higher enterprise storage limits.",
+  "seoContent": [
+    {
+      "heading": "Why Designers & Frontend Teams Choose Penpot as an Open Alternative",
+      "paragraphs": [
+        "While proprietary design tools lock teams into rising seat fees, <strong>Penpot</strong> approaches UI/UX from web standards first. Every artboard frame works like native CSS Grid and Flexbox—meaning developers inspect authentic CSS layout code rather than approximations.",
+        "For freelancers, startups, and privacy-sensitive agencies, Penpot gives you full multiplayer UI design, components, and prototyping with zero file lock-in."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Penpot really free for teams and developers?",
+      "answer": "<p>Yes — Penpot is open source, so core multiplayer UI design, prototyping, and developer inspect mode are free in the browser or self-hosted.</p>"
+    }
+  ]
+}

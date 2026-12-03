@@ -30,6 +30,21 @@
     "added_date": "2026-12-03"
   },
   {
+    "id": "rive",
+    "name": "Rive",
+    "creator": "Rive, Inc.",
+    "category": "lottie-tools",
+    "subcategory": "motion-platforms",
+    "pricing": "freemium",
+    "tagline": "Interactive vector animation and State Machine motion editor built for apps, games, and responsive websites.",
+    "website_url": "https://rive.app",
+    "platforms": ["Web", "macOS", "Windows", "iOS / Android"],
+    "tags": ["Interactive Motion", "State Machines", "Vector Animation"],
+    "related_builtin": ["lottie-json-inspector", "lottie-to-webm-converter"],
+    "status": "live",
+    "added_date": "2026-12-03"
+  },
+  {
     "id": "coolors",
     "name": "Coolors",
     "creator": "Fabrizio Bianchi",
@@ -56,6 +71,36 @@
     "platforms": ["Web", "macOS", "Windows"],
     "tags": ["UI Design", "Design Systems", "Prototyping"],
     "related_builtin": [],
+    "status": "live",
+    "added_date": "2026-12-03"
+  },
+  {
+    "id": "penpot",
+    "name": "Penpot",
+    "creator": "Kaleidos",
+    "category": "ui-design-tools",
+    "subcategory": "graphic-ui-design",
+    "pricing": "open-source",
+    "tagline": "Open-source UI/UX prototyping and design-systems platform built on native SVG, CSS Grid, and Flexbox.",
+    "website_url": "https://penpot.app",
+    "platforms": ["Web", "Self-Hosted Docker"],
+    "tags": ["Open Source", "UI/UX Design", "CSS Grid"],
+    "related_builtin": [],
+    "status": "live",
+    "added_date": "2026-12-03"
+  },
+  {
+    "id": "photopea",
+    "name": "Photopea",
+    "creator": "Ivan Kutskir",
+    "category": "ui-design-tools",
+    "subcategory": "graphic-photo-design",
+    "pricing": "freemium",
+    "tagline": "Free browser-based Photoshop alternative with native support for PSD, AI, XD, Figma, RAW, layers, and smart objects.",
+    "website_url": "https://www.photopea.com",
+    "platforms": ["Web"],
+    "tags": ["Graphic Design", "Photo Editing", "PSD Editor"],
+    "related_builtin": ["color-combination-generator", "color-name-generator"],
     "status": "live",
     "added_date": "2026-12-03"
   },

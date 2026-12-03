@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Photopea Review — Free Browser-Based Graphic & PSD Editor",
+    "description": "Use Photopea to edit PSD, AI, Figma, XD, and RAW files directly in any browser with layers, masks, smart objects, and vector tools."
+  },
+  "highlights": [
+    "Runs completely in the browser with no install — opens PSD, AI, XD, Sketch, Figma, and RAW files",
+    "Full layer masks, adjustment layers, smart objects, pen tool, and Photoshop-familiar keyboard shortcuts",
+    "Supports raster photo retouching alongside vector poster graphics and social media banners",
+    "Free to use with zero account requirement"
+  ],
+  "pros": [
+    "Instant savior when you need to open or tweak a PSD mockup on a machine without Photoshop",
+    "Processes files locally inside your browser tab without uploading heavy PSDs to cloud servers",
+    "Zero cost for full raster & layer workflow (optional affordable Premium removes sidebar ads)"
+  ],
+  "cons": [
+    "Interface mirrors classic Photoshop closely, which feels dense for beginners",
+    "Very large multi-gigabyte print PSDs are still smoother in native desktop apps"
+  ],
+  "pricingNote": "100% free core editor supported by small sidebar ads; optional low-cost Premium subscription removes ads and adds cloud history steps.",
+  "seoContent": [
+    {
+      "heading": "Why Every Graphic Designer Bookmarks Photopea",
+      "paragraphs": [
+        "Built single-handedly by Ivan Kutskir, <strong>Photopea</strong> is one of the most capable graphic design web apps ever shipped. Instead of stripping down editing tools like typical lightweight web editors, Photopea gives you real smart objects, layer styles, healing brushes, CMYK awareness, and native <code>.psd</code> export.",
+        "Whether you are swapping artwork inside a packaging mockup, cutting out background objects, or designing quick social media posters, Photopea runs cleanly from any laptop or Chromebook in seconds."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can Photopea edit Photoshop PSD files without losing layers?",
+      "answer": "<p>Yes — Photopea preserves PSD layers, groups, masks, blend modes, and smart objects, and lets you export straight back to PSD, PNG, JPG, SVG, or PDF.</p>"
+    }
+  ]
+}
