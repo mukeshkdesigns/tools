@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Relume Review — AI Sitemap & Wireframe Builder for Figma & Webflow",
+    "description": "How designers use Relume AI Site Builder to map site architectures, generate copy-ready wireframes, and export directly to Figma or Webflow."
+  },
+  "highlights": [
+    "Generate structured multi-page sitemaps from a single project prompt",
+    "Turn sitemap nodes directly into clean wireframe sections with real copy",
+    "1,000+ responsive Figma & Webflow component blocks ready to customize",
+    "Export straight to Figma Library or Webflow copy-paste"
+  ],
+  "pros": [
+    "Eliminates hours of repetitive wireframe blocking before visual styling",
+    "Produces practical UX structure instead of unusable AI-hallucinated art",
+    "Cleanly separates structure from final typography and color direction"
+  ],
+  "cons": [
+    "Free tier limits full sitemap-to-Figma/Webflow exports to starter projects",
+    "Output components still need strong visual brand direction to avoid generic SaaS layouts"
+  ],
+  "pricingNote": "Free plan lets you test AI sitemap & wireframe generation; Starter and Pro unlock Figma/Webflow export libraries and team sharing.",
+  "seoContent": [
+    {
+      "heading": "Why Relume Actually Fits Real Agency Workflows",
+      "paragraphs": [
+        "Most AI design tools try to invent final UI art and fail miserably on layout consistency. <strong>Relume</strong> focuses on the hardest, most repetitive phase of client web projects: turning a brief into a logical sitemap and responsive wireframe.",
+        "Once Relume builds the page structure in seconds, you export clean Auto-Layout frames to Figma and spend your energy where it counts — typography, bespoke illustrations, color direction, and motion."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Relume write final website code or design files?",
+      "answer": "<p>Relume exports native Figma components and clean Webflow elements (plus React exports), allowing designers and developers to customize styles freely.</p>"
+    }
+  ]
+}

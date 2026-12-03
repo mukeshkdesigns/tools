@@ -3,6 +3,7 @@
  * Category Page — Shows all tools in a specific category
  */
 require_once __DIR__ . '/data/tools_registry.php';
+require_once __DIR__ . '/common/tool-cards.php';
 
 // Get category slug from query param
 $categorySlug = $_GET['id'] ?? '';
@@ -24,10 +25,12 @@ if (!isset($categories[$categorySlug])) {
 }
 
 $cat = $categories[$categorySlug];
-$categoryTools = getLiveToolsByCategory($categorySlug, $tools);
-$liveCount = count($categoryTools);
+$categoryTools = array_values(getLiveToolsByCategory($categorySlug, $tools));
+$categoryDirTools = getLiveDirectoryByCategory($categorySlug, $directoryTools);
+$liveCount = count($categoryTools) + count($categoryDirTools);
 
-$pageTitle = $cat['name'] . ' — Free Online Tools | Mukesh K Designs Tools';
+$pageTitle = $cat['name'] . ' — Tools & Curated Directory | Mukesh K Designs Tools';
+$metaDescription = $cat['description'];
 $toolName = $cat['name'];
 $isHome = false;
 $moduleCss = 'category';
@@ -49,17 +52,38 @@ include 'common/header.php';
 </section>
 
 <main class="main-content" style="grid-area: main;">
+    <?php if (!empty($categoryDirTools) && !empty($categoryTools)): ?>
+    <div class="dir-filter-bar" id="dir-filter-bar">
+        <div class="dir-filter-pills" role="group" aria-label="Filter tools by access type">
+            <button type="button" class="dir-filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="dir-filter-pill" data-filter="builtin">Built-in Free</button>
+            <button type="button" class="dir-filter-pill" data-filter="free">Free</button>
+            <button type="button" class="dir-filter-pill" data-filter="open-source">Open Source</button>
+            <button type="button" class="dir-filter-pill" data-filter="freemium">Freemium</button>
+            <button type="button" class="dir-filter-pill" data-filter="paid">Paid</button>
+        </div>
+        <input type="search" id="dir-inline-search" class="dir-search-input" placeholder="Filter <?= htmlspecialchars($cat['name']) ?>..." aria-label="Filter category tools">
+    </div>
+    <p id="dir-empty-filter-msg" class="dir-empty-notice" style="display: none;">No tools match your selected filter or search term.</p>
+    <?php elseif (!empty($categoryDirTools)): ?>
+    <div class="dir-filter-bar" id="dir-filter-bar">
+        <div class="dir-filter-pills" role="group" aria-label="Filter tools by pricing">
+            <button type="button" class="dir-filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="dir-filter-pill" data-filter="free">Free</button>
+            <button type="button" class="dir-filter-pill" data-filter="open-source">Open Source</button>
+            <button type="button" class="dir-filter-pill" data-filter="freemium">Freemium</button>
+            <button type="button" class="dir-filter-pill" data-filter="paid">Paid</button>
+        </div>
+        <input type="search" id="dir-inline-search" class="dir-search-input" placeholder="Filter <?= htmlspecialchars($cat['name']) ?>..." aria-label="Filter category tools">
+    </div>
+    <p id="dir-empty-filter-msg" class="dir-empty-notice" style="display: none;">No tools match your selected filter or search term.</p>
+    <?php endif; ?>
+
     <!-- Tools Grid -->
-    <section>
+    <section class="dir-category-section">
         <div class="tools-grid">
-            <?php foreach ($categoryTools as $tool): ?>
-                <?php $tUrl = strpos($tool['url'], '/') === 0 ? $tool['url'] : '/tools/' . ltrim($tool['url'], '/'); ?>
-                <a href="<?= htmlspecialchars($tUrl) ?>" class="tool-card animate-in" id="tool-<?= htmlspecialchars($tool['id']) ?>">
-                    <h3><?= htmlspecialchars($tool['name']) ?></h3>
-                    <p><?= htmlspecialchars($tool['description']) ?></p>
-                    <span class="tool-card-link">Use Tool <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                </a>
-            <?php endforeach; ?>
+            <?php foreach ($categoryTools as $tool) { renderBuiltinToolCard($tool); } ?>
+            <?php foreach ($categoryDirTools as $dirItem) { renderDirectoryToolCard($dirItem); } ?>
         </div>
     </section>
 

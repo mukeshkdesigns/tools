@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Fontshare Review — 100% Free Commercial Fonts by Indian Type Foundry",
+    "description": "Explore Fontshare for modern free fonts like Satoshi, Clash Display, General Sans, and Cabinet Grotesk — licensing, variable weights, and CDN embeds."
+  },
+  "highlights": [
+    "100+ studio-grade typefaces curated by Indian Type Foundry (ITF)",
+    "Includes beloved UI fonts like Satoshi, General Sans, Switzer & Clash Display",
+    "Supports variable font axes, WOFF2 web files, and one-line CDN CSS",
+    "Free for personal and commercial client projects"
+  ],
+  "pros": [
+    "Editorial & startup-ready aesthetics far sharper than overused default fonts",
+    "Clean variable font downloads + fast CSS embeds out of the box",
+    "Zero cost even for commercial branding and production SaaS sites"
+  ],
+  "cons": [
+    "Smaller catalog size compared to Google Fonts (~100 families vs 1,600+)",
+    "Non-Latin script coverage varies depending on the individual typeface"
+  ],
+  "pricingNote": "100% free for personal and commercial projects under the ITF Free Font License (check license FAQ before embedding inside standalone resellable templates).",
+  "seoContent": [
+    {
+      "heading": "Why Designers Love Fontshare Over Generic System Defaults",
+      "paragraphs": [
+        "When you want modern geometric personality without paying $300+ per font family, <strong>Fontshare</strong> (backed by Indian Type Foundry) is one of the best hidden gems on the internet. Families like <em>Satoshi</em>, <em>General Sans</em>, and <em>Clash Display</em> regularly power flagship tech startups, creative portfolios, and motion reels.",
+        "Downloading self-hosted <code>WOFF2</code> subsets directly from Fontshare also eliminates external font-CDN render blocking while keeping brand typography consistent across web and Figma."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are Fontshare fonts free for client websites and logos?",
+      "answer": "<p>Yes — Fontshare fonts are free to download and use in personal and commercial projects, websites, apps, and branding under ITF's free font terms.</p>"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Jitter Video Review — Browser Motion Design, Figma Import & Export Guide",
+    "description": "Hands-on overview of Jitter.video for UI motion design: Figma import, fast timeline presets, Free vs Pro watermark limits, and Lottie export workflows."
+  },
+  "highlights": [
+    "Direct 1-click Figma frames import with preserved hierarchy & text",
+    "Preset-driven motion actions instead of complex After Effects graph editors",
+    "Exports 4K video, GIF, transparent files, and Lottie JSON",
+    "Built-in templates for SaaS promos, UI showcases, and social reels"
+  ],
+  "pros": [
+    "10x faster learning curve than After Effects for product & UI designers",
+    "Clean browser-based timeline with silky easing presets",
+    "Great Figma-to-motion roundtrip without rebuilding vector shapes"
+  ],
+  "cons": [
+    "Free plan stamps a corner jitter.video watermark and caps video quality",
+    "Less suited for character rigging, 3D cameras, or heavy particle simulations"
+  ],
+  "pricingNote": "Free plan allows unlimited projects and SD/Lottie previews with watermark; Pro removes watermarks and unlocks 4K 60fps MP4, ProRes alpha, and GIF exports.",
+  "seoContent": [
+    {
+      "heading": "Why UI Designers Prefer Jitter Over After Effects",
+      "paragraphs": [
+        "<strong>Jitter</strong> brought Figma's speed to motion design. Instead of wiring complex expressions or rebuilding frames in After Effects, product designers copy frames straight out of Figma, pick slick spring/ease presets, and ship UI showcase clips or animated notifications in minutes.",
+        "For product launches, social promos, and micro-interaction mockups, Jitter hits the sweet spot between Keynote simplicity and After Effects polish."
+      ]
+    },
+    {
+      "heading": "Working With Jitter Lottie JSON Exports",
+      "paragraphs": [
+        "When exporting Lottie <code>scene.json</code> files from Jitter's free tier, test animations include a small embedded corner badge layer and extra metadata keys. Before embedding in production code or rendering to video, you can inspect those layers cleanly in our <a href=\"/tools/lottie-json-inspector\">Lottie JSON Inspector</a> or prepare exports with our <a href=\"/tools/json-to-mp4-converter\">Lottie to MP4/WebM Converter</a>."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Jitter replace Adobe After Effects?",
+      "answer": "<p>For UI showcases, social promos, and SaaS product demos, yes — Jitter is much faster. For visual effects, character rigging, and advanced 3D motion, After Effects remains necessary.</p>"
+    },
+    {
+      "question": "Can Jitter export animations as Lottie JSON?",
+      "answer": "<p>Yes, Jitter supports exporting compatible compositions as Lottie <code>.json</code> animations, alongside MP4, GIF, and transparent ProRes on paid plans.</p>"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyButtons();
   initCustomSelects();
   setActiveNav();
+  initDirectoryFilters();
 });
 
 /* ---- Light/Dark Theme Toggle ---- */
@@ -144,12 +145,23 @@ function initSearch() {
 
     document.querySelectorAll('.nav-category').forEach(cat => {
       const links = Array.from(cat.querySelectorAll('.nav-tool-link'));
+      if (links.length === 0) {
+        const catTitle = (cat.querySelector('.nav-cat-label')?.textContent || '').toLowerCase();
+        cat.style.display = (!query || catTitle.includes(query)) ? '' : 'none';
+        return;
+      }
       const anyVisible = links.some(l => l.style.display !== 'none');
-      if (!anyVisible && links.length > 0) {
+      const catTitle = (cat.querySelector('.nav-cat-label')?.textContent || '').toLowerCase();
+      if (!anyVisible && (!query || !catTitle.includes(query))) {
         cat.style.display = 'none';
       } else {
         cat.style.display = '';
-        if (query) cat.classList.add('open');
+        if (query) {
+          cat.classList.add('open');
+          if (!anyVisible && catTitle.includes(query)) {
+            links.forEach(l => { l.style.display = ''; });
+          }
+        }
       }
     });
   });
@@ -221,11 +233,13 @@ function copyToClipboard(text, buttonEl) {
 /* ---- Active Navigation ---- */
 function setActiveNav() {
   const currentPath = window.location.pathname.replace(/\/+$/, '');
-  document.querySelectorAll('.nav-tool-link').forEach(link => {
+  document.querySelectorAll('.nav-tool-link, .nav-category-direct, .sidebar-home-link').forEach(link => {
     const href = link.getAttribute('href');
     if (!href || href === '#') return;
     const cleanHref = href.replace('.html', '').replace(/\/+$/, '');
-    if (currentPath === cleanHref || (cleanHref !== '/tools' && currentPath.endsWith(cleanHref))) {
+    const isExactMatch = currentPath === cleanHref;
+    const isNestedToolMatch = cleanHref !== '/tools' && !link.classList.contains('sidebar-home-link') && currentPath.endsWith(cleanHref);
+    if (isExactMatch || isNestedToolMatch) {
       link.classList.add('active');
       const category = link.closest('.nav-category');
       if (category) category.classList.add('open');
@@ -612,4 +626,62 @@ window.createButtonProgress = createButtonProgress;
 /* ---- Utility: Quick copy any text ---- */
 function quickCopy(text, element) {
   copyToClipboard(text, element);
+}
+
+/* ---- Directory & Unified Grid Filter Pills + Instant Search ---- */
+function initDirectoryFilters() {
+  const bar = document.getElementById('dir-filter-bar');
+  if (!bar) return;
+
+  const pills = Array.from(bar.querySelectorAll('.dir-filter-pill'));
+  const searchInput = document.getElementById('dir-inline-search');
+  const cards = Array.from(document.querySelectorAll('.tools-grid .tool-card'));
+  const sections = Array.from(document.querySelectorAll('.dir-category-section'));
+  const emptyMsg = document.getElementById('dir-empty-filter-msg');
+
+  let activeFilter = 'all';
+
+  function applyFilter() {
+    const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const kind = card.dataset.kind || 'builtin';
+      const pricing = card.dataset.pricing || 'free';
+      const blob = card.dataset.search || card.textContent.toLowerCase();
+
+      let matchesFilter = true;
+      if (activeFilter === 'builtin') {
+        matchesFilter = kind === 'builtin';
+      } else if (activeFilter !== 'all') {
+        matchesFilter = pricing === activeFilter;
+      }
+
+      const matchesSearch = !query || blob.includes(query);
+      const show = matchesFilter && matchesSearch;
+      card.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    sections.forEach(sec => {
+      const anyCardVisible = Array.from(sec.querySelectorAll('.tool-card')).some(c => c.style.display !== 'none');
+      sec.style.display = anyCardVisible ? '' : 'none';
+    });
+
+    if (emptyMsg) {
+      emptyMsg.style.display = visibleCount === 0 ? '' : 'none';
+    }
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      activeFilter = pill.dataset.filter || 'all';
+      pills.forEach(p => p.classList.toggle('is-active', p === pill));
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+  }
 }

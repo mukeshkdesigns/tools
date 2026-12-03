@@ -56,9 +56,21 @@ $defaultToolIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="1
           <span class="nav-tool-label">All Tools</span>
         </a>
 
+        <a href="/tools/directory" class="sidebar-home-link" title="Tools Directory">
+          <span class="nav-tool-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          </span>
+          <span class="nav-tool-label">Tools Directory</span>
+        </a>
+
         <?php foreach ($categories as $_sidebarCatSlug => $_sidebarCat): ?>
-          <?php $_catTools = getLiveToolsByCategory($_sidebarCatSlug, $tools); ?>
-          <?php if (empty($_catTools)) continue; ?>
+          <?php
+            $_catTools = getLiveToolsByCategory($_sidebarCatSlug, $tools);
+            $_catDirCount = isset($directoryTools) ? count(getLiveDirectoryByCategory($_sidebarCatSlug, $directoryTools)) : 0;
+            $_totalCatCount = count($_catTools) + $_catDirCount;
+            if ($_totalCatCount === 0) continue;
+          ?>
+          <?php if (!empty($_catTools)): ?>
           <div class="nav-category open">
             <div class="nav-category-header" title="<?= htmlspecialchars($_sidebarCat['name']) ?>">
               <a href="/tools/<?= htmlspecialchars($_sidebarCatSlug) ?>" class="nav-category-title">
@@ -78,6 +90,17 @@ $defaultToolIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="1
               <?php endforeach; ?>
             </div>
           </div>
+          <?php else: ?>
+          <div class="nav-category">
+            <a href="/tools/<?= htmlspecialchars($_sidebarCatSlug) ?>" class="nav-category-header nav-category-direct" title="<?= htmlspecialchars($_sidebarCat['name']) ?>">
+              <span class="nav-category-title">
+                <?= $_sidebarCat['icon'] ?>
+                <span class="nav-cat-label"><?= htmlspecialchars($_sidebarCat['name']) ?></span>
+              </span>
+              <span class="nav-cat-count"><?= $_totalCatCount ?></span>
+            </a>
+          </div>
+          <?php endif; ?>
         <?php endforeach; ?>
       </nav>
     </aside>

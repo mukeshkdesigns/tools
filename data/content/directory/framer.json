@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Framer Review & Guide — No-Code Web Design With Interactive Motion",
+    "description": "Review of Framer for designers building marketing sites: Figma copy-paste, smooth scroll animations, CMS collections, and hosting pricing."
+  },
+  "highlights": [
+    "Copy frames directly from Figma and publish as live websites",
+    "Hardware-accelerated spring scroll effects, tickers, and transitions",
+    "Built-in CMS collections, localization, and responsive breakpoints",
+    "Supports Lottie JSON embeds, transparent WebM videos, and custom React code"
+  ],
+  "pros": [
+    "Canvas feels immediately natural to Figma designers",
+    "Clean animations without writing GSAP or CSS keyframes manually",
+    "Fast global edge hosting bundled right inside the editor"
+  ],
+  "cons": [
+    "Not intended for complex authenticated web apps or custom PHP backends",
+    "Per-site monthly hosting cost scales up for custom domains and high CMS traffic"
+  ],
+  "pricingNote": "Free to design and publish on a `.framer.website` subdomain; Mini, Basic, and Pro site plans unlock custom domains and larger CMS limits.",
+  "seoContent": [
+    {
+      "heading": "Where Framer Shines for Designers & Agencies",
+      "paragraphs": [
+        "<strong>Framer</strong> bridges Figma's visual freedom and React-grade web motion. If you design SaaS landing pages, portfolios, or startup launches, Framer lets you ship responsive layouts with buttery scroll choreography in days instead of waiting weeks on front-end handoffs.",
+        "When embedding animations inside Framer hero cards or feature grids, keeping Lottie files optimized or serving lightweight transparent WebM/APNG loops makes mobile scroll performance stay locked at 60 FPS."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I use Lottie animations and WebM videos inside Framer?",
+      "answer": "<p>Yes. Framer includes a built-in Lottie component and native HTML5 video support — you can shrink heavy JSON files with our <a href=\"/tools/lottie-json-optimizer\">Lottie JSON Optimizer</a> or export lightweight <a href=\"/tools/lottie-to-webm-converter\">transparent WebM</a> loops before uploading.</p>"
+    }
+  ]
+}

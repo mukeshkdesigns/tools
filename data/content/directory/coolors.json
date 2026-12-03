@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "Coolors Review & Guide — Palette Generator, Pricing & Free Alternatives",
+    "description": "Honest review of Coolors.co for UI designers and brand teams: palette generation, WCAG contrast checks, Figma plugin, free vs Pro limits, and built-in alternatives."
+  },
+  "highlights": [
+    "Press Spacebar to generate harmonious 5-color palettes instantaneously",
+    "Built-in WCAG contrast ratio checker & color blindness simulator",
+    "Extract palettes from photos, CSS gradients, or existing brand URLs",
+    "Export directly to CSS variables, SCSS, Tailwind, SVG, PDF, or Figma"
+  ],
+  "pros": [
+    "Fastest keyboard-driven palette ideation flow for UI and brand work",
+    "Helpful color blindness previews (protanopia, deuteranopia, tritanopia)",
+    "Generous free tier without forcing account login for basic exports"
+  ],
+  "cons": [
+    "Free tier caps palettes at 5 colors and limits saved library collections",
+    "Gradient maker and multi-format Tailwind/Pro exports push toward Pro plan"
+  ],
+  "pricingNote": "Free web tool covers unlimited generation and PNG/CSS copy; Coolors Pro adds unlimited saved palettes, 10-color palettes, ads removal, and Figma/Adobe sync.",
+  "seoContent": [
+    {
+      "heading": "What Makes Coolors Useful in Real Design Projects",
+      "paragraphs": [
+        "When starting a landing page or mobile app from a blank canvas, picking cohesive UI colors takes longer than picking typography. <strong>Coolors</strong> cuts that exploration down to seconds: lock one primary brand hex, tap the spacebar, and audit contrast against light or dark surfaces before committing to a Figma system.",
+        "Its built-in color blindness simulator and luminance view also help verify whether status colors (success green, warning amber, error red) stay distinguishable for every user."
+      ]
+    },
+    {
+      "heading": "Free Tier vs. Built-In Browser Alternatives",
+      "paragraphs": [
+        "Most casual users stay happy on Coolors' free plan, though locked accounts and ad banners can slow down quick single-color lookups. If you just want to identify a hex code's exact human-readable name, CMYK ink values, or instant complementary/triadic harmony rules without popups, pair it with our free <a href=\"/tools/color-name-generator\">Color Name Generator</a> and <a href=\"/tools/color-combination-generator\">Color Combination Generator</a> right inside your browser."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Coolors completely free to use?",
+      "answer": "<p>Yes, the core palette generator, image picker, and contrast checker are free without creating an account. Pro features like saving more than a handful of palettes, generating 6–10 swatch schemes, and ad-free browsing require a paid subscription.</p>"
+    },
+    {
+      "question": "Does Coolors have a Figma plugin?",
+      "answer": "<p>Yes, Coolors provides an official Figma plugin that lets you browse trending palettes, generate schemes, and apply color styles directly inside your canvas.</p>"
+    },
+    {
+      "question": "What is a fast free alternative if I just need color harmonies or names?",
+      "answer": "<p>You can use our built-in <a href=\"/tools/color-combination-generator\">Color Combination Generator</a> for complementary, analogous, triadic, and split-complementary palettes, or our <a href=\"/tools/color-name-generator\">Color Name Generator</a> to decode HEX, RGB, and CMYK values.</p>"
+    }
+  ]
+}

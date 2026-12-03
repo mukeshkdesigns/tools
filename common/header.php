@@ -23,7 +23,12 @@ $breadcrumbs = $breadcrumbs ?? [];
     gtag('config', 'G-7QKZHLY5HY');
   </script>
   <title><?= htmlspecialchars($pageTitle) ?></title>
-  <meta name="description" content="Free online tools for graphic designers, video editors, and marketers. Color tools, image converters, CSS generators, and more — all in your browser.">
+  <?php
+  $_metaDesc = !empty($metaDescription)
+    ? $metaDescription
+    : 'Free online tools for graphic designers, video editors, and marketers. Color tools, image converters, CSS generators, and more — all in your browser.';
+  ?>
+  <meta name="description" content="<?= htmlspecialchars($_metaDesc) ?>">
   <meta name="keywords" content="online tools, design tools, color tools, image tools, marketing tools, free tools, graphic design">
   <meta name="author" content="Mukesh K Designs">
 <?php
@@ -107,8 +112,8 @@ if ($currentPath === '' || $currentPath === '/tools') {
           }';
           $position++;
         }
-        // Add current page as the last breadcrumb item if it's a tool
-        if (!empty($isTool) && !empty($toolName)) {
+        // Add current page as the last breadcrumb item if it's a tool or directory review
+        if ((!empty($isTool) || !empty($isDirectoryItem)) && !empty($toolName)) {
            $schemaBreadcrumbs[] = '{
             "@type": "ListItem",
             "position": ' . $position . ',
@@ -189,6 +194,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
 
       <div class="header-actions">
         <a href="/tools" class="header-nav-link">All Tools</a>
+        <a href="/tools/directory" class="header-nav-link">Directory</a>
         <a href="https://mukeshkdesigns.com" class="header-nav-link" target="_blank" rel="noopener">Main Website</a>
         <button type="button" class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Light/Dark theme" title="Toggle theme">
           <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>

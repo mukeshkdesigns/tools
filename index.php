@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/data/tools_registry.php';
+require_once __DIR__ . '/common/tool-cards.php';
 
 $pageTitle = 'Free Online Tools for Designers & Marketers | Mukesh K Designs Tools';
 $isHome = true;
@@ -38,8 +39,10 @@ $recentTools = getRecentlyAdded($tools, 5);
           <div class="widget" style="margin-bottom: 0;">
             <h3 class="widget-title">Categories</h3>
             <?php foreach ($categories as $_widgetCatSlug => $_widgetCat): ?>
+              <?php $_widgetCount = countAllLiveInCategory($_widgetCatSlug, $tools, $directoryTools); ?>
+              <?php if ($_widgetCount === 0) continue; ?>
               <a href="/tools/<?= htmlspecialchars($_widgetCatSlug) ?>" class="widget-tool-item">
-                <?= htmlspecialchars($_widgetCat['name']) ?> <span class="category-count"><?= countLiveTools($_widgetCatSlug, $tools) ?></span>
+                <?= htmlspecialchars($_widgetCat['name']) ?> <span class="category-count"><?= $_widgetCount ?></span>
               </a>
             <?php endforeach; ?>
           </div>
@@ -59,11 +62,29 @@ $recentTools = getRecentlyAdded($tools, 5);
         </script>
       </div>
 
-      <!-- Tools Grids — one section per category -->
+      <!-- Unified Filter Bar -->
+      <div class="dir-filter-bar" id="dir-filter-bar">
+        <div class="dir-filter-pills" role="group" aria-label="Filter tools by access type">
+          <button type="button" class="dir-filter-pill is-active" data-filter="all">All</button>
+          <button type="button" class="dir-filter-pill" data-filter="builtin">Built-in Free</button>
+          <button type="button" class="dir-filter-pill" data-filter="free">Free</button>
+          <button type="button" class="dir-filter-pill" data-filter="open-source">Open Source</button>
+          <button type="button" class="dir-filter-pill" data-filter="freemium">Freemium</button>
+          <button type="button" class="dir-filter-pill" data-filter="paid">Paid</button>
+        </div>
+        <input type="search" id="dir-inline-search" class="dir-search-input" placeholder="Search tools, creators, or tags..." aria-label="Filter tools">
+      </div>
+
+      <p id="dir-empty-filter-msg" class="dir-empty-notice" style="display: none;">No tools match your selected filter or search term.</p>
+
+      <!-- Tools Grids — one section per category (built-in + curated directory) -->
       <?php foreach ($categories as $_gridCatSlug => $_gridCat): ?>
-        <?php $_gridTools = getLiveToolsByCategory($_gridCatSlug, $tools); ?>
-        <?php if (empty($_gridTools)) continue; ?>
-        <section style="margin-top: var(--space-10);">
+        <?php
+          $_gridTools = array_values(getLiveToolsByCategory($_gridCatSlug, $tools));
+          $_gridDirTools = getLiveDirectoryByCategory($_gridCatSlug, $directoryTools);
+          if (empty($_gridTools) && empty($_gridDirTools)) continue;
+        ?>
+        <section class="dir-category-section" style="margin-top: var(--space-10);">
           <a href="/tools/<?= htmlspecialchars($_gridCatSlug) ?>" style="text-decoration: none;">
             <h2 style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: var(--space-5); color: var(--text-color); display: inline-flex; align-items: center; gap: var(--space-2);">
               <?= htmlspecialchars($_gridCat['name']) ?>
@@ -71,14 +92,8 @@ $recentTools = getRecentlyAdded($tools, 5);
             </h2>
           </a>
           <div class="tools-grid">
-            <?php foreach ($_gridTools as $tool): ?>
-              <?php $tUrl = strpos($tool['url'], '/') === 0 ? $tool['url'] : '/tools/' . ltrim($tool['url'], '/'); ?>
-              <a href="<?= htmlspecialchars($tUrl) ?>" class="tool-card animate-in" id="tool-<?= htmlspecialchars($tool['id']) ?>">
-                <h3><?= htmlspecialchars($tool['name']) ?></h3>
-                <p><?= htmlspecialchars($tool['description']) ?></p>
-                <span class="tool-card-link">Use Tool <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-              </a>
-            <?php endforeach; ?>
+            <?php foreach ($_gridTools as $tool) { renderBuiltinToolCard($tool); } ?>
+            <?php foreach ($_gridDirTools as $dirItem) { renderDirectoryToolCard($dirItem); } ?>
           </div>
         </section>
       <?php endforeach; ?>

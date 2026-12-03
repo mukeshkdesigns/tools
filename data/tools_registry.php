@@ -29,6 +29,12 @@ $tools = file_exists($toolsFile)
     ? json_decode(file_get_contents($toolsFile), true) 
     : [];
 
+// Load curated external directory tools from JSON
+$directoryFile = $dataDir . '/directory.json';
+$directoryTools = file_exists($directoryFile)
+    ? (json_decode(file_get_contents($directoryFile), true) ?: [])
+    : [];
+
 // ── Helper Functions ─────────────────────────────
 
 /**
@@ -71,6 +77,67 @@ function getToolContent(string $toolSlug): array {
         return is_array($data) ? $data : [];
     }
     return [];
+}
+
+/**
+ * Filter live curated external directory tools by category
+ */
+function getLiveDirectoryByCategory(string $categorySlug, array $directoryTools): array {
+    return array_values(array_filter(
+        $directoryTools,
+        fn($t) => ($t['category'] ?? '') === $categorySlug && ($t['status'] ?? '') === 'live'
+    ));
+}
+
+/**
+ * Find a single directory listing by id/slug
+ */
+function getDirectoryToolById(string $slug, array $directoryTools): ?array {
+    foreach ($directoryTools as $item) {
+        if (($item['id'] ?? '') === $slug && ($item['status'] ?? '') === 'live') {
+            return $item;
+        }
+    }
+    return null;
+}
+
+/**
+ * Load SEO content & FAQs JSON for a directory listing
+ */
+function getDirectoryToolContent(string $slug): array {
+    $file = __DIR__ . '/content/directory/' . $slug . '.json';
+    if (file_exists($file)) {
+        $data = json_decode(file_get_contents($file), true);
+        return is_array($data) ? $data : [];
+    }
+    return [];
+}
+
+/**
+ * Total count of live tools (built-in + directory) in a category
+ */
+function countAllLiveInCategory(string $categorySlug, array $tools, array $directoryTools): int {
+    return countLiveTools($categorySlug, $tools) + count(getLiveDirectoryByCategory($categorySlug, $directoryTools));
+}
+
+/**
+ * Extract clean display host from external website URL
+ */
+function getDomainFromUrl(string $url): string {
+    $host = parse_url($url, PHP_URL_HOST) ?: '';
+    return preg_replace('/^www\./i', '', $host);
+}
+
+/**
+ * Format pricing slug into readable label
+ */
+function formatPricingLabel(string $pricing): string {
+    return match (strtolower($pricing)) {
+        'open-source' => 'Open Source',
+        'freemium'    => 'Freemium',
+        'paid'        => 'Paid',
+        default       => 'Free',
+    };
 }
 
 /**

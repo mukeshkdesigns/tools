@@ -25,5 +25,41 @@
     "meta_description": "Convert, optimize, and clean Lottie JSON animations — MP4 & GIF converters, Jitter watermark remover, and optimizer.",
     "description": "Convert, optimize, and clean Lottie JSON animations — MP4 & GIF converters, Jitter watermark remover, and optimizer.",
     "icon": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" style=\"margin-right:8px; opacity:0.8; fill:currentColor\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z\"/></svg>"
+  },
+  "ui-design-tools": {
+    "name": "UI & Design Tools",
+    "slug": "ui-design-tools",
+    "seo_title": "UI & Design Tools Directory — Free & Paid Tools | Mukesh K Designs Tools",
+    "subtitle": "Curated UI design, wireframing, and prototyping platforms",
+    "meta_description": "Explore reviewed UI/UX design, prototyping, and visual site-building tools curated for designers.",
+    "description": "Hand-picked UI design, interactive prototyping, and web publishing platforms with practical reviews and pricing breakdowns.",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"16\" height=\"16\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M3 9h18\"></path><path d=\"M9 21V9\"></path></svg>"
+  },
+  "ai-design-tools": {
+    "name": "AI Tools",
+    "slug": "ai-design-tools",
+    "seo_title": "AI Design & Creator Tools Directory | Mukesh K Designs Tools",
+    "subtitle": "AI wireframing, layout, and creative workflow tools",
+    "meta_description": "Practical reviews of AI tools for designers — sitemaps, wireframes, asset generation, and workflow speedups.",
+    "description": "Carefully tested AI tools that actually help designers with wireframes, layouts, and faster production.",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"16\" height=\"16\"><path d=\"M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z\"></path></svg>"
+  },
+  "icons-illustrations": {
+    "name": "Icons & Vectors",
+    "slug": "icons-illustrations",
+    "seo_title": "Icons & Vector Resources Directory | Mukesh K Designs Tools",
+    "subtitle": "Open-source icon packs and clean SVG libraries",
+    "meta_description": "Discover crisp open-source SVG icon libraries and vector asset collections for web and UI projects.",
+    "description": "Crisp SVG icon packs, stroke libraries, and lightweight vector resources trusted in modern interfaces.",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"16\" height=\"16\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"></polygon></svg>"
+  },
+  "typography-tools": {
+    "name": "Typography",
+    "slug": "typography-tools",
+    "seo_title": "Typography & Font Libraries Directory | Mukesh K Designs Tools",
+    "subtitle": "High-craft free and commercial font libraries",
+    "meta_description": "Explore free commercial font foundries, variable typefaces, and typography pairing tools for designers.",
+    "description": "Curated font libraries and typography resources with clear licensing notes for commercial design work.",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"16\" height=\"16\"><polyline points=\"4 7 4 4 20 4 20 7\"></polyline><line x1=\"9\" y1=\"20\" x2=\"15\" y2=\"20\"></line><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"></line></svg>"
   }
 }

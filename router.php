@@ -16,6 +16,17 @@ if (empty($id)) {
     exit;
 }
 
+// 0. Check if it's the Curated Directory Hub or Detail Page
+if ($id === 'directory') {
+    $directorySlug = $_GET['item'] ?? '';
+    if (!empty($directorySlug)) {
+        include __DIR__ . '/modules/directory/detail.php';
+    } else {
+        include __DIR__ . '/modules/directory/index.php';
+    }
+    exit;
+}
+
 // 1. Check if it's a Static/Policy Page
 $staticPages = ['about-us', 'contact-us', 'privacy-policy', 'terms-of-service'];
 if (in_array($id, $staticPages)) {

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Figma Overview & Design Workflow Guide — Free vs Paid Plans",
+    "description": "Practical breakdown of Figma for product and graphic designers: Auto Layout, Variables, Dev Mode, free starter limits, and plugin ecosystem."
+  },
+  "highlights": [
+    "Real-time multiplayer UI design, vector illustration, and prototyping",
+    "Auto Layout, Component Variants, and Design Token Variables",
+    "Massive plugin library including LottieFiles, Jitter, and Icon sets",
+    "Browser-native plus desktop apps for macOS and Windows"
+  ],
+  "pros": [
+    "Unmatched collaboration and design-to-developer inspect handoff",
+    "Clean component/variable architecture scales from solo freelancers to large teams",
+    "Thousands of free community UI kits, mockups, and plugins"
+  ],
+  "cons": [
+    "Starter free tier restricts teams to 3 Figma & FigJam files inside team drafts",
+    "Requires stable internet connection for file sync and library updates"
+  ],
+  "pricingNote": "Free Starter plan covers personal drafts and limited team files; Professional, Organization, and Enterprise add shared team libraries, branching, and Dev Mode seats.",
+  "seoContent": [
+    {
+      "heading": "Why Figma Remains the Core Interface Design Tool",
+      "paragraphs": [
+        "<strong>Figma</strong> turned UI design from isolated static files into a shared, component-driven system. Between Auto Layout, multi-brand Color Variables, and interactive prototype flows, teams can validate real responsive behavior before writing a single line of CSS.",
+        "Even for motion and marketing creatives, Figma acts as the upstream hub — artwork flows effortlessly from Figma into Jitter, Framer, Webflow, and Lottie plugins."
+      ]
+    },
+    {
+      "heading": "Starter Plan Tips for Solo Creators",
+      "paragraphs": [
+        "Solo freelancers can accomplish almost everything inside unlimited personal Drafts before upgrading to a paid seat — just keep shared team project file counts under the 3-file Starter cap and pair exports with browser utilities like SVGO/Lottie optimizers to keep final web assets lean."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Figma free for solo designers?",
+      "answer": "<p>Yes. The Starter plan is free and gives you unlimited personal drafts and 1 active team project with up to 3 Figma files.</p>"
+    },
+    {
+      "question": "Does Figma natively export Lottie animations?",
+      "answer": "<p>Not natively out of the box, but free plugins like <strong>LottieFiles for Figma</strong> and <strong>Jitter</strong> convert Figma frames into clean Lottie JSON and video animations.</p>"
+    }
+  ]
+}

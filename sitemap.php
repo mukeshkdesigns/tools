@@ -14,10 +14,15 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
       <changefreq>daily</changefreq>
       <priority>1.0</priority>
    </url>
+   <url>
+      <loc><?= $baseUrl ?>/directory</loc>
+      <changefreq>weekly</changefreq>
+      <priority>0.9</priority>
+   </url>
 
    <!-- Categories -->
 <?php foreach ($categories as $catSlug => $cat): ?>
-<?php if (countLiveTools($catSlug, $tools) === 0) continue; ?>
+<?php if (countAllLiveInCategory($catSlug, $tools, $directoryTools) === 0) continue; ?>
    <url>
       <loc><?= $baseUrl . '/' . htmlspecialchars($catSlug) ?></loc>
       <changefreq>weekly</changefreq>
@@ -36,6 +41,19 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 <?php endif; ?>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
+   </url>
+<?php endforeach; ?>
+
+   <!-- Curated Directory Listings -->
+<?php foreach ($directoryTools as $dirTool): ?>
+<?php if (($dirTool['status'] ?? '') !== 'live') continue; ?>
+   <url>
+      <loc><?= $baseUrl ?>/directory/<?= htmlspecialchars($dirTool['id']) ?></loc>
+<?php if (!empty($dirTool['added_date'])): ?>
+      <lastmod><?= htmlspecialchars($dirTool['added_date']) ?></lastmod>
+<?php endif; ?>
+      <changefreq>monthly</changefreq>
+      <priority>0.75</priority>
    </url>
 <?php endforeach; ?>
 </urlset>

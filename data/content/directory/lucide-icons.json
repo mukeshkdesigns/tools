@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Lucide Icons Overview — Open-Source SVG Icon Pack for Web & UI",
+    "description": "Why developers and UI designers choose Lucide Icons: crisp 24px grid, tree-shakeable React/Vue packages, Figma plugin, and ISC open-source license."
+  },
+  "highlights": [
+    "1,500+ crisp vector icons designed on a uniform 24×24px grid",
+    "Consistent 2px stroke geometry with adjustable width & color",
+    "Official packages for HTML, React, Vue, Svelte, Flutter, and Figma",
+    "Permissive ISC open-source license — 100% free for commercial apps"
+  ],
+  "pros": [
+    "Clean optical balance across navigation bars, buttons, and SaaS dashboards",
+    "Tiny SVG bundle footprint with tree-shaking per icon",
+    "Actively maintained fork of Feather Icons with 5x more UI coverage"
+  ],
+  "cons": [
+    "Only available in outline/stroke style (no solid duotone or filled variants natively)"
+  ],
+  "pricingNote": "100% free and open-source under the ISC License — zero attribution needed for commercial websites, client deliverables, or SaaS products.",
+  "seoContent": [
+    {
+      "heading": "A Minimalist Developer & Designer Favorite",
+      "paragraphs": [
+        "<strong>Lucide Icons</strong> grew out of Feather Icons into one of the cleanest stroke icon sets on the web. Every icon shares identical stroke caps, corner radii, and optical weight, so mixing navigation icons, form actions, and dashboard controls never looks mismatched.",
+        "In fact, clean outline icon sets like Lucide pair naturally with minimalist monochrome tool interfaces — lightweight inline SVGs render razor-sharp on any display density without extra icon-font requests."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Lucide Icons free for commercial client projects?",
+      "answer": "<p>Yes. Lucide is open-source under the permissive ISC license, allowing unlimited free personal and commercial use without attribution requirements.</p>"
+    }
+  ]
+}

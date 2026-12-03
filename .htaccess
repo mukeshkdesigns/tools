@@ -20,6 +20,10 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^(.*)$ $1.php [L]
 
+# Curated Tools Directory & Detail Pages
+RewriteRule ^directory/([a-zA-Z0-9-]+)/?$ router.php?id=directory&item=$1 [L,QSA]
+RewriteRule ^directory/?$ router.php?id=directory [L,QSA]
+
 # Central Router: All non-file/dir requests go to router.php
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f

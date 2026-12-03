@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "LottieFiles Review — Marketplace, Plugins & dotLottie Workflow",
+    "description": "Overview of LottieFiles for motion designers and developers: After Effects and Figma plugins, marketplace assets, free vs Workspace pricing, and local Lottie tools."
+  },
+  "highlights": [
+    "Official Lottie plugins for Adobe After Effects, Figma, and Webflow",
+    "Browse 100,000+ community & premium micro-animations",
+    "Cloud editor for quick color overrides and dotLottie packaging",
+    "Native player SDKs for web, React, iOS, and Android"
+  ],
+  "pros": [
+    "Industry-standard After Effects & Figma export workflow",
+    "Massive library of ready-to-customize UI icons and empty-state scenes",
+    "Solid cross-platform runtime ecosystem (lottie-web, dotLottie)"
+  ],
+  "cons": [
+    "Workspace download caps & private animation limits on free accounts",
+    "Requires login and cloud upload just to optimize or inspect quick files"
+  ],
+  "pricingNote": "Free plan supports limited public downloads and workspace slots; Creator and Team plans unlock private file hosting, unlimited exports, and team handoff.",
+  "seoContent": [
+    {
+      "heading": "Why Teams Rely on LottieFiles",
+      "paragraphs": [
+        "<strong>LottieFiles</strong> sits at the center of modern UI motion workflows. Its Bodymovin-compatible After Effects plugin and Figma plugin make exporting vector motion into JSON or compressed <code>.lottie</code> straightforward, while its web previewer lets engineers test frame rates before shipping.",
+        "The marketplace is especially handy during MVP sprints when you need animated loaders, onboarding spots, or confetti bursts quickly."
+      ]
+    },
+    {
+      "heading": "Avoiding Cloud Upload Limits for Everyday File Tasks",
+      "paragraphs": [
+        "Where LottieFiles feels heavy is simple post-export edits — converting a JSON loop to transparent WebM or APNG for Notion/OBS, compressing keyframes, or checking expressions inside a client file. Running those steps inside a cloud workspace consumes upload slots. For quick local work without logins, keep our <a href=\"/tools/lottie-json-inspector\">Lottie JSON Inspector</a>, <a href=\"/tools/lottie-json-optimizer\">Optimizer</a>, and <a href=\"/tools/json-to-mp4-converter\">MP4/WebM Converters</a> bookmarked."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I use LottieFiles animations commercially?",
+      "answer": "<p>Community animations on LottieFiles usually ship under the Lottie Simple License, which allows personal and commercial use with credit or per license rules — always check each asset's individual license page.</p>"
+    },
+    {
+      "question": "How do I inspect or convert a Lottie JSON without uploading it to LottieFiles cloud?",
+      "answer": "<p>Use our local browser tools in the Lottie Tools category to inspect layers, shrink file size, or convert to MP4, WebM, GIF, and APNG with zero server uploads.</p>"
+    }
+  ]
+}
