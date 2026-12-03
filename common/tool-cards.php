@@ -6,12 +6,14 @@
 function renderBuiltinToolCard(array $tool): void {
     $tUrl = strpos($tool['url'], '/') === 0 ? $tool['url'] : '/tools/' . ltrim($tool['url'], '/');
     $searchBlob = strtolower($tool['name'] . ' ' . ($tool['description'] ?? '') . ' built-in free');
+    $subcat = $tool['subcategory'] ?? 'other';
 ?>
   <a href="<?= htmlspecialchars($tUrl) ?>"
      class="tool-card animate-in"
      id="tool-<?= htmlspecialchars($tool['id']) ?>"
      data-kind="builtin"
      data-pricing="free"
+     data-subcat="<?= htmlspecialchars($subcat) ?>"
      data-search="<?= htmlspecialchars($searchBlob) ?>">
     <div class="dir-card-top">
       <span class="mkd-badge dir-badge-builtin">Free Tool</span>
@@ -34,11 +36,13 @@ function renderDirectoryToolCard(array $item): void {
     $tagsStr = implode(' ', $item['tags'] ?? []);
     $searchBlob = strtolower($item['name'] . ' ' . ($item['tagline'] ?? '') . ' ' . $domain . ' ' . $tagsStr . ' ' . $pricingLabel);
     $faviconUrl = $domain ? 'https://www.google.com/s2/favicons?domain=' . urlencode($domain) . '&sz=64' : '';
+    $subcat = $item['subcategory'] ?? 'other';
 ?>
   <div class="tool-card dir-card animate-in"
        id="dir-<?= htmlspecialchars($item['id']) ?>"
        data-kind="directory"
        data-pricing="<?= htmlspecialchars($pricing) ?>"
+       data-subcat="<?= htmlspecialchars($subcat) ?>"
        data-search="<?= htmlspecialchars($searchBlob) ?>">
     <div class="dir-card-top">
       <div class="dir-card-brand">

@@ -121,6 +121,58 @@ function countAllLiveInCategory(string $categorySlug, array $tools, array $direc
 }
 
 /**
+ * Group a category's live built-in tools & curated listings into ordered subcategories
+ */
+function groupCategoryItemsBySubcategory(string $categorySlug, array $categories, array $tools, array $directoryTools): array {
+    $subDefs = $categories[$categorySlug]['subcategories'] ?? [];
+    $buckets = [];
+    foreach ($subDefs as $def) {
+        if (!empty($def['id'])) {
+            $buckets[$def['id']] = [
+                'id' => $def['id'],
+                'name' => $def['name'] ?? $def['id'],
+                'description' => $def['description'] ?? '',
+                'builtin' => [],
+                'directory' => [],
+            ];
+        }
+    }
+
+    foreach (getLiveToolsByCategory($categorySlug, $tools) as $t) {
+        $subId = $t['subcategory'] ?? 'other';
+        if (!isset($buckets[$subId])) {
+            $buckets[$subId] = [
+                'id' => $subId,
+                'name' => $subId === 'other' ? 'Built-in Browser Tools' : ucwords(str_replace('-', ' ', $subId)),
+                'description' => 'Free browser-based tools built directly on this site.',
+                'builtin' => [],
+                'directory' => [],
+            ];
+        }
+        $buckets[$subId]['builtin'][] = $t;
+    }
+
+    foreach (getLiveDirectoryByCategory($categorySlug, $directoryTools) as $d) {
+        $subId = $d['subcategory'] ?? 'other';
+        if (!isset($buckets[$subId])) {
+            $buckets[$subId] = [
+                'id' => $subId,
+                'name' => $subId === 'other' ? 'More Resources' : ucwords(str_replace('-', ' ', $subId)),
+                'description' => 'Curated external websites and tools in this category.',
+                'builtin' => [],
+                'directory' => [],
+            ];
+        }
+        $buckets[$subId]['directory'][] = $d;
+    }
+
+    return array_values(array_filter(
+        $buckets,
+        fn($b) => !empty($b['builtin']) || !empty($b['directory'])
+    ));
+}
+
+/**
  * Extract clean display host from external website URL
  */
 function getDomainFromUrl(string $url): string {

@@ -630,15 +630,18 @@ function quickCopy(text, element) {
 /* ---- Directory & Unified Grid Filter Pills + Instant Search ---- */
 function initDirectoryFilters() {
   const bar = document.getElementById('dir-filter-bar');
-  if (!bar) return;
+  const subcatWrap = document.getElementById('subcat-filter-pills');
+  if (!bar && !subcatWrap) return;
 
-  const pills = Array.from(bar.querySelectorAll('.dir-filter-pill'));
+  const pills = bar ? Array.from(bar.querySelectorAll('.dir-filter-pill')) : [];
+  const subcatPills = subcatWrap ? Array.from(subcatWrap.querySelectorAll('.subcat-pill')) : [];
   const searchInput = document.getElementById('dir-inline-search');
   const cards = Array.from(document.querySelectorAll('.tools-grid .tool-card'));
   const sections = Array.from(document.querySelectorAll('.dir-category-section'));
   const emptyMsg = document.getElementById('dir-empty-filter-msg');
 
   let activeFilter = 'all';
+  let activeSubcat = 'all';
 
   function applyFilter() {
     const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
@@ -647,6 +650,7 @@ function initDirectoryFilters() {
     cards.forEach(card => {
       const kind = card.dataset.kind || 'builtin';
       const pricing = card.dataset.pricing || 'free';
+      const subcat = card.dataset.subcat || 'other';
       const blob = card.dataset.search || card.textContent.toLowerCase();
 
       let matchesFilter = true;
@@ -656,15 +660,18 @@ function initDirectoryFilters() {
         matchesFilter = pricing === activeFilter;
       }
 
+      const matchesSubcat = activeSubcat === 'all' || subcat === activeSubcat;
       const matchesSearch = !query || blob.includes(query);
-      const show = matchesFilter && matchesSearch;
+      const show = matchesFilter && matchesSubcat && matchesSearch;
       card.style.display = show ? '' : 'none';
       if (show) visibleCount++;
     });
 
     sections.forEach(sec => {
+      const secSubcat = sec.dataset.subcat;
+      const matchesSubcatSec = !secSubcat || activeSubcat === 'all' || secSubcat === activeSubcat;
       const anyCardVisible = Array.from(sec.querySelectorAll('.tool-card')).some(c => c.style.display !== 'none');
-      sec.style.display = anyCardVisible ? '' : 'none';
+      sec.style.display = (matchesSubcatSec && anyCardVisible) ? '' : 'none';
     });
 
     if (emptyMsg) {
@@ -676,6 +683,14 @@ function initDirectoryFilters() {
     pill.addEventListener('click', () => {
       activeFilter = pill.dataset.filter || 'all';
       pills.forEach(p => p.classList.toggle('is-active', p === pill));
+      applyFilter();
+    });
+  });
+
+  subcatPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      activeSubcat = pill.dataset.subcat || 'all';
+      subcatPills.forEach(p => p.classList.toggle('is-active', p === pill));
       applyFilter();
     });
   });

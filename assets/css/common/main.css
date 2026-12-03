@@ -4104,3 +4104,75 @@ textarea {
     max-width: 100%;
   }
 }
+
+/* ============================================================
+   CATEGORY SUBCATEGORY PILLS & SECTIONS (toools.design style)
+   ============================================================ */
+.subcat-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-4);
+}
+
+.subcat-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  background: var(--card-surface);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.subcat-pill:hover {
+  border-color: var(--text-color);
+}
+
+.subcat-pill.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.subcat-pill-count {
+  font-size: 0.72rem;
+  opacity: 0.72;
+  font-weight: 600;
+}
+
+.subcat-section {
+  margin-top: var(--space-8);
+}
+
+.subcat-section:first-of-type {
+  margin-top: var(--space-4);
+}
+
+.subcat-section-head {
+  margin-bottom: var(--space-5);
+}
+
+.subcat-heading {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+  margin: 0 0 0.35rem;
+}
+
+.subcat-desc {
+  font-size: var(--text-sm);
+  color: var(--subtext);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 70ch;
+}

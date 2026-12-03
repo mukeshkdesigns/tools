@@ -27,6 +27,7 @@ if (!isset($categories[$categorySlug])) {
 $cat = $categories[$categorySlug];
 $categoryTools = array_values(getLiveToolsByCategory($categorySlug, $tools));
 $categoryDirTools = getLiveDirectoryByCategory($categorySlug, $directoryTools);
+$subGroups = groupCategoryItemsBySubcategory($categorySlug, $categories, $tools, $directoryTools);
 $liveCount = count($categoryTools) + count($categoryDirTools);
 
 $pageTitle = $cat['name'] . ' — Tools & Curated Directory | Mukesh K Designs Tools';
@@ -45,47 +46,61 @@ include 'common/header.php';
         <h1><?= htmlspecialchars($cat['name']) ?></h1>
         <p class="tool-tagline"><?= htmlspecialchars($cat['description']) ?></p>
         <span class="mkd-badge" style="margin-top: 1rem;">
-            <?= $liveCount ?> tool<?= $liveCount !== 1 ? 's' : '' ?> available
+            <?= $liveCount ?> tool<?= $liveCount !== 1 ? 's' : '' ?> across <?= count($subGroups) ?> subcategor<?= count($subGroups) === 1 ? 'y' : 'ies' ?>
         </span>
     </div>
     <?php include __DIR__ . '/common/tool-header-ad.php'; ?>
 </section>
 
 <main class="main-content" style="grid-area: main;">
-    <?php if (!empty($categoryDirTools) && !empty($categoryTools)): ?>
+    <?php if (!empty($subGroups)): ?>
+    <!-- Subcategory Pill Selector (toools.design style) -->
+    <div class="subcat-pills-wrap" id="subcat-filter-pills" role="group" aria-label="Filter by subcategory">
+        <button type="button" class="subcat-pill is-active" data-subcat="all">
+            All <span class="subcat-pill-count"><?= $liveCount ?></span>
+        </button>
+        <?php foreach ($subGroups as $_sg): ?>
+            <?php $_sgCount = count($_sg['builtin']) + count($_sg['directory']); ?>
+            <button type="button" class="subcat-pill" data-subcat="<?= htmlspecialchars($_sg['id']) ?>">
+                <?= htmlspecialchars($_sg['name']) ?> <span class="subcat-pill-count"><?= $_sgCount ?></span>
+            </button>
+        <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+
+    <!-- Pricing / Access Filter Bar -->
     <div class="dir-filter-bar" id="dir-filter-bar">
         <div class="dir-filter-pills" role="group" aria-label="Filter tools by access type">
             <button type="button" class="dir-filter-pill is-active" data-filter="all">All</button>
-            <button type="button" class="dir-filter-pill" data-filter="builtin">Built-in Free</button>
-            <button type="button" class="dir-filter-pill" data-filter="free">Free</button>
-            <button type="button" class="dir-filter-pill" data-filter="open-source">Open Source</button>
-            <button type="button" class="dir-filter-pill" data-filter="freemium">Freemium</button>
-            <button type="button" class="dir-filter-pill" data-filter="paid">Paid</button>
+            <?php if (!empty($categoryTools)): ?>
+                <button type="button" class="dir-filter-pill" data-filter="builtin">Built-in Free</button>
+            <?php endif; ?>
+            <?php if (!empty($categoryDirTools)): ?>
+                <button type="button" class="dir-filter-pill" data-filter="free">Free</button>
+                <button type="button" class="dir-filter-pill" data-filter="open-source">Open Source</button>
+                <button type="button" class="dir-filter-pill" data-filter="freemium">Freemium</button>
+                <button type="button" class="dir-filter-pill" data-filter="paid">Paid</button>
+            <?php endif; ?>
         </div>
-        <input type="search" id="dir-inline-search" class="dir-search-input" placeholder="Filter <?= htmlspecialchars($cat['name']) ?>..." aria-label="Filter category tools">
+        <input type="search" id="dir-inline-search" class="dir-search-input" placeholder="Search within <?= htmlspecialchars($cat['name']) ?>..." aria-label="Filter category tools">
     </div>
-    <p id="dir-empty-filter-msg" class="dir-empty-notice" style="display: none;">No tools match your selected filter or search term.</p>
-    <?php elseif (!empty($categoryDirTools)): ?>
-    <div class="dir-filter-bar" id="dir-filter-bar">
-        <div class="dir-filter-pills" role="group" aria-label="Filter tools by pricing">
-            <button type="button" class="dir-filter-pill is-active" data-filter="all">All</button>
-            <button type="button" class="dir-filter-pill" data-filter="free">Free</button>
-            <button type="button" class="dir-filter-pill" data-filter="open-source">Open Source</button>
-            <button type="button" class="dir-filter-pill" data-filter="freemium">Freemium</button>
-            <button type="button" class="dir-filter-pill" data-filter="paid">Paid</button>
-        </div>
-        <input type="search" id="dir-inline-search" class="dir-search-input" placeholder="Filter <?= htmlspecialchars($cat['name']) ?>..." aria-label="Filter category tools">
-    </div>
-    <p id="dir-empty-filter-msg" class="dir-empty-notice" style="display: none;">No tools match your selected filter or search term.</p>
-    <?php endif; ?>
+    <p id="dir-empty-filter-msg" class="dir-empty-notice" style="display: none;">No tools match your selected filters or search term.</p>
 
-    <!-- Tools Grid -->
-    <section class="dir-category-section">
+    <!-- Subcategory Grouped Grids -->
+    <?php foreach ($subGroups as $_sg): ?>
+    <section class="dir-category-section subcat-section" id="subcat-<?= htmlspecialchars($_sg['id']) ?>" data-subcat="<?= htmlspecialchars($_sg['id']) ?>">
+        <div class="subcat-section-head">
+            <h2 class="subcat-heading"><?= htmlspecialchars($_sg['name']) ?></h2>
+            <?php if (!empty($_sg['description'])): ?>
+                <p class="subcat-desc"><?= htmlspecialchars($_sg['description']) ?></p>
+            <?php endif; ?>
+        </div>
         <div class="tools-grid">
-            <?php foreach ($categoryTools as $tool) { renderBuiltinToolCard($tool); } ?>
-            <?php foreach ($categoryDirTools as $dirItem) { renderDirectoryToolCard($dirItem); } ?>
+            <?php foreach ($_sg['builtin'] as $tool) { renderBuiltinToolCard($tool); } ?>
+            <?php foreach ($_sg['directory'] as $dirItem) { renderDirectoryToolCard($dirItem); } ?>
         </div>
     </section>
+    <?php endforeach; ?>
 
     <?php include __DIR__ . '/common/right-sidebar.php'; ?>
 </main>
