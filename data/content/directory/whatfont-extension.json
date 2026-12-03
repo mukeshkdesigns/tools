@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "WhatFont Review — Instant On-Page Font & CSS Inspector Extension",
+    "description": "Inspect any live website's font family, weight, size, line-height, and HEX color on hover using the lightweight WhatFont browser extension."
+  },
+  "highlights": [
+    "Hover any live web heading or paragraph to reveal the exact rendered font family",
+    "Clicking shows complete typographic CSS properties: size, weight, style, line-height, and color",
+    "Automatically detects font services like Google Fonts and Adobe Typekit",
+    "Zero setup clutter — toggle on/off directly from the browser toolbar"
+  ],
+  "pros": [
+    "10x faster than opening browser DevTools and digging through computed CSS styles",
+    "Shows the exact font size and line-height ratio alongside the font name",
+    "Completely free and lightweight with zero account required"
+  ],
+  "cons": [
+    "Cannot identify text rendered inside flat PNG/JPG images or SVG outlines",
+    "Minimal feature set focused strictly on live HTML text inspection"
+  ],
+  "pricingNote": "100% free browser extension and bookmarklet utility.",
+  "seoContent": [
+    {
+      "heading": "Faster Typography Research Without Digging Through DevTools",
+      "paragraphs": [
+        "When admiring clean editorial spacing on a live website, knowing only the font name isn't enough—you also want the exact <code>font-size</code>, <code>line-height</code>, and weight contrast creating that rhythm. <strong>WhatFont</strong> exposes all of those CSS metrics in a single click.",
+        "Keep WhatFont pinned alongside a modular scale calculator so you can quickly translate inspiring web hierarchies into your own Figma styles and CSS variables."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does WhatFont work on text inside images or logos?",
+      "answer": "<p>No — WhatFont inspects live CSS HTML text on webpages. For logos or screenshots saved as images, use an image-based identifier like WhatFontIs.</p>"
+    }
+  ]
+}

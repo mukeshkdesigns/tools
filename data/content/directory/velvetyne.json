@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Velvetyne Type Foundry Review — Experimental Open-Source Display Fonts",
+    "description": "Discover Velvetyne Type Foundry (VTF) for bold libre and open-source display fonts built for posters, motion titles, and distinctive branding."
+  },
+  "highlights": [
+    "Paris-based non-profit collective publishing expressive, avant-garde open-source typefaces",
+    "Iconic display families including Pilowlava, Terminal Grotesque, Basteleur, and Le Murmure",
+    "Complete libre permissions allowing free modification and commercial deployment",
+    "Full character sets crafted by an international community of independent type designers"
+  ],
+  "pros": [
+    "Distinctive personality that stands out instantly in hero headlines, album art, and motion titles",
+    "100% free libre licensing without hidden seat limits or pageview caps",
+    "Actively maintained open repositories allowing designers to study or remix glyphs"
+  ],
+  "cons": [
+    "Display-heavy styles are best reserved for headlines and posters rather than long body copy",
+    "Some experimental families include fewer weights or limited non-Latin glyphs"
+  ],
+  "pricingNote": "Completely free and open source (primarily SIL OFL) for personal, editorial, and commercial projects; donations help support new foundry releases.",
+  "seoContent": [
+    {
+      "heading": "When to Choose Velvetyne Fonts Over Safe Geometric Sans",
+      "paragraphs": [
+        "Most web directories recommend the same neutral grotesk fonts everywhere. <strong>Velvetyne Type Foundry</strong> offers the exact opposite: bold, sculpted, high-character display typography designed by independent artists and shared freely under open-source licenses.",
+        "Paired with a clean neutral sans like Inter or Satoshi for body copy, a single headline weight from Velvetyne can immediately turn a generic landing page or Lottie motion teaser into an unforgettable brand statement."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I use Velvetyne fonts in commercial branding or client sites?",
+      "answer": "<p>Yes — Velvetyne releases its catalog under open-source licenses (such as SIL OFL), allowing free commercial use, client projects, and modification.</p>"
+    }
+  ]
+}

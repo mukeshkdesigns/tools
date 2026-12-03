@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Typescale Review — Visual Modular Type Scale & Google Font Calculator",
+    "description": "Build balanced H1–H6 typography scales using Major Third, Golden Ratio, and Perfect Fourth ratios with live Google Font previews and CSS export."
+  },
+  "highlights": [
+    "Instant modular ratio presets (Minor Third, Major Third, Perfect Fourth, Golden Ratio)",
+    "Live Google Fonts previewing directly inside realistic stacked heading hierarchy",
+    "Test custom base body sizes, weights, line-heights, and background/text colors",
+    "Exports clean ready-to-paste CSS typography rules and custom properties"
+  ],
+  "pros": [
+    "Makes visual contrast between H1, H2, H3, and body copy immediately obvious",
+    "Zero signup, fast single-screen tool built for both designers and frontend devs",
+    "Great starting point before building Figma typography tokens"
+  ],
+  "cons": [
+    "Generates static scale steps rather than fluid viewport-interpolated clamp() rules",
+    "Custom self-hosted fonts require choosing closest matches from Google Fonts preview list"
+  ],
+  "pricingNote": "100% free browser calculator created by Jeremy Church.",
+  "seoContent": [
+    {
+      "heading": "Why Modular Ratios Create Cleaner UI & Editorial Hierarchy",
+      "paragraphs": [
+        "Picking heading sizes arbitrarily (<code>36px</code>, <code>28px</code>, <code>21px</code>) often results in muddy hierarchy where H2s and H3s fight for attention. <strong>Typescale</strong> applies mathematical scale multipliers so every step down in your heading ladder feels cohesive and intentional.",
+        "For dense SaaS UI dashboards, ratios like <code>1.200 (Minor Third)</code> or <code>1.250 (Major Third)</code> keep compact cards clean; for bold editorial landing pages, try <code>1.333 (Perfect Fourth)</code> or <code>1.414 (Augmented Fourth)</code>."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which Typescale ratio works best for modern websites?",
+      "answer": "<p>Major Third (1.250) or Minor Third (1.200) work well for web apps and blogs, while Perfect Fourth (1.333) adds sharper contrast for marketing landing pages.</p>"
+    }
+  ]
+}

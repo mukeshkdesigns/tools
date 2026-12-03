@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "WhatFontIs Review — Identify Any Font from Images or Screenshots",
+    "description": "Use WhatFontIs to detect exact commercial and free fonts from logos, posters, and screenshots across 990,000+ indexed fonts."
+  },
+  "highlights": [
+    "Matches uploaded images or cropped screenshots against 990,000+ free and commercial fonts",
+    "Separate toggle to filter strictly for 100% free fonts vs commercial licenses",
+    "AI-assisted letter splitting with manual adjustment for distorted or script lettering",
+    "Includes a Chrome browser extension and font finder web app"
+  ],
+  "pros": [
+    "Much larger font database than single-store identifiers — finds indie & free fonts alike",
+    "Suggests visually close free alternatives right next to expensive retail matches",
+    "Works well on posters, packaging photos, and rasterized social graphics"
+  ],
+  "cons": [
+    "Free tier displays ads and limits certain Pro advanced search filters",
+    "Complex hand-lettering or heavily warped text requires manual character separation"
+  ],
+  "pricingNote": "Free for everyday image uploads and font matching (ad-supported); optional Pro subscription removes ads and adds Google Font filtering and priority matching.",
+  "seoContent": [
+    {
+      "heading": "How to Get Clean Font Identification Results from Images",
+      "paragraphs": [
+        "When a client sends only a JPEG logo or flyer screenshot and wants the matching typeface, <strong>WhatFontIs</strong> is one of the fastest ways to pinpoint it—without locking results to a single paid store.",
+        "For highest accuracy, crop a clean horizontal sample containing 4 to 8 distinct letters in high contrast, verify letter separations if characters touch, and turn on the <em>Free fonts</em> filter when you need open-licensed alternatives."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can WhatFontIs find free font alternatives too?",
+      "answer": "<p>Yes — you can filter search results to show free and commercial matches separately, making it easy to find open-source lookalikes.</p>"
+    }
+  ]
+}

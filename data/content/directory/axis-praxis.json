@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Axis-Praxis Review — Live OpenType Variable Font Sandbox",
+    "description": "Test OpenType variable font axes like weight, width, optical size, and slant live in your browser with Axis-Praxis."
+  },
+  "highlights": [
+    "Interactive browser playground built specifically for OpenType variable fonts",
+    "Live continuous sliders for weight (wght), width (wdth), slant (slnt), and custom creative axes",
+    "Includes curated demo specimens showcasing expressive motion & responsive axes",
+    "Lets you test how browsers interpolate variable font instances in real time"
+  ],
+  "pros": [
+    "Great visual sandbox for understanding how variable font axes behave before implementation",
+    "Completely free to explore directly in the browser with no install",
+    "Inspires creative CSS transitions and micro-animations powered by typography"
+  ],
+  "cons": [
+    "UI feels utilitarian compared to modern commercial foundry playgrounds",
+    "Best used alongside an inspector like Wakamai Fondue for local custom font files"
+  ],
+  "pricingNote": "100% free educational and testing playground by Laurence Penney.",
+  "seoContent": [
+    {
+      "heading": "Exploring Variable Font Sliders Beyond Standard Bold & Italic",
+      "paragraphs": [
+        "Variable fonts pack an entire spectrum of weights, widths, and optical sizes into a single compact file. <strong>Axis-Praxis</strong> was one of the earliest web playgrounds built to demonstrate what continuous typographic axes can do inside modern browsers.",
+        "Testing fonts inside an axis sandbox helps designers see whether subtle CSS hover weight shifts or responsive width adjustments stay balanced cleanly at intermediate values."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are variable fonts good for on the web?",
+      "answer": "<p>Variable fonts reduce total HTTP requests and file sizes by replacing multiple separate font weight files with one continuous file supporting smooth CSS transitions.</p>"
+    }
+  ]
+}

@@ -123,16 +123,41 @@
   "typography-tools": {
     "name": "Typography",
     "slug": "typography-tools",
-    "seo_title": "Typography & Font Libraries Directory | Mukesh K Designs Tools",
-    "subtitle": "High-craft free and commercial font libraries",
-    "meta_description": "Explore free commercial font foundries, variable typefaces, and typography pairing tools for designers.",
-    "description": "Curated font libraries and typography resources with clear licensing notes for commercial design work.",
+    "seo_title": "Typography Tools, Font Foundries, Pairings & Scales | Mukesh K Designs Tools",
+    "subtitle": "Font libraries, pairings, identifiers, type scales, and variable font playgrounds",
+    "meta_description": "Explore free & commercial font foundries, font pairing inspiration, font identifiers, modular type scales, and variable font tools.",
+    "description": "Curated font libraries, independent foundries, font pairing inspiration, identifiers, modular type scales, and variable font tools.",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"16\" height=\"16\"><polyline points=\"4 7 4 4 20 4 20 7\"></polyline><line x1=\"9\" y1=\"20\" x2=\"15\" y2=\"20\"></line><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"></line></svg>",
     "subcategories": [
       {
         "id": "font-foundries",
-        "name": "Free & Commercial Font Libraries",
-        "description": "Downloadable desktop and web variable font families licensed for client and commercial projects."
+        "name": "Free & Open-Source Font Libraries",
+        "description": "Downloadable desktop, web, and open-licensed variable font families ready for personal and commercial work."
+      },
+      {
+        "id": "commercial-foundries",
+        "name": "Independent & Commercial Type Foundries",
+        "description": "Boutique studios offering studio-grade typefaces with free trial fonts or flexible pay-what-you-want licensing."
+      },
+      {
+        "id": "font-pairing-discovery",
+        "name": "Font Pairing & Type Inspiration",
+        "description": "Curated heading-and-body font combinations, real-world web showcases, and typography lookbooks."
+      },
+      {
+        "id": "font-identifiers",
+        "name": "Font Identifiers & Web Inspectors",
+        "description": "Identify fonts from screenshots with AI matching or inspect live webpage typography on hover."
+      },
+      {
+        "id": "type-scales-css",
+        "name": "Modular Type Scales & Fluid CSS",
+        "description": "Visual ratio calculators and fluid CSS clamp() generators for consistent typographic hierarchy."
+      },
+      {
+        "id": "variable-font-tools",
+        "name": "Variable Font Playgrounds & Checkers",
+        "description": "Inspect OpenType tables, test variable weight/width axes live, and generate clean CSS feature rules."
       }
     ]
   }

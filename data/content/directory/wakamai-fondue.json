@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Wakamai Fondue Review — Inspect OpenType Features, Axes & Font CSS",
+    "description": "Drop any .ttf, .otf, or .woff2 font file into Wakamai Fondue to inspect OpenType layout features, character sets, variable axes, and generate CSS."
+  },
+  "highlights": [
+    "Drag-and-drop browser inspector for TTF, OTF, WOFF, and WOFF2 font files",
+    "Reveals hidden OpenType features (tabular figures, stylistic sets, small caps, ligatures)",
+    "Detects all registered & custom variable font axes with min/default/max bounds",
+    "Auto-generates ready-to-use font-feature-settings CSS snippets"
+  ],
+  "pros": [
+    "Runs right in the browser with instant inspection — no command-line Python fonttools needed",
+    "Saves huge time discovering numeric alignment (tnum) or alternate glyphs inside new fonts",
+    "Includes complete character map and font metadata diagnostics"
+  ],
+  "cons": [
+    "Requires uploading or dropping an actual font file from your computer",
+    "Not a font discovery library — purely a diagnostic and CSS utility"
+  ],
+  "pricingNote": "100% free web utility built by Roel Nieskens (also open source).",
+  "seoContent": [
+    {
+      "heading": "Unlocking Hidden OpenType Features Inside Your Fonts",
+      "paragraphs": [
+        "Many commercial and open-source fonts quietly ship with alternate geometric <em>a</em>/<em>g</em> characters, true fractions, slashed zeroes, and tabular numerals (<code>tnum</code>) built right in—yet most websites never activate them.",
+        "Drop your font file into <strong>Wakamai Fondue</strong> and it answers 'What can my font do?' in seconds, giving you interactive toggles plus copyable CSS for every supported OpenType tag and variable axis."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are font files uploaded to a server when inspected in Wakamai Fondue?",
+      "answer": "<p>No — inspection runs locally right in your browser, so commercial font files stay private on your device.</p>"
+    }
+  ]
+}

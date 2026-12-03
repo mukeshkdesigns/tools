@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Google Fonts Guide — Free Open-Source Web & Variable Fonts",
+    "description": "Use Google Fonts for open-source UI typefaces, variable fonts, multi-script language support, and fast self-hosted or CDN web typography."
+  },
+  "highlights": [
+    "1,600+ open-source font families including Inter, Plus Jakarta Sans, Space Grotesk, and Fraunces",
+    "Full support for variable weight/width axes and multi-script writing systems (Devanagari, Arabic, CJK)",
+    "Pre-built CSS v2 API embeds or direct desktop TTF/OTF downloads",
+    "Zero licensing friction under the SIL Open Font License (OFL) & Apache licenses"
+  ],
+  "pros": [
+    "Unmatched language and script coverage for global digital products",
+    "Safe open-source licensing for client work, mobile apps, and commercial products",
+    "Preloaded by default inside Figma, Framer, Webflow, and modern site builders"
+  ],
+  "cons": [
+    "Many popular families (Poppins, Montserrat, Roboto) are heavily overused on generic templates",
+    "Third-party Google Fonts CDN calls should be self-hosted for strict GDPR privacy compliance"
+  ],
+  "pricingNote": "100% free and open source (primarily SIL Open Font License 1.1) — safe for unlimited commercial websites, apps, print, and client deliverables.",
+  "seoContent": [
+    {
+      "heading": "Getting Cleaner Craft & Speed from Google Fonts",
+      "paragraphs": [
+        "<strong>Google Fonts</strong> remains the foundational open-source typeface directory on the web. Beyond standard classics, its newer variable font releases—such as <em>Fraunces</em>, <em>Plus Jakarta Sans</em>, <em>Instrument Serif</em>, and <em>Bricolage Grotesque</em>—deliver genuine editorial personality without licensing fees.",
+        "For production speed and privacy, designers and developers often prototype quickly using Google Fonts in Figma, then download and convert only the required subsets to self-hosted <code>WOFF2</code> files so typography renders locally with zero external tracking requests."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Google Fonts free for commercial client projects?",
+      "answer": "<p>Yes — every font in Google Fonts is open source (typically SIL OFL 1.1 or Apache 2.0), allowing commercial websites, apps, logos, and client work without royalties.</p>"
+    }
+  ]
+}

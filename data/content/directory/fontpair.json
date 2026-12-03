@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Fontpair Review — Free Curated Google Font Pairings for UI & Web",
+    "description": "Use Fontpair to quickly discover tested heading and body font combinations from Google Fonts with instant preview cards and ZIP downloads."
+  },
+  "highlights": [
+    "Curated collection of tested Google Font heading + body pairings",
+    "Organized by mood and style (Sans/Sans, Serif/Sans, Display/Sans, Editorial)",
+    "Editable live sample previews so you can test your actual headline copy",
+    "One-click font download links directly from open-source Google Font releases"
+  ],
+  "pros": [
+    "Eliminates guesswork when matching serif display titles with crisp UI body fonts",
+    "100% free to browse with open-source font files ready for commercial work",
+    "Clean distraction-free preview cards make client moodboarding fast"
+  ],
+  "cons": [
+    "Focused specifically on free Google Fonts rather than independent commercial foundries",
+    "Does not export CSS clamp/modular type scales automatically"
+  ],
+  "pricingNote": "100% free web resource — all showcased fonts are open source and free to download for commercial projects.",
+  "seoContent": [
+    {
+      "heading": "Choosing Typography Pairings That Actually Work Together",
+      "paragraphs": [
+        "Pairing two random fonts often creates subtle clash in x-height, stroke contrast, or visual tone. <strong>Fontpair</strong> solves this in minutes by curating proven Google Font duos that balance contrast in headlines with high readability in body paragraphs.",
+        "Once you pick a pairing, you can drop both families into a modular calculator like <em>Typescale</em> or <em>Utopia</em> to lock in exact heading and paragraph proportions."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I use Fontpair font combinations for commercial client websites?",
+      "answer": "<p>Yes — Fontpair pairs open-source fonts from Google Fonts, meaning they are free to use on personal and commercial websites.</p>"
+    }
+  ]
+}

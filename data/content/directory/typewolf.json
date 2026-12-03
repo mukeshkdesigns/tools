@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Typewolf Review — Real-World Typography Trends, Alternatives & Lookbooks",
+    "description": "Explore Typewolf by Jeremiah Shoaf to inspect trending web typography in real websites, discover commercial font alternatives, and study type pairings."
+  },
+  "highlights": [
+    "Daily 'Site of the Day' real-world website showcases with exact font breakdowns",
+    "Extensive lists of the most popular Google Fonts and free alternatives to expensive commercial fonts",
+    "Curated 'Fonts in Use' tags showing how top brands pair display and body typography",
+    "Independent editorial perspective curated by designer Jeremiah Shoaf"
+  ],
+  "pros": [
+    "Shows real websites in production instead of sterile white-background specimens",
+    "Great resource for finding free Google/Fontshare lookalikes to pricey commercial typefaces",
+    "Helps designers quickly track what typography styles actually feel current"
+  ],
+  "cons": [
+    "Comprehensive PDF lookbooks and Figma font guides are paid digital products",
+    "Core web showcase is curated inspiration rather than an interactive CSS generator"
+  ],
+  "pricingNote": "Free to browse daily typography showcases, font pages, and free-alternative lists; in-depth Flawless Typography Checklists and lookbook guides are paid.",
+  "seoContent": [
+    {
+      "heading": "Why Studying Fonts 'In the Wild' Beats Reading Specimen Sheets",
+      "paragraphs": [
+        "A typeface looks completely different in a designer's promotional poster than inside a real responsive navbar, pricing table, and long-form blog post. <strong>Typewolf</strong> bridges that gap by cataloging exact font combinations live on real studio and SaaS websites.",
+        "Its font alternative lists are especially valuable when a client asks for the look of Helvetica Neue, Futura, or Gotham while keeping font licensing costs at zero."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Typewolf free to use?",
+      "answer": "<p>Yes — browsing the live website showcases, font pages, and free font alternatives on Typewolf is free. Optional downloadable lookbook PDFs and guides are paid.</p>"
+    }
+  ]
+}

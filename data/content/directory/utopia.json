@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Utopia Review — Fluid Responsive CSS clamp() Typography & Spacing",
+    "description": "Generate smooth, breakpoint-free fluid type and spacing scales using Utopia's CSS clamp() calculator and Figma plugin."
+  },
+  "highlights": [
+    "Generates smooth viewport-interpolated CSS clamp() tokens between mobile and desktop widths",
+    "Eliminates tedious manual media queries across H1–H6 and spacing scales",
+    "Supports modular min/max ratios so mobile stays compact while desktop scales boldly",
+    "Includes companion CSS generators for fluid spacing and grid gutters plus a Figma plugin"
+  ],
+  "pros": [
+    "Industry-standard method for smooth responsive typography on modern CSS layouts",
+    "Outputs clean copy-paste CSS custom properties with zero runtime JavaScript",
+    "Completely free and backed by practical design-engineering documentation"
+  ],
+  "cons": [
+    "Takes a few minutes to understand min/max viewport interpolation if new to CSS clamp()",
+    "Less focused on browsing font aesthetics compared to visual font previewers"
+  ],
+  "pricingNote": "100% free web tool, CSS generator, and open design methodology.",
+  "seoContent": [
+    {
+      "heading": "Scaling Type Smoothly Between Mobile and Desktop with CSS clamp()",
+      "paragraphs": [
+        "Instead of writing brittle <code>@media</code> breakpoints every time a heading wraps awkwardly on tablet widths, <strong>Utopia</strong> lets type scale fluidly between your minimum mobile viewport (e.g. <code>320px</code>) and maximum desktop container (e.g. <code>1240px</code>).",
+        "Even better, Utopia supports separate scale ratios on small screens vs large screens—so your body copy stays readable at 16px everywhere while display headings grow dramatically on wide monitors."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Utopia output standard CSS without external libraries?",
+      "answer": "<p>Yes — Utopia generates pure native CSS <code>clamp()</code> custom properties that work directly in any modern browser or Tailwind/CSS setup.</p>"
+    }
+  ]
+}
