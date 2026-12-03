@@ -10,13 +10,13 @@
     "subcategories": [
       {
         "id": "color-palettes",
-        "name": "Color Palette & Combination Tools",
-        "description": "Generate harmonious palettes, check WCAG contrast, and explore brand color schemes."
+        "name": "Color Palettes",
+        "description": "Pick color palettes, check contrast, and build brand color schemes."
       },
       {
         "id": "color-identification",
-        "name": "Color Identifiers & Pickers",
-        "description": "Look up exact color names, harmonies, and technical values from HEX, RGB, or CMYK."
+        "name": "Color Name Finder",
+        "description": "Find the exact name and code details for any HEX, RGB, or CMYK color."
       }
     ]
   },
@@ -31,13 +31,13 @@
     "subcategories": [
       {
         "id": "youtube-creator-tools",
-        "name": "YouTube & Visual Asset Tools",
-        "description": "Download HD thumbnails and extract crisp preview frames for content creators."
+        "name": "YouTube Thumbnails",
+        "description": "Download HD YouTube video thumbnails in one click."
       },
       {
         "id": "seo-analytics",
-        "name": "SEO & Campaign Tracking",
-        "description": "Generate clean campaign links and meta tags for websites and launches."
+        "name": "SEO & Tracking Links",
+        "description": "Create UTM campaign links and website SEO meta tags."
       }
     ]
   },
@@ -52,18 +52,18 @@
     "subcategories": [
       {
         "id": "lottie-converters",
-        "name": "Lottie Video & Image Converters",
-        "description": "Built-in browser converters for exporting Lottie JSON animations into MP4, WebM, GIF, and transparent APNG."
+        "name": "Video & GIF Converters",
+        "description": "Turn Lottie JSON animations into MP4, WebM, GIF, or transparent APNG right in your browser."
       },
       {
         "id": "lottie-optimization-inspection",
-        "name": "Lottie Optimizers, Cleaners & Inspectors",
-        "description": "Built-in utilities to inspect layers, compress JSON file size, and remove Jitter watermarks."
+        "name": "Cleaners & Compressors",
+        "description": "Compress Lottie file size, inspect layers, and remove Jitter watermarks."
       },
       {
         "id": "motion-platforms",
-        "name": "Motion Design Platforms & Libraries",
-        "description": "Curated external motion editors, template libraries, and Lottie workflow websites."
+        "name": "Motion Design Apps",
+        "description": "Online animation editors, motion templates, and Lottie libraries."
       }
     ]
   },
@@ -78,13 +78,13 @@
     "subcategories": [
       {
         "id": "graphic-ui-design",
-        "name": "Graphic & UI Design Platforms",
-        "description": "Collaborative interface design, vector graphic editors, design systems, and prototyping platforms."
+        "name": "UI & Graphic Design",
+        "description": "Design apps for interfaces, social graphics, prototypes, and brand systems."
       },
       {
         "id": "web-design-builders",
-        "name": "Web Design & No-Code Builders",
-        "description": "Visual website builders, responsive canvas editors, and live site publishing platforms."
+        "name": "Web Design & Builders",
+        "description": "Visual website builders for designing and launching live responsive sites."
       }
     ]
   },
@@ -99,8 +99,8 @@
     "subcategories": [
       {
         "id": "ai-wireframing",
-        "name": "AI Wireframing & Sitemaps",
-        "description": "Generate structured page flows, sitemaps, and editable UI blocks from project prompts."
+        "name": "AI Layout & Wireframes",
+        "description": "Create website sitemaps and wireframe layouts quickly with AI prompts."
       }
     ]
   },
@@ -115,8 +115,8 @@
     "subcategories": [
       {
         "id": "svg-icon-libraries",
-        "name": "Open-Source SVG Icon Libraries",
-        "description": "Lightweight, consistent vector icon sets ready for Figma, React, Vue, and CSS."
+        "name": "Free SVG Icons",
+        "description": "Clean vector icon packs you can copy as SVG or use in Figma and web projects."
       }
     ]
   },
@@ -131,33 +131,33 @@
     "subcategories": [
       {
         "id": "font-foundries",
-        "name": "Free & Open-Source Font Libraries",
-        "description": "Downloadable desktop, web, and open-licensed variable font families ready for personal and commercial work."
+        "name": "Free Font Downloads",
+        "description": "Download clean, free fonts you can use safely in client and commercial designs."
       },
       {
         "id": "commercial-foundries",
-        "name": "Independent & Commercial Type Foundries",
-        "description": "Boutique studios offering studio-grade typefaces with free trial fonts or flexible pay-what-you-want licensing."
+        "name": "Pro & Trial Fonts",
+        "description": "Studio-grade branding and editorial fonts with free test downloads."
       },
       {
         "id": "font-pairing-discovery",
-        "name": "Font Pairing & Type Inspiration",
-        "description": "Curated heading-and-body font combinations, real-world web showcases, and typography lookbooks."
+        "name": "Font Pairing & Ideas",
+        "description": "Find heading and body fonts that look great together on websites and posters."
       },
       {
         "id": "font-identifiers",
-        "name": "Font Identifiers & Web Inspectors",
-        "description": "Identify fonts from screenshots with AI matching or inspect live webpage typography on hover."
+        "name": "Find Font from Image / Site",
+        "description": "Upload a screenshot or hover any live webpage to see what font is used."
       },
       {
         "id": "type-scales-css",
-        "name": "Modular Type Scales & Fluid CSS",
-        "description": "Visual ratio calculators and fluid CSS clamp() generators for consistent typographic hierarchy."
+        "name": "Font Size Calculators",
+        "description": "Calculate balanced heading and body font sizes for responsive websites."
       },
       {
         "id": "variable-font-tools",
-        "name": "Variable Font Playgrounds & Checkers",
-        "description": "Inspect OpenType tables, test variable weight/width axes live, and generate clean CSS feature rules."
+        "name": "Font Feature Checkers",
+        "description": "Test variable font weight/width sliders and preview hidden OpenType styles."
       }
     ]
   }
