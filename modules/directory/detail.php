@@ -96,11 +96,7 @@ foreach (($dirItem['related_builtin'] ?? []) as $rSlug) {
       </div>
     </div>
 
-    <div class="dir-meta-list dir-meta-list-4">
-      <div class="dir-meta-item">
-        <span class="dir-meta-label">Created By</span>
-        <span class="dir-meta-val"><?= htmlspecialchars($dirItem['creator'] ?? $domain) ?></span>
-      </div>
+    <div class="dir-meta-list">
       <div class="dir-meta-item">
         <span class="dir-meta-label">Pricing Model</span>
         <span class="dir-meta-val"><?= htmlspecialchars($pricingLabel) ?></span>
