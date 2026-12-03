@@ -3801,53 +3801,126 @@ textarea {
   border-color: var(--accent);
 }
 
-/* Directory Detail Overview & Review Pillars */
-.dir-detail-brand-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: var(--space-3);
+/* Directory Detail Overview & Unified In-Card Hero */
+.dir-detail-main {
+  padding-top: var(--space-6);
 }
 
 .dir-overview-card {
   margin-bottom: var(--space-6);
 }
 
-.dir-overview-grid {
-  display: grid;
-  grid-template-columns: 1.55fr 1fr;
+.dir-card-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-6);
-  align-items: start;
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.dir-card-hero-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+  flex: 1;
+}
+
+.dir-favicon-xl {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dir-favicon-xl img {
+  width: 32px;
+  height: 32px;
+}
+
+.dir-favicon-xl .dir-favicon-fallback {
+  font-size: 1.25rem;
+}
+
+.dir-card-hero-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.dir-card-hero-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+}
+
+.dir-hero-title {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text-color);
+  margin: 0 0.2rem 0 0;
+}
+
+.dir-domain-chip {
+  text-transform: lowercase;
+  font-weight: 500;
+}
+
+.dir-hero-tagline {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--subtext);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.dir-card-hero-cta {
+  flex-shrink: 0;
+}
+
+.dir-hero-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 170px;
+  padding: 0.78rem 1.35rem;
 }
 
 .dir-meta-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .dir-meta-item {
   background: var(--card-surface);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
-  padding: 0.7rem 0.9rem;
+  padding: 0.75rem 0.95rem;
 }
 
 .dir-meta-label {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--subtext);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .dir-meta-val {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-color);
+  display: block;
 }
 
 .dir-meta-val a {
@@ -3856,51 +3929,67 @@ textarea {
   text-underline-offset: 3px;
 }
 
+.dir-meta-extras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
 .dir-tags-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: var(--space-3);
+}
+
+.dir-tag-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .dir-pricing-note {
   font-size: var(--text-sm);
   color: var(--subtext);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 
-.dir-overview-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.dir-overview-actions .btn-full {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.dir-alt-box {
+.dir-alt-strip {
   background: var(--card-surface);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
   padding: 0.85rem 1rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: var(--space-5);
+}
+
+.dir-alt-strip-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--subtext);
+}
+
+.dir-alt-strip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .dir-alt-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.45rem;
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-color);
-  padding: 0.42rem 0.6rem;
+  padding: 0.4rem 0.75rem;
   border-radius: var(--radius-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -3909,14 +3998,14 @@ textarea {
 
 .dir-alt-link:hover {
   border-color: var(--accent);
-  transform: translateX(2px);
+  transform: translateY(-1px);
 }
 
 .dir-review-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   padding-top: var(--space-5);
   border-top: 1px solid var(--card-border);
 }
@@ -3929,10 +4018,32 @@ textarea {
 }
 
 .dir-pillar-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: var(--text-sm);
   font-weight: 700;
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
   color: var(--text-color);
+}
+
+.dir-pillar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dir-pillar-dot-info {
+  background: #3b82f6;
+}
+
+.dir-pillar-dot-pro {
+  background: #10b981;
+}
+
+.dir-pillar-dot-con {
+  background: #f59e0b;
 }
 
 .dir-pillar-card ul {
@@ -3944,17 +4055,37 @@ textarea {
 }
 
 .dir-pillar-card li + li {
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
 }
 
-@media (max-width: 900px) {
-  .dir-overview-grid,
+@media (max-width: 960px) {
+  .dir-card-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dir-hero-visit-btn {
+    width: 100%;
+  }
+  .dir-meta-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .dir-review-pillars {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
+  .dir-detail-main {
+    padding-top: var(--space-4);
+  }
+  .dir-favicon-xl {
+    width: 46px;
+    height: 46px;
+  }
+  .dir-favicon-xl img {
+    width: 26px;
+    height: 26px;
+  }
   .dir-meta-list {
     grid-template-columns: 1fr;
   }
