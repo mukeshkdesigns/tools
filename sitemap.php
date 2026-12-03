@@ -14,11 +14,6 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
       <changefreq>daily</changefreq>
       <priority>1.0</priority>
    </url>
-   <url>
-      <loc><?= $baseUrl ?>/directory</loc>
-      <changefreq>weekly</changefreq>
-      <priority>0.9</priority>
-   </url>
 
    <!-- Categories -->
 <?php foreach ($categories as $catSlug => $cat): ?>
@@ -44,11 +39,11 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
    </url>
 <?php endforeach; ?>
 
-   <!-- Curated Directory Listings -->
+   <!-- Curated Tool Listings -->
 <?php foreach ($directoryTools as $dirTool): ?>
 <?php if (($dirTool['status'] ?? '') !== 'live') continue; ?>
    <url>
-      <loc><?= $baseUrl ?>/directory/<?= htmlspecialchars($dirTool['id']) ?></loc>
+      <loc><?= $baseUrl ?>/<?= htmlspecialchars($dirTool['id']) ?></loc>
 <?php if (!empty($dirTool['added_date'])): ?>
       <lastmod><?= htmlspecialchars($dirTool['added_date']) ?></lastmod>
 <?php endif; ?>

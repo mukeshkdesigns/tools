@@ -56,13 +56,6 @@ $defaultToolIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="1
           <span class="nav-tool-label">All Tools</span>
         </a>
 
-        <a href="/tools/directory" class="sidebar-home-link" title="Tools Directory">
-          <span class="nav-tool-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-          </span>
-          <span class="nav-tool-label">Tools Directory</span>
-        </a>
-
         <?php foreach ($categories as $_sidebarCatSlug => $_sidebarCat): ?>
           <?php
             $_catTools = getLiveToolsByCategory($_sidebarCatSlug, $tools);

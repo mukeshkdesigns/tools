@@ -1,16 +1,16 @@
 <?php
 require_once __DIR__ . '/../../data/tools_registry.php';
 
-$dirSlug = $directorySlug ?? ($_GET['item'] ?? '');
+$dirSlug = $directorySlug ?? ($id ?? '');
 $dirItem = getDirectoryToolById($dirSlug, $directoryTools);
 
 if (!$dirItem) {
     http_response_code(404);
     $pageTitle = 'Tool Not Found | Mukesh K Designs Tools';
-    $breadcrumbs = [['name' => 'Home', 'url' => '/tools'], ['name' => 'Directory', 'url' => '/tools/directory']];
+    $breadcrumbs = [['name' => 'Home', 'url' => '/tools']];
     include 'common/header.php';
-    echo '<div class="tool-header"><h1>Tool Not Found</h1><p class="tool-tagline">This directory listing does not exist.</p></div>
-    <main class="main-content" style="grid-area: main;"><div style="text-align:center;"><a href="/tools/directory" class="btn btn-primary" style="display:inline-flex;">Browse Directory</a></div></main>';
+    echo '<div class="tool-header"><h1>Tool Not Found</h1><p class="tool-tagline">This tool page does not exist.</p></div>
+    <main class="main-content" style="grid-area: main;"><div style="text-align:center;"><a href="/tools" class="btn btn-primary" style="display:inline-flex;">Browse All Tools</a></div></main>';
     include 'common/bottom.php';
     exit;
 }
@@ -33,7 +33,7 @@ $toolData = [
 
 $breadcrumbs = [
     ['name' => 'Home', 'url' => '/tools'],
-    ['name' => $catData['name'] ?? 'Directory', 'url' => $catData ? '/tools/' . $catSlug : '/tools/directory']
+    ['name' => $catData['name'] ?? 'Tools', 'url' => $catData ? '/tools/' . $catSlug : '/tools']
 ];
 include 'common/header.php';
 

@@ -25,7 +25,7 @@ function renderBuiltinToolCard(array $tool): void {
 }
 
 function renderDirectoryToolCard(array $item): void {
-    $detailUrl = '/tools/directory/' . $item['id'];
+    $detailUrl = '/tools/' . $item['id'];
     $extUrl = $item['website_url'] ?? '#';
     $domain = getDomainFromUrl($extUrl);
     $pricing = strtolower($item['pricing'] ?? 'free');
