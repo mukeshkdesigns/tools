@@ -28,8 +28,9 @@ function renderBuiltinToolCard(array $tool): void {
 
 function renderDirectoryToolCard(array $item): void {
     $detailUrl = '/tools/' . $item['id'];
-    $extUrl = $item['website_url'] ?? '#';
-    $domain = getDomainFromUrl($extUrl);
+    $rawUrl = $item['website_url'] ?? '#';
+    $extUrl = function_exists('getOutboundToolUrl') ? getOutboundToolUrl($rawUrl) : $rawUrl;
+    $domain = getDomainFromUrl($rawUrl);
     $pricing = strtolower($item['pricing'] ?? 'free');
     $pricingLabel = formatPricingLabel($pricing);
     $initial = strtoupper(substr($item['name'], 0, 1));

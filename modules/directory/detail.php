@@ -81,7 +81,8 @@ foreach (($dirItem['related_builtin'] ?? []) as $rSlug) {
         </div>
 
         <div class="dir-card-hero-cta">
-          <a href="<?= htmlspecialchars($dirItem['website_url']) ?>"
+          <?php $visitUrl = function_exists('getOutboundToolUrl') ? getOutboundToolUrl($dirItem['website_url'] ?? '#') : ($dirItem['website_url'] ?? '#'); ?>
+          <a href="<?= htmlspecialchars($visitUrl) ?>"
              target="_blank"
              rel="noopener noreferrer nofollow"
              class="btn btn-primary dir-hero-visit-btn">

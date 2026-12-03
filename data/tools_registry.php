@@ -181,6 +181,38 @@ function getDomainFromUrl(string $url): string {
 }
 
 /**
+ * Append referral tracking param (?ref=mukeshkdesigns) to external tool URLs
+ * without overwriting custom affiliate/tracking parameters if already set.
+ */
+function getOutboundToolUrl(string $url, string $ref = 'mukeshkdesigns'): string {
+    $url = trim($url);
+    if ($url === '' || $url === '#' || !preg_match('#^https?://#i', $url)) {
+        return $url;
+    }
+
+    $parts = parse_url($url);
+    if ($parts === false) {
+        return $url;
+    }
+
+    $queryParams = [];
+    if (!empty($parts['query'])) {
+        parse_str($parts['query'], $queryParams);
+        foreach (['ref', 'via', 'aff', 'utm_source', 'r'] as $existingKey) {
+            if (isset($queryParams[$existingKey])) {
+                return $url;
+            }
+        }
+    }
+
+    $fragment = isset($parts['fragment']) ? '#' . $parts['fragment'] : '';
+    $base = preg_replace('/#.*$/', '', $url);
+    $sep = str_contains($base, '?') ? '&' : '?';
+
+    return $base . $sep . 'ref=' . rawurlencode($ref) . $fragment;
+}
+
+/**
  * Format pricing slug into readable label
  */
 function formatPricingLabel(string $pricing): string {
