@@ -145,20 +145,19 @@ function initSearch() {
 
     document.querySelectorAll('.nav-category').forEach(cat => {
       const links = Array.from(cat.querySelectorAll('.nav-tool-link'));
+      const searchText = (cat.dataset.search || cat.querySelector('.nav-cat-label')?.textContent || '').toLowerCase();
       if (links.length === 0) {
-        const catTitle = (cat.querySelector('.nav-cat-label')?.textContent || '').toLowerCase();
-        cat.style.display = (!query || catTitle.includes(query)) ? '' : 'none';
+        cat.style.display = (!query || searchText.includes(query)) ? '' : 'none';
         return;
       }
       const anyVisible = links.some(l => l.style.display !== 'none');
-      const catTitle = (cat.querySelector('.nav-cat-label')?.textContent || '').toLowerCase();
-      if (!anyVisible && (!query || !catTitle.includes(query))) {
+      if (!anyVisible && (!query || !searchText.includes(query))) {
         cat.style.display = 'none';
       } else {
         cat.style.display = '';
         if (query) {
           cat.classList.add('open');
-          if (!anyVisible && catTitle.includes(query)) {
+          if (!anyVisible && searchText.includes(query)) {
             links.forEach(l => { l.style.display = ''; });
           }
         }
