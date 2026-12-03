@@ -942,33 +942,16 @@ ul, ol {
   width: 100%;
   max-width: 100%;
   min-width: 280px;
-  height: 90px;
   min-height: 90px;
-  max-height: 90px;
   background: transparent;
   border: none;
   overflow: hidden;
-  contain: layout style;
-}
-
-.top-ad-row {
-  width: 100%;
-  height: 90px;
-  min-height: 90px;
-  max-height: 90px;
-  margin-bottom: var(--space-5);
-  background: transparent;
-  overflow: hidden;
-  contain: layout style;
 }
 
 .tool-header-ad ins,
-.top-ad-row ins,
 .bottom-ad-row ins {
   display: block !important;
   width: 100%;
-  height: 90px !important;
-  max-height: 90px !important;
   max-width: 100% !important;
   overflow: hidden;
 }
@@ -2213,12 +2196,10 @@ textarea {
   color: #ffffff;
 }
 
-/* — Row 3 Ad Banner (Freely Rendered — Reserved Height for Zero CLS) — */
+/* — Row 3 Ad Banner (Freely Rendered — Min Height Reserved for Smooth Load) — */
 .bottom-ad-row {
   width: 100%;
-  height: 90px;
   min-height: 90px;
-  max-height: 90px;
   margin: var(--space-8) 0;
   background: transparent;
   border: none;
@@ -2226,7 +2207,6 @@ textarea {
   padding: 0;
   text-align: center;
   overflow: hidden;
-  contain: layout style;
 }
 
 .ad-slot {
@@ -2841,7 +2821,6 @@ textarea {
 
   .tool-header-ad {
     min-width: 0;
-    height: 90px;
     min-height: 90px;
   }
 
@@ -3900,13 +3879,20 @@ textarea {
 }
 
 .dir-card-hero {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 468px);
+  gap: var(--space-8);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
   padding-bottom: var(--space-6);
   margin-bottom: var(--space-6);
   border-bottom: 1px solid var(--card-border);
+}
+
+.dir-card-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
 }
 
 .dir-card-hero-brand {
@@ -3914,7 +3900,11 @@ textarea {
   align-items: flex-start;
   gap: var(--space-4);
   min-width: 0;
-  flex: 1;
+}
+
+.dir-card-hero-ad {
+  width: 100%;
+  min-width: 0;
 }
 
 .dir-favicon-xl {
@@ -4149,8 +4139,8 @@ textarea {
 
 @media (max-width: 960px) {
   .dir-card-hero {
-    flex-direction: column;
-    align-items: stretch;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
   }
   .dir-hero-visit-btn {
     width: 100%;
