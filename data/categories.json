@@ -10,13 +10,13 @@
     "subcategories": [
       {
         "id": "color-palettes",
-        "name": "Color Palettes",
-        "description": "Pick color palettes, check contrast, and build brand color schemes."
+        "name": "Color Palettes & Inspiration",
+        "description": "Generate color palettes, discover curated color schemes, and test brand combinations."
       },
       {
         "id": "color-identification",
-        "name": "Color Name Finder",
-        "description": "Find the exact name and code details for any HEX, RGB, or CMYK color."
+        "name": "Color Pickers & Utilities",
+        "description": "Find color names, check contrast ratios, build gradients, and convert HEX/RGB/CMYK codes."
       }
     ]
   },
@@ -31,13 +31,13 @@
     "subcategories": [
       {
         "id": "youtube-creator-tools",
-        "name": "YouTube Thumbnails",
-        "description": "Download HD YouTube video thumbnails in one click."
+        "name": "Creator & Social Assets",
+        "description": "Download thumbnails, social previews, and media assets for videos and content."
       },
       {
         "id": "seo-analytics",
-        "name": "SEO & Tracking Links",
-        "description": "Create UTM campaign links and website SEO meta tags."
+        "name": "SEO & Analytics",
+        "description": "Generate UTM tracking links, SEO meta tags, and campaign helpers."
       }
     ]
   },
@@ -131,33 +131,18 @@
     "subcategories": [
       {
         "id": "font-foundries",
-        "name": "Free Font Downloads",
-        "description": "Download clean, free fonts you can use safely in client and commercial designs."
-      },
-      {
-        "id": "commercial-foundries",
-        "name": "Pro & Trial Fonts",
-        "description": "Studio-grade branding and editorial fonts with free test downloads."
+        "name": "Font Libraries & Foundries",
+        "description": "Free font libraries, open-source collections, and commercial type foundries for branding and UI."
       },
       {
         "id": "font-pairing-discovery",
-        "name": "Font Pairing & Ideas",
-        "description": "Find heading and body fonts that look great together on websites and posters."
+        "name": "Font Pairing & Finders",
+        "description": "Font pairing inspiration, real website lookbooks, and tools to identify fonts from images or sites."
       },
       {
-        "id": "font-identifiers",
-        "name": "Find Font from Image / Site",
-        "description": "Upload a screenshot or hover any live webpage to see what font is used."
-      },
-      {
-        "id": "type-scales-css",
-        "name": "Font Size Calculators",
-        "description": "Calculate balanced heading and body font sizes for responsive websites."
-      },
-      {
-        "id": "variable-font-tools",
-        "name": "Font Feature Checkers",
-        "description": "Test variable font weight/width sliders and preview hidden OpenType styles."
+        "id": "typography-utilities",
+        "name": "Font Generators & Testers",
+        "description": "Type scale calculators, fluid CSS helpers, variable font playgrounds, and font file inspectors."
       }
     ]
   }
