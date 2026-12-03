@@ -55,8 +55,8 @@ foreach (($dirItem['related_builtin'] ?? []) as $rSlug) {
 ?>
 <main class="main-content dir-detail-main" style="grid-area: main;">
 
-  <!-- Unified Tool Overview & Action Card (Homepage-style Hero + Ad on Right) -->
-  <section class="tool-area dir-overview-card" aria-label="<?= htmlspecialchars($toolName) ?> Overview">
+  <!-- Hero Action Card (Separate Top Card with Right Ad) -->
+  <section class="tool-area dir-hero-card" aria-label="<?= htmlspecialchars($toolName) ?>">
     <div class="dir-card-hero">
       <div class="dir-card-hero-left">
         <div class="dir-card-hero-brand">
@@ -96,7 +96,10 @@ foreach (($dirItem['related_builtin'] ?? []) as $rSlug) {
         <?php include __DIR__ . '/../../common/tool-header-ad.php'; ?>
       </div>
     </div>
+  </section>
 
+  <!-- Separate Details, Pricing & Highlights Card -->
+  <section class="tool-area dir-overview-card" aria-label="<?= htmlspecialchars($toolName) ?> Details">
     <div class="dir-meta-list">
       <div class="dir-meta-item">
         <span class="dir-meta-label">Pricing Model</span>
