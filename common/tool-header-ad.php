@@ -3,7 +3,7 @@
        style="display:block;width:100%;"
        data-ad-client="ca-pub-5727264568055843"
        data-ad-slot="8900292214"
-       data-ad-format="horizontal"
+       data-ad-format="auto"
        data-full-width-responsive="true"></ins>
   <script>
        (adsbygoogle = window.adsbygoogle || []).push({});

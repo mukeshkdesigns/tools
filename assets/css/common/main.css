@@ -938,21 +938,44 @@ ul, ol {
 }
 
 .tool-header-ad {
+  display: block;
   width: 100%;
   max-width: 100%;
-  min-height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  min-width: 280px;
+  min-height: 0;
   background: transparent;
   border: none;
   overflow: hidden;
 }
 
+.top-ad-row {
+  width: 100%;
+  margin-bottom: var(--space-5);
+  background: transparent;
+  overflow: hidden;
+}
+
 .tool-header-ad ins,
+.top-ad-row ins,
 .bottom-ad-row ins {
+  display: block !important;
+  width: 100%;
   max-width: 100% !important;
   overflow: hidden;
+}
+
+/* Collapse empty/unfilled AdSense slots cleanly so no blank white gaps appear */
+ins.adsbygoogle[data-ad-status="unfilled"],
+.google-auto-placed:has(ins[data-ad-status="unfilled"]),
+.dir-detail-main > .google-auto-placed,
+.top-ad-row:has(ins[data-ad-status="unfilled"]),
+.bottom-ad-row:has(ins[data-ad-status="unfilled"]),
+.tool-header-ad:has(ins[data-ad-status="unfilled"]) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 

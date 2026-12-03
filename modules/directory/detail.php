@@ -55,6 +55,11 @@ foreach (($dirItem['related_builtin'] ?? []) as $rSlug) {
 ?>
 <main class="main-content dir-detail-main" style="grid-area: main;">
 
+  <!-- Top Responsive Ad Banner -->
+  <div class="top-ad-row">
+    <?php include __DIR__ . '/../../common/tool-header-ad.php'; ?>
+  </div>
+
   <!-- Unified Tool Overview & Action Card -->
   <section class="tool-area dir-overview-card" aria-label="<?= htmlspecialchars($toolName) ?> Overview">
     <div class="dir-card-hero">
