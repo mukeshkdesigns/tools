@@ -5,8 +5,6 @@ require_once __DIR__ . '/common/tool-cards.php';
 $pageTitle = 'Free Online Tools for Designers & Marketers | Mukesh K Designs Tools';
 $isHome = true;
 include 'common/header.php';
-
-$recentTools = getRecentlyAdded($tools, 5);
 ?>
 <main class="main-content" style="grid-area: main;">
       <section class="hero-section">
@@ -18,39 +16,8 @@ $recentTools = getRecentlyAdded($tools, 5);
         <?php include __DIR__ . '/common/tool-header-ad.php'; ?>
       </section>
 
-      <!-- Discovery Section -->
-      <section style="margin-bottom: var(--space-10);">
-        <div class="discovery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-6);">
-          <!-- Recently Added Widget -->
-          <div class="widget" style="margin-bottom: 0;">
-            <h3 class="widget-title">Recently Added</h3>
-            <?php foreach ($recentTools as $rt): ?>
-              <?php $rtUrl = strpos($rt['url'], '/') === 0 ? $rt['url'] : '/tools/' . ltrim($rt['url'], '/'); ?>
-              <a href="<?= htmlspecialchars($rtUrl) ?>" class="widget-tool-item">
-                <?= htmlspecialchars($rt['name']) ?>
-              </a>
-            <?php endforeach; ?>
-            <?php if (empty($recentTools)): ?>
-              <span style="font-size: var(--text-sm); color: var(--subtext);">No tools added yet.</span>
-            <?php endif; ?>
-          </div>
-
-          <!-- Categories Widget -->
-          <div class="widget" style="margin-bottom: 0;">
-            <h3 class="widget-title">Categories</h3>
-            <?php foreach ($categories as $_widgetCatSlug => $_widgetCat): ?>
-              <?php $_widgetCount = countAllLiveInCategory($_widgetCatSlug, $tools, $directoryTools); ?>
-              <?php if ($_widgetCount === 0) continue; ?>
-              <a href="/tools/<?= htmlspecialchars($_widgetCatSlug) ?>" class="widget-tool-item">
-                <?= htmlspecialchars($_widgetCat['name']) ?> <span class="category-count"><?= $_widgetCount ?></span>
-              </a>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      </section>
-
       <!-- Transparent Freely Rendered Ad Slot -->
-      <div class="bottom-ad-row" style="margin-bottom: var(--space-10);">
+      <div class="bottom-ad-row" style="margin-bottom: var(--space-6);">
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="ca-pub-5727264568055843"
