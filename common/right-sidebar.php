@@ -24,58 +24,94 @@ $bottomRowRendered = true;
     </div>
     <div class="related-tools-grid">
       <?php
-        global $tools, $toolData;
-        $rsToolsArray = $tools ?? [];
-        $relatedTools = [];
+        global $tools, $directoryTools, $toolData, $categorySlug;
+        $rsBuiltin = $tools ?? [];
+        $rsDir = $directoryTools ?? [];
+        $currentId = $toolData['id'] ?? '';
+        $currentCat = $toolData['category'] ?? ($categorySlug ?? '');
+        $isCategoryPage = empty($toolData) && !empty($categorySlug);
 
-        if (isset($toolData) && isset($toolData['category'])) {
-            $currentCat = $toolData['category'];
-            $currentId = $toolData['id'];
-            $catTools = array_values(array_filter(
-                $rsToolsArray,
-                fn($t) => $t['category'] === $currentCat && $t['id'] !== $currentId && $t['status'] === 'live'
-            ));
-            if (!empty($catTools)) {
-                shuffle($catTools);
-                $relatedTools = array_slice($catTools, 0, 3);
+        // Build normalized pool of built-in tools and curated listings
+        $pool = [];
+        foreach ($rsBuiltin as $t) {
+            if (($t['status'] ?? '') !== 'live') continue;
+            $tHref = strpos($t['url'], 'http') === 0 || strpos($t['url'], '/') === 0
+                ? $t['url']
+                : '/tools/' . ltrim($t['url'], '/');
+            $pool[] = [
+                'id' => $t['id'],
+                'name' => $t['name'],
+                'description' => $t['description'] ?? '',
+                'category' => $t['category'] ?? '',
+                'url' => $tHref,
+                'kind' => 'builtin',
+                'badge' => 'Free Tool',
+                'badge_class' => 'dir-badge-builtin',
+                'cta' => 'Open Tool',
+                'favicon' => '',
+                'initial' => strtoupper(substr($t['name'], 0, 1)),
+            ];
+        }
+        foreach ($rsDir as $d) {
+            if (($d['status'] ?? '') !== 'live') continue;
+            $pricing = strtolower($d['pricing'] ?? 'free');
+            $domain = function_exists('getDomainFromUrl') ? getDomainFromUrl($d['website_url'] ?? '') : '';
+            $pool[] = [
+                'id' => $d['id'],
+                'name' => $d['name'],
+                'description' => $d['tagline'] ?? '',
+                'category' => $d['category'] ?? '',
+                'url' => '/tools/' . $d['id'],
+                'kind' => 'directory',
+                'badge' => function_exists('formatPricingLabel') ? formatPricingLabel($pricing) : ucfirst($pricing),
+                'badge_class' => 'dir-pricing-' . $pricing,
+                'cta' => 'Read Guide',
+                'favicon' => $domain ? 'https://www.google.com/s2/favicons?domain=' . urlencode($domain) . '&sz=64' : '',
+                'initial' => strtoupper(substr($d['name'], 0, 1)),
+            ];
+        }
+
+        $relatedItems = [];
+        if ($isCategoryPage) {
+            // On category pages, showcase tools from OTHER categories so it doesn't repeat items right above
+            $others = array_values(array_filter($pool, fn($i) => $i['category'] !== $currentCat));
+            shuffle($others);
+            $relatedItems = array_slice($others, 0, 3);
+        } else {
+            // On tool pages, prioritize items from the same category first, excluding self
+            $sameCat = array_values(array_filter($pool, fn($i) => $i['category'] === $currentCat && $i['id'] !== $currentId));
+            if (!empty($sameCat)) {
+                shuffle($sameCat);
+                $relatedItems = array_slice($sameCat, 0, 3);
+            }
+            if (count($relatedItems) < 3) {
+                $pickedIds = array_column($relatedItems, 'id');
+                $pickedIds[] = $currentId;
+                $remaining = array_values(array_filter($pool, fn($i) => !in_array($i['id'], $pickedIds, true)));
+                shuffle($remaining);
+                $relatedItems = array_merge($relatedItems, array_slice($remaining, 0, 3 - count($relatedItems)));
             }
         }
 
-        if (count($relatedTools) < 3) {
-            $liveTools = array_values(array_filter($rsToolsArray, function($t) use ($relatedTools, $toolData) {
-                if ($t['status'] !== 'live') return false;
-                if (isset($toolData) && $t['id'] === $toolData['id']) return false;
-                foreach ($relatedTools as $rt) {
-                    if ($rt['id'] === $t['id']) return false;
-                }
-                return true;
-            }));
-            shuffle($liveTools);
-            $needed = 3 - count($relatedTools);
-            $relatedTools = array_merge($relatedTools, array_slice($liveTools, 0, $needed));
-        }
-
-        foreach ($relatedTools as $rTool):
-            $rName = htmlspecialchars($rTool['name']);
-            $rDesc = htmlspecialchars($rTool['description'] ?? '');
-            $rUrl = $rTool['url'];
-            if (strpos($rUrl, 'http') !== 0) {
-                $rUrl = '/tools/' . ltrim($rUrl, '/');
-            }
-            $rUrl = htmlspecialchars($rUrl);
+        foreach ($relatedItems as $rItem):
       ?>
-      <a href="<?= $rUrl ?>" class="related-tool-card">
+      <a href="<?= htmlspecialchars($rItem['url']) ?>" class="related-tool-card">
         <div class="related-tool-top">
-          <div class="related-tool-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          <div class="related-tool-icon" data-initial="<?= htmlspecialchars($rItem['initial']) ?>">
+            <?php if ($rItem['kind'] === 'directory' && $rItem['favicon'] !== ''): ?>
+              <img src="<?= htmlspecialchars($rItem['favicon']) ?>" alt="" width="20" height="20" loading="lazy" onerror="this.remove();">
+              <span class="dir-favicon-fallback"><?= htmlspecialchars($rItem['initial']) ?></span>
+            <?php else: ?>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+            <?php endif; ?>
           </div>
-          <span class="mkd-badge">Free Tool</span>
+          <span class="mkd-badge <?= htmlspecialchars($rItem['badge_class']) ?>"><?= htmlspecialchars($rItem['badge']) ?></span>
         </div>
-        <h3><?= $rName ?></h3>
-        <?php if ($rDesc): ?>
-          <p><?= $rDesc ?></p>
+        <h3><?= htmlspecialchars($rItem['name']) ?></h3>
+        <?php if (!empty($rItem['description'])): ?>
+          <p><?= htmlspecialchars($rItem['description']) ?></p>
         <?php endif; ?>
-        <span class="related-tool-link">Open Tool <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+        <span class="related-tool-link"><?= htmlspecialchars($rItem['cta']) ?> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
       </a>
       <?php endforeach; ?>
     </div>

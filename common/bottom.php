@@ -5,10 +5,14 @@
           <h3 class="footer-heading">Tools Category</h3>
           <ul class="footer-list">
             <?php 
-            global $categories, $tools;
+            global $categories, $tools, $directoryTools;
             if (isset($categories) && isset($tools)) {
+                $rsDirList = $directoryTools ?? [];
                 foreach ($categories as $catSlug => $cat) {
-                    if (countLiveTools($catSlug, $tools) > 0) {
+                    $hasLive = function_exists('countAllLiveInCategory')
+                        ? countAllLiveInCategory($catSlug, $tools, $rsDirList) > 0
+                        : countLiveTools($catSlug, $tools) > 0;
+                    if ($hasLive) {
                         echo '<li><a href="/tools/' . htmlspecialchars($catSlug) . '">' . htmlspecialchars($cat['name']) . '</a></li>';
                     }
                 }
