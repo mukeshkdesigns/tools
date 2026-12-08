@@ -2689,11 +2689,54 @@ textarea {
   word-wrap: break-word;
 }
 
+.tool-trust-line {
+  margin: var(--space-3) 0 0;
+  font-size: 0.8125rem;
+  color: var(--subtext);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.seo-content a {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
 .seo-content table {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  max-width: 75ch;
+  border-collapse: collapse;
+  margin: var(--space-4) 0 var(--space-5);
+  font-size: 0.94rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: table;
+}
+
+.seo-content th,
+.seo-content td {
+  padding: 0.72rem 0.95rem;
+  text-align: left;
+  border-bottom: 1px solid var(--card-border);
+  vertical-align: top;
+}
+
+.seo-content th {
+  font-weight: 600;
+  color: var(--text-color);
+  background: var(--card-surface);
+}
+
+.seo-content td {
+  color: var(--subtext);
+}
+
+.seo-content tr:last-child td {
+  border-bottom: none;
 }
 
 .seo-content h2 {

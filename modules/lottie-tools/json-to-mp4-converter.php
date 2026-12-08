@@ -6,7 +6,10 @@ $content = getToolContent($toolSlug);
 $toolData = array_filter($tools, fn($t) => $t['id'] === $toolSlug);
 $toolData = !empty($toolData) ? array_values($toolData)[0] : null;
 
-$pageTitle = ($content['meta']['title'] ?? '') ?: 'Lottie JSON to MP4 Converter | Mukesh K Designs Tools';
+$pageTitle = ($content['meta']['title'] ?? '') ?: 'Lottie to MP4 Converter – Free, No Upload, No Watermark';
+$metaDescription = ($content['meta']['description'] ?? '') ?: '';
+$ogTitle = ($content['meta']['ogTitle'] ?? '') ?: '';
+$ogDescription = ($content['meta']['ogDescription'] ?? '') ?: '';
 $isTool = true; 
 $toolName = $toolData['name'] ?? 'Lottie JSON to MP4 Converter';
 $moduleCss = 'json-to-mp4-converter';
@@ -44,7 +47,7 @@ include 'common/header.php';
       </div>
 
       <!-- File Upload -->
-      <?php renderLottieUploadDropzone('Drop your .json animation here or browse to export crisp MP4 video.'); ?>
+      <?php renderLottieUploadDropzone('Drop your Lottie .json file here, or browse to export crisp MP4 video.'); ?>
 
       <!-- Uploaded File Info Card -->
       <?php renderLottieFileInfoCard(); ?>
@@ -136,6 +139,7 @@ include 'common/header.php';
 
   </div>
 </div>
+<p class="tool-trust-line">Runs 100% in your browser · No signup · No watermark · Updated December 2026 · By Mukesh K Designs</p>
 
 <!-- Hidden div for Lottie canvas renderer -->
 <div id="lottie-render-container" style="position: fixed; left: 0; top: 0; opacity: 0; pointer-events: none; z-index: -9999; overflow: hidden;"></div>

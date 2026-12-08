@@ -26,10 +26,15 @@ $breadcrumbs = $breadcrumbs ?? [];
   <?php
   $_metaDesc = !empty($metaDescription)
     ? $metaDescription
-    : 'Free online tools for graphic designers, video editors, and marketers. Color tools, image converters, CSS generators, and more — all in your browser.';
+    : ($content['meta']['description'] ?? 'Free online tools for graphic designers, video editors, and marketers. Color tools, image converters, CSS generators, and more — all in your browser.');
+  $_ogTitle = !empty($ogTitle)
+    ? $ogTitle
+    : ($content['meta']['ogTitle'] ?? $pageTitle);
+  $_ogDesc = !empty($ogDescription)
+    ? $ogDescription
+    : ($content['meta']['ogDescription'] ?? $_metaDesc);
   ?>
   <meta name="description" content="<?= htmlspecialchars($_metaDesc) ?>">
-  <meta name="keywords" content="online tools, design tools, color tools, image tools, marketing tools, free tools, graphic design">
   <meta name="author" content="Mukesh K Designs">
 <?php
 $currentPath = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
@@ -44,11 +49,14 @@ if ($currentPath === '' || $currentPath === '/tools') {
   <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>">
   <link rel="icon" type="image/webp" href="/tools/assets/logos/favicon.webp">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>">
-  <meta property="og:description" content="Free online tools for graphic designers, video editors, and marketers. All tools run in your browser — no signup required.">
+  <!-- Open Graph & Twitter -->
+  <meta property="og:title" content="<?= htmlspecialchars($_ogTitle) ?>">
+  <meta property="og:description" content="<?= htmlspecialchars($_ogDesc) ?>">
   <meta property="og:type" content="website">
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= htmlspecialchars($_ogTitle) ?>">
+  <meta name="twitter:description" content="<?= htmlspecialchars($_ogDesc) ?>">
 
   <!-- Schema.org - WebSite -->
   <script type="application/ld+json">
@@ -80,7 +88,7 @@ if ($currentPath === '' || $currentPath === '/tools') {
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": <?= json_encode($toolData['description'] ?? 'Free online tool by Mukesh K Designs Tools.') ?>,
+    "description": <?= json_encode(!empty($content['meta']['description']) ? $content['meta']['description'] : ($toolData['description'] ?? 'Free online tool by Mukesh K Designs Tools.')) ?>,
     "url": <?= json_encode('https://mukeshkdesigns.com/tools/' . ($toolData['id'] ?? '')) ?>,
     "aggregateRating": {
       "@type": "AggregateRating",

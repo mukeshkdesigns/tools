@@ -11,7 +11,14 @@
       <?php endif; ?>
       <?php if (!empty($section['paragraphs']) && is_array($section['paragraphs'])): ?>
         <?php foreach ($section['paragraphs'] as $para): ?>
-          <p><?= $para ?></p>
+          <?php
+            $trimmedPara = ltrim((string)$para);
+            if (preg_match('/^<(?:ul|ol|table|div|blockquote)\b/i', $trimmedPara)) {
+              echo $para . "\n";
+            } else {
+              echo '<p>' . $para . '</p>' . "\n";
+            }
+          ?>
         <?php endforeach; ?>
       <?php endif; ?>
     <?php endforeach; ?>

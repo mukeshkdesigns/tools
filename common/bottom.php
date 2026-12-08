@@ -25,7 +25,7 @@
           <ul class="footer-list">
             <li><a href="https://mukeshkdesigns.com">Main Website</a></li>
             <li><a href="https://mukeshkdesigns.com/blogs/">Read Blog</a></li>
-            <li><a href="#">Support / Help</a></li>
+            <li><a href="/tools/contact-us">Support / Help</a></li>
             <li><a href="/tools/sitemap.xml">Sitemap</a></li>
           </ul>
         </div>
