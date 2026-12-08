@@ -4,6 +4,28 @@
  * Keeps upload dropzone, preview card, empty canvas, and download controls uniform across all Lottie modules.
  */
 
+function renderLottieToolSwitcher(string $activeSlug): void {
+    $items = [
+        'json-to-mp4-converter'     => 'Lottie to MP4',
+        'lottie-to-webm-converter'  => 'Lottie to WebM',
+        'json-to-gif-converter'     => 'Lottie to GIF',
+        'lottie-to-apng-converter'  => 'Lottie to APNG',
+        'lottie-json-optimizer'     => 'Lottie JSON Optimizer',
+        'lottie-json-inspector'     => 'Lottie JSON Inspector',
+        'jitter-watermark-remover'  => 'Jitter Watermark Remover',
+    ];
+?>
+    <div class="lottie-tool-switcher">
+      <label for="lottie-tool-switcher-select" class="lottie-switcher-label">Switch tool</label>
+      <select id="lottie-tool-switcher-select" class="lottie-switcher-select" data-tool-switcher aria-label="Switch Lottie tool">
+        <?php foreach ($items as $slug => $label): ?>
+          <option value="/tools/<?= htmlspecialchars($slug) ?>"<?= $slug === $activeSlug ? ' selected' : '' ?>><?= htmlspecialchars($label) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </div>
+<?php
+}
+
 function renderLottieUploadDropzone(string $subtitle, string $wrapperId = 'upload-section'): void {
 ?>
       <div id="<?= htmlspecialchars($wrapperId) ?>" class="jitter-upload-wrap">

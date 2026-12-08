@@ -21,6 +21,7 @@ include 'common/header.php';
   <div class="tool-header-text">
     <h1><?= htmlspecialchars($toolName) ?></h1>
     <p class="tool-tagline"><?= htmlspecialchars($content['page']['tagline'] ?? $toolData['description'] ?? 'Convert Lottie JSON animations into transparent WebM videos directly in your browser.') ?></p>
+    <?php renderLottieToolSwitcher($toolSlug); ?>
   </div>
   <?php include __DIR__ . '/../../common/tool-header-ad.php'; ?>
 </div>

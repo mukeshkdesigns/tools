@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFAQ();
   initCopyButtons();
   initCustomSelects();
+  initToolSwitchers();
   setActiveNav();
   initDirectoryFilters();
 });
@@ -534,6 +535,20 @@ function initCustomSelects(root = document) {
 }
 
 window.initCustomSelects = initCustomSelects;
+
+/* ---- Related Tool Switcher Dropdowns ---- */
+function initToolSwitchers() {
+  document.querySelectorAll('select[data-tool-switcher]').forEach(select => {
+    select.addEventListener('change', () => {
+      const targetUrl = select.value;
+      if (!targetUrl) return;
+      const currentPath = window.location.pathname.replace(/\/+$/, '');
+      if (targetUrl.replace(/\/+$/, '') !== currentPath) {
+        window.location.href = targetUrl;
+      }
+    });
+  });
+}
 
 /* ---- Reusable Inline Progress Button Controller ---- */
 function createButtonProgress(button, options = {}) {
