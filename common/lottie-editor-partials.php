@@ -12,6 +12,7 @@ function renderLottieToolSwitcher(string $activeSlug): void {
         'lottie-to-apng-converter'  => 'Lottie to APNG',
         'lottie-json-optimizer'     => 'Lottie JSON Optimizer',
         'lottie-json-inspector'     => 'Lottie JSON Inspector',
+        'lottie-background-remover' => 'Lottie Background Remover',
         'jitter-watermark-remover'  => 'Jitter Watermark Remover',
     ];
 ?>

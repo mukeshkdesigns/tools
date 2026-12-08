@@ -138,5 +138,15 @@
     "url": "lottie-json-inspector",
     "status": "live",
     "added_date": "2026-12-02"
+  },
+  {
+    "id": "lottie-background-remover",
+    "name": "Lottie Background Remover",
+    "description": "Remove solid background layers, backdrop shapes, and background fill colors from Lottie JSON animations cleanly in your browser.",
+    "category": "lottie-tools",
+    "subcategory": "lottie-optimization-inspection",
+    "url": "lottie-background-remover",
+    "status": "live",
+    "added_date": "2026-12-09"
   }
 ]
