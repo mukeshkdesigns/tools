@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const showAllBtn        = document.getElementById('bg-show-all-btn');
     const summaryEl         = document.getElementById('bg-detection-summary');
     const candidatesListEl  = document.getElementById('bg-candidates-list');
+    const backdropBtns      = document.querySelectorAll('.bg-rem-backdrop-btn');
     const actionErrorEl     = document.getElementById('bg-action-error');
     const removeBgBtn       = document.getElementById('remove-bg-btn');
 
@@ -37,9 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
         5: 'Text'
     };
 
-    const EYE_OPEN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-    const EYE_OFF_SVG  = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
-
     let currentData = null;
     let currentFilename = 'animation.json';
     let sourceBlobUrl = null;
@@ -47,8 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let cleanedJsonStr = null;
     let candidates = [];
     let selectedKeys = new Set();
-    let peekHiddenKeys = new Set();
     let showAllLayers = false;
+    let checkerTheme = 'light';
 
     const actionBtn = utils.createSingleActionButton(removeBgBtn, {
         errorEl: actionErrorEl,
@@ -66,6 +64,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const maxC = Math.max(arr[0], arr[1], arr[2]);
         const mult = maxC <= 1.05 ? 255 : 1;
         return '#' + toHexComponent(arr[0] * mult) + toHexComponent(arr[1] * mult) + toHexComponent(arr[2] * mult);
+    }
+
+    function isDarkHex(hex) {
+        if (!hex || typeof hex !== 'string') return false;
+        const clean = hex.replace('#', '').trim();
+        if (clean.length !== 6) return false;
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) return false;
+        return (0.299 * r + 0.587 * g + 0.114 * b) < 130;
     }
 
     function getStaticOrFirstPair(val) {
@@ -276,7 +285,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Sort likely backgrounds & larger shapes to the top for instant visibility
         list.sort((a, b) => (Number(b.isLikelyBg) - Number(a.isLikelyBg)) || (Number(b.coversCanvas) - Number(a.coversCanvas)));
         return list;
     }
@@ -329,20 +337,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('resize', updateAspectBoxes);
 
-    function loadSourceWithPeek() {
+    function applyCheckerTheme() {
+        const isDark = checkerTheme === 'dark';
+        [sourceAspectBox, cleanedAspectBox].forEach((el) => {
+            if (el) el.classList.toggle('is-dark-checker', isDark);
+        });
+        backdropBtns.forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.checker === checkerTheme);
+        });
+    }
+
+    function renderLiveSourcePreview() {
         if (!currentData || !lottiePreview) return;
-        const dataToShow = peekHiddenKeys.size > 0 ? stripKeysFromData(currentData, peekHiddenKeys) : currentData;
-        const blob = new Blob([JSON.stringify(dataToShow)], { type: 'application/json' });
+        const hasChecked = selectedKeys.size > 0;
+        const dataToShow = hasChecked ? stripKeysFromData(currentData, selectedKeys) : currentData;
+        const jsonStr = JSON.stringify(dataToShow);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
         if (sourceBlobUrl) URL.revokeObjectURL(sourceBlobUrl);
         sourceBlobUrl = URL.createObjectURL(blob);
         lottiePreview.load(sourceBlobUrl);
+
+        if (detailFilesize) detailFilesize.textContent = utils.formatBytes(blob.size);
         if (previewStatusBadge) {
-            previewStatusBadge.textContent = peekHiddenKeys.size > 0 ? 'Previewing Hidden Layer' : 'Source Lottie';
-            previewStatusBadge.style.color = '';
+            previewStatusBadge.textContent = hasChecked ? 'Transparent Preview' : 'Original Lottie';
+            previewStatusBadge.style.color = hasChecked ? 'var(--success)' : '';
+            previewStatusBadge.style.display = 'inline-flex';
         }
     }
 
-    function resetToSourcePreview() {
+    function resetToLivePreview() {
         if (cleanedBlobUrl) {
             URL.revokeObjectURL(cleanedBlobUrl);
             cleanedBlobUrl = null;
@@ -351,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (successResults) successResults.style.display = 'none';
         utils.setRightPreviewMode({ mode: currentData ? 'source' : 'empty', playerEl: lottiePreview });
         if (currentData) {
-            loadSourceWithPeek();
+            renderLiveSourcePreview();
             utils.syncSourceStagePreview({
                 beforePreviewFrame,
                 sourceAspectBox,
@@ -360,10 +383,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 bgColor: 'transparent',
                 speed: 1
             });
+            applyCheckerTheme();
             requestAnimationFrame(updateAspectBoxes);
-        }
-        if (previewStatusBadge && currentData) {
-            previewStatusBadge.style.display = 'inline-flex';
         }
         if (actionErrorEl) actionErrorEl.style.display = 'none';
         actionBtn.setConvertMode('Remove Background');
@@ -383,35 +404,33 @@ document.addEventListener('DOMContentLoaded', () => {
         if (summaryEl) {
             const likelyCount = candidates.filter((c) => c.isLikelyBg).length;
             if (likelyCount > 0) {
-                summaryEl.textContent = `${likelyCount} background element${likelyCount > 1 ? 's' : ''} detected (${selectedCount} selected). Use the eye icon to test-hide any layer.`;
+                summaryEl.textContent = selectedCount > 0
+                    ? `${selectedCount} checked layer${selectedCount > 1 ? 's' : ''} hidden live in preview. Click Remove Background to save.`
+                    : `${likelyCount} background layer${likelyCount > 1 ? 's' : ''} found. Check to hide & remove cleanly.`;
             } else {
-                summaryEl.textContent = 'This animation already looks transparent. Click "Show visual layers" and use the eye icon to inspect or remove any specific layer.';
+                summaryEl.textContent = 'Already transparent. Check any layer below to hide and remove it live.';
             }
         }
 
         if (visible.length === 0) {
-            candidatesListEl.innerHTML = '<div class="bg-rem-empty">No solid full-canvas background detected (checkerboard areas are already transparent). Click <strong>Show visual layers</strong> above to inspect every shape/solid/text layer.</div>';
+            candidatesListEl.innerHTML = '<div class="bg-rem-empty">No solid full-canvas background detected (checkerboard areas are already transparent). Click <strong>Show visual layers</strong> above to inspect every layer.</div>';
             return;
         }
 
         candidatesListEl.innerHTML = visible.map((item) => {
             const checked = selectedKeys.has(item.key);
-            const isPeeking = peekHiddenKeys.has(item.key);
             const swatchStyle = item.color
                 ? `background: ${escapeHtml(item.color)};`
                 : 'background: linear-gradient(135deg, #e5e7eb 25%, #9ca3af 100%);';
             return `
-                <div class="bg-rem-item${checked ? ' is-selected' : ''}">
-                    <label style="display: flex; align-items: center; gap: 0.6rem; flex: 1; min-width: 0; cursor: pointer;">
-                        <input type="checkbox" class="bg-rem-checkbox" data-bg-key="${escapeHtml(item.key)}"${checked ? ' checked' : ''}>
-                        <span class="bg-rem-swatch" style="${swatchStyle}" aria-hidden="true"></span>
-                        <span class="bg-rem-meta">
-                            <span class="bg-rem-name">${escapeHtml(item.label)}</span>
-                            <span class="bg-rem-sub">${escapeHtml(item.sub)}</span>
-                        </span>
-                    </label>
-                    <button type="button" class="bg-rem-peek-btn${isPeeking ? ' is-peeking' : ''}" data-peek-key="${escapeHtml(item.key)}" title="${isPeeking ? 'Show layer in preview' : 'Test-hide layer in preview'}" aria-label="Toggle layer preview">${isPeeking ? EYE_OFF_SVG : EYE_OPEN_SVG}</button>
-                </div>
+                <label class="bg-rem-item${checked ? ' is-selected' : ''}">
+                    <input type="checkbox" class="bg-rem-checkbox" data-bg-key="${escapeHtml(item.key)}"${checked ? ' checked' : ''}>
+                    <span class="bg-rem-swatch" style="${swatchStyle}" aria-hidden="true"></span>
+                    <span class="bg-rem-meta">
+                        <span class="bg-rem-name">${escapeHtml(item.label)}</span>
+                        <span class="bg-rem-sub">${escapeHtml(item.sub)}</span>
+                    </span>
+                </label>
             `;
         }).join('');
 
@@ -421,20 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!k) return;
                 if (cb.checked) selectedKeys.add(k);
                 else selectedKeys.delete(k);
-                resetToSourcePreview();
-                renderCandidateList();
-            });
-        });
-
-        candidatesListEl.querySelectorAll('.bg-rem-peek-btn').forEach((btn) => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const k = btn.dataset.peekKey;
-                if (!k) return;
-                if (peekHiddenKeys.has(k)) peekHiddenKeys.delete(k);
-                else peekHiddenKeys.add(k);
-                resetToSourcePreview();
+                resetToLivePreview();
                 renderCandidateList();
             });
         });
@@ -452,12 +458,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         currentData = parsed;
         currentFilename = filename || 'animation.json';
-        peekHiddenKeys = new Set();
 
         candidates = scanBackgroundCandidates(parsed);
         selectedKeys = new Set(candidates.filter((c) => c.isLikelyBg).map((c) => c.key));
-        // If animation has no auto-detected background, default-expand visual layers so user sees real elements right away
         showAllLayers = selectedKeys.size === 0;
+
+        // Auto-pick Dark Checkerboard if any auto-removed background is dark (so white text stays visible!)
+        const hasDarkBgRemoved = candidates.some((c) => selectedKeys.has(c.key) && isDarkHex(c.color));
+        checkerTheme = hasDarkBgRemoved ? 'dark' : 'light';
 
         const jsonStr = rawText || JSON.stringify(parsed);
         const origBlob = new Blob([jsonStr], { type: 'application/json' });
@@ -480,13 +488,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (bgRemovalSection) bgRemovalSection.style.display = 'block';
 
         renderCandidateList();
-        resetToSourcePreview();
+        resetToLivePreview();
     }
 
     function applyBackgroundRemoval() {
         if (!currentData) return;
         if (selectedKeys.size === 0) {
-            actionBtn.error('Select at least one layer to remove (or use the eye icon to locate it first).');
+            actionBtn.error('Select at least one layer to remove.');
             return;
         }
         if (actionErrorEl) actionErrorEl.style.display = 'none';
@@ -501,6 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lottieCleaned) lottieCleaned.load(cleanedBlobUrl);
 
         utils.setRightPreviewMode({ mode: 'output', playerEl: lottiePreview });
+        applyCheckerTheme();
         requestAnimationFrame(updateAspectBoxes);
         if (previewStatusBadge) {
             previewStatusBadge.textContent = 'Background Removed ✓';
@@ -523,6 +532,13 @@ document.addEventListener('DOMContentLoaded', () => {
             renderCandidateList();
         });
     }
+
+    backdropBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            checkerTheme = btn.dataset.checker === 'dark' ? 'dark' : 'light';
+            applyCheckerTheme();
+        });
+    });
 
     utils.readTransferJson((parsed, filename, rawText) => {
         showLoadedState(parsed, filename, rawText);

@@ -1149,6 +1149,16 @@ ul, ol {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
+.source-aspect-box.is-transparent-canvas.is-dark-checker,
+.editor-preview-frame.direct-video-frame .is-transparent-canvas.is-dark-checker {
+  background-color: #161616;
+  background-image:
+    linear-gradient(45deg, #282828 25%, transparent 25%),
+    linear-gradient(-45deg, #282828 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #282828 75%),
+    linear-gradient(-45deg, transparent 75%, #282828 75%);
+}
+
 .editor-empty-state {
   display: flex;
   flex-direction: column;
@@ -1824,28 +1834,46 @@ textarea {
   border-radius: var(--radius-md);
 }
 
-.bg-rem-peek-btn {
+.bg-rem-backdrop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.bg-rem-backdrop-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--subtext);
+}
+
+.bg-rem-backdrop-pills {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.bg-rem-backdrop-btn {
   appearance: none;
-  width: 28px;
-  height: 28px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
   border-radius: var(--radius-sm);
   border: 1px solid var(--card-border);
-  background: var(--card-bg);
+  background: var(--bg-color);
   color: var(--subtext);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
   cursor: pointer;
   transition: var(--transition-fast);
 }
 
-.bg-rem-peek-btn:hover {
+.bg-rem-backdrop-btn:hover {
   color: var(--text-color);
   border-color: var(--text-color);
 }
 
-.bg-rem-peek-btn.is-peeking {
+.bg-rem-backdrop-btn.is-active {
   background: var(--accent);
   color: var(--accent-text);
   border-color: var(--accent);

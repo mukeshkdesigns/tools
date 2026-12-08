@@ -51,11 +51,19 @@ include 'common/header.php';
       <div id="bg-removal-section" style="display: none; width: 100%; margin-top: auto;">
         <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
           <div class="bg-rem-header-row">
-            <label class="editor-section-label" style="margin: 0;">Detected Background Layers</label>
+            <label class="editor-section-label" style="margin: 0;">Layers to Remove</label>
             <button type="button" id="bg-show-all-btn" class="bg-rem-toggle-link">Show visual layers</button>
           </div>
           <p id="bg-detection-summary" class="bg-rem-summary">Scanning animation layers...</p>
-          <div id="bg-candidates-list" class="bg-rem-list" role="group" aria-label="Selectable background layers"></div>
+          <div id="bg-candidates-list" class="bg-rem-list" role="group" aria-label="Select layers to remove"></div>
+
+          <div class="bg-rem-backdrop-row">
+            <span class="bg-rem-backdrop-label">Preview Checkerboard</span>
+            <div class="bg-rem-backdrop-pills" role="group" aria-label="Preview checkerboard theme">
+              <button type="button" class="bg-rem-backdrop-btn is-active" data-checker="light">Light</button>
+              <button type="button" class="bg-rem-backdrop-btn" data-checker="dark">Dark</button>
+            </div>
+          </div>
         </div>
 
         <p id="bg-action-error" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
