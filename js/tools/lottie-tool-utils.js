@@ -395,6 +395,73 @@
     };
   }
 
+  function computeContainLayout(jsonW, jsonH, presetKey, fixedSizes = {}, maxCap = 3840, evenDims = false) {
+    const w = Math.max(2, parseInt(jsonW, 10) || 800);
+    const h = Math.max(2, parseInt(jsonH, 10) || 600);
+    let fw, fh;
+
+    if (fixedSizes && fixedSizes[presetKey]) {
+      fw = fixedSizes[presetKey].fw;
+      fh = fixedSizes[presetKey].fh;
+    } else {
+      const maxDim = Math.max(w, h);
+      const scale = maxDim > maxCap ? (maxCap / maxDim) : 1;
+      const rawW = Math.max(2, Math.round(w * scale));
+      const rawH = Math.max(2, Math.round(h * scale));
+      fw = evenDims ? Math.max(2, rawW % 2 === 0 ? rawW : rawW - 1) : rawW;
+      fh = evenDims ? Math.max(2, rawH % 2 === 0 ? rawH : rawH - 1) : rawH;
+    }
+
+    const fitScale = Math.min(fw / w, fh / h);
+    const drawW = Math.max(2, Math.round(w * fitScale));
+    const drawH = Math.max(2, Math.round(h * fitScale));
+    const offsetX = Math.round((fw - drawW) / 2);
+    const offsetY = Math.round((fh - drawH) / 2);
+
+    return { fw, fh, drawW, drawH, offsetX, offsetY };
+  }
+
+  function updateResolutionOptions(selectEl, jsonW, jsonH, labelMap, fixedSizes, maxCap = 3840, evenDims = false) {
+    if (!selectEl) return;
+    Array.from(selectEl.options).forEach(opt => {
+      const base = (labelMap && labelMap[opt.value]) || opt.value;
+      const { fw, fh } = computeContainLayout(jsonW, jsonH, opt.value, fixedSizes, maxCap, evenDims);
+      opt.textContent = `${base} (${fw}×${fh})`;
+    });
+    if (typeof global.refreshCustomSelect === 'function') {
+      global.refreshCustomSelect(selectEl);
+    }
+  }
+
+  function updateOriginalFpsOption(fpsSelectEl, srcFps) {
+    if (!fpsSelectEl) return;
+    const origOpt = Array.from(fpsSelectEl.options).find(o => o.value === 'original');
+    if (origOpt) {
+      origOpt.textContent = `Original (${srcFps} fps)`;
+      if (typeof global.refreshCustomSelect === 'function') {
+        global.refreshCustomSelect(fpsSelectEl);
+      }
+    }
+  }
+
+  function resolveBgSetting(bgSelect, customPicker) {
+    const val = bgSelect ? bgSelect.value : 'transparent';
+    if (val === 'transparent') return { isTransparent: true, isCustom: false, bgColor: 'transparent' };
+    if (val === 'custom') {
+      const hex = (customPicker && customPicker.value) ? customPicker.value : '#111827';
+      return { isTransparent: false, isCustom: true, bgColor: hex };
+    }
+    return { isTransparent: false, isCustom: false, bgColor: '#ffffff' };
+  }
+
+  function syncCustomBgUI(bgSelect, customWrap, customPicker, customHex) {
+    const isCustom = !!(bgSelect && bgSelect.value === 'custom');
+    if (customWrap) customWrap.style.display = isCustom ? 'flex' : 'none';
+    if (customHex && customPicker) {
+      customHex.textContent = String(customPicker.value || '#111827').toUpperCase();
+    }
+  }
+
   global.MkdLottieUtils = {
     formatBytes,
     loadScript,
@@ -408,6 +475,11 @@
     fitSourceAspectBox,
     setRightPreviewMode,
     triggerFileDownload,
-    createSingleActionButton
+    createSingleActionButton,
+    computeContainLayout,
+    updateResolutionOptions,
+    updateOriginalFpsOption,
+    resolveBgSetting,
+    syncCustomBgUI
   };
 })(window);

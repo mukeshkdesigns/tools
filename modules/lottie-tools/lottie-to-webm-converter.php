@@ -52,17 +52,47 @@ include 'common/header.php';
             <label for="bg-mode-select" class="editor-section-label">Background</label>
             <select id="bg-mode-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
               <option value="transparent" selected>Transparent (Alpha)</option>
-              <option value="solid">Solid White</option>
+              <option value="solid">Original Color</option>
+              <option value="custom">Custom Color</option>
             </select>
           </div>
 
           <div>
-            <label for="webm-quality-select" class="editor-section-label">Video Quality</label>
+            <label for="webm-quality-select" class="editor-section-label">Resolution</label>
             <select id="webm-quality-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="low">Low</option>
-              <option value="balanced" selected>Medium</option>
-              <option value="high">High</option>
-              <option value="ultra">Ultra (2x)</option>
+              <option value="original" selected>Original Size</option>
+              <option value="hd">HD 720p (1280×720)</option>
+              <option value="fhd">Full HD (1920×1080)</option>
+              <option value="portrait">Vertical (1080×1920)</option>
+              <option value="square">Square 1:1 (1080×1080)</option>
+            </select>
+          </div>
+
+          <div id="webm-custom-bg-wrap" class="mp4-custom-bg-wrap" style="display: none;">
+            <label for="webm-custom-bg-picker" class="editor-section-label" style="margin: 0;">Custom Color</label>
+            <div class="mp4-custom-bg-picker-row">
+              <input type="color" id="webm-custom-bg-picker" value="#111827" aria-label="Pick background color">
+              <span id="webm-custom-bg-hex" class="mp4-custom-bg-hex">#111827</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="webm-fps-select" class="editor-section-label">Frame Rate</label>
+            <select id="webm-fps-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="original" selected>Original FPS</option>
+              <option value="24">24 fps (Cinema)</option>
+              <option value="30">30 fps (Standard)</option>
+              <option value="60">60 fps (Smooth)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="webm-speed-select" class="editor-section-label">Playback Speed</label>
+            <select id="webm-speed-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="0.5">0.5x (Slow)</option>
+              <option value="1" selected>1x (Normal)</option>
+              <option value="1.5">1.5x (Fast)</option>
+              <option value="2">2x (Quick)</option>
             </select>
           </div>
         </div>

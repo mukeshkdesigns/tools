@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropLoaded         = document.getElementById('drop-zone-loaded');
     const beforePreviewWrap  = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
+    const sourceAspectBox    = document.getElementById('source-aspect-box');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
     const previewStatusBadge = document.getElementById('preview-status-badge');
     const controlsTitle      = document.getElementById('controls-panel-title');
@@ -20,7 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const BADGE_ARROW_SVG    = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
 
     const bgModeSelect       = document.getElementById('bg-mode-select');
+    const customBgWrap       = document.getElementById('apng-custom-bg-wrap');
+    const customBgPicker     = document.getElementById('apng-custom-bg-picker');
+    const customBgHex        = document.getElementById('apng-custom-bg-hex');
     const qualitySelect      = document.getElementById('apng-quality-select');
+    const fpsSelect          = document.getElementById('apng-fps-select');
+    const speedSelect        = document.getElementById('apng-speed-select');
+    const loopSelect         = document.getElementById('apng-loop-select');
     const convertBtn         = document.getElementById('convert-btn');
     const conversionErrorMsg = document.getElementById('conversion-error-msg');
     const convertProgress    = utils.createSingleActionButton(convertBtn, {
@@ -133,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return scan;
     }
 
-    async function encodeAPNG(compressedFrames, width, height, delayNum, delayDen) {
+    async function encodeAPNG(compressedFrames, width, height, delayNum, delayDen, numPlays = 0) {
         const parts = [];
         parts.push(new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]));
 
@@ -151,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const actl = new Uint8Array(8);
         const actlView = new DataView(actl.buffer);
         actlView.setUint32(0, compressedFrames.length, false);
-        actlView.setUint32(4, 0, false); // Infinite plays
+        actlView.setUint32(4, numPlays, false); // 0 = Infinite loops, 1 = Play once
         parts.push(makeChunk('acTL', actl));
 
         let seq = 0;
@@ -183,12 +190,33 @@ document.addEventListener('DOMContentLoaded', () => {
         return new Blob(parts, { type: 'image/png' });
     }
 
-    function isTransparentMode() {
-        return !bgModeSelect || bgModeSelect.value === 'transparent';
+    const APNG_PRESETS = {
+        sticker:  { fw: 320, fh: 320 },
+        square:   { fw: 512, fh: 512 },
+        hd:       { fw: 1280, fh: 720 },
+        vertical: { fw: 720, fh: 1280 }
+    };
+    const APNG_LABELS = {
+        original: 'Original',
+        sticker:  'Sticker',
+        square:   'Square',
+        hd:       'HD 720p',
+        vertical: 'Vertical'
+    };
+
+    function getBgState() {
+        return utils.resolveBgSetting(bgModeSelect, customBgPicker);
+    }
+
+    function updateDynamicLabels() {
+        if (!currentJsonData) return;
+        const { jsonW, jsonH, fps } = utils.extractTiming(currentJsonData);
+        utils.updateResolutionOptions(qualitySelect, jsonW, jsonH, APNG_LABELS, APNG_PRESETS, 1200, false);
+        utils.updateOriginalFpsOption(fpsSelect, Math.round(fps));
     }
 
     function syncModeUI() {
-        const isTrans = isTransparentMode();
+        const { isTransparent, bgColor } = getBgState();
         const hasFile = !!currentJsonData;
         if (controlsTitle) {
             controlsTitle.textContent = hasFile ? 'APNG Export Settings' : 'Upload Animation';
@@ -198,13 +226,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? '.JSON'
                 : `<span>.JSON</span>${BADGE_ARROW_SVG}<span>.APNG</span>`;
         }
-        if (beforePreviewFrame) {
-            beforePreviewFrame.classList.toggle('solid-bg-stage', !isTrans);
+        utils.syncCustomBgUI(bgModeSelect, customBgWrap, customBgPicker, customBgHex);
+        if (sourceAspectBox) {
+            sourceAspectBox.style.background = isTransparent ? 'transparent' : bgColor;
+            sourceAspectBox.style.boxShadow = isTransparent ? 'none' : '0 4px 16px rgba(0, 0, 0, 0.12)';
         }
         if (lottiePreview) {
-            lottiePreview.style.background = isTrans ? 'transparent' : '#ffffff';
+            lottiePreview.style.background = isTransparent ? 'transparent' : bgColor;
+            const speed = parseFloat(speedSelect && speedSelect.value ? speedSelect.value : '1') || 1;
+            try {
+                if (typeof lottiePreview.setSpeed === 'function') lottiePreview.setSpeed(speed);
+            } catch (e) {}
         }
     }
+
+    function updateAspectBox() {
+        if (!currentJsonData) return;
+        const jsonW = parseInt(currentJsonData.w, 10) || 800;
+        const jsonH = parseInt(currentJsonData.h, 10) || 600;
+        const qKey = qualitySelect ? qualitySelect.value : 'original';
+        const { fw, fh } = utils.computeContainLayout(jsonW, jsonH, qKey, APNG_PRESETS, 1200, false);
+        utils.fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, fw, fh);
+    }
+    window.addEventListener('resize', updateAspectBox);
 
     function resetForReconvert() {
         if (apngResultImg) apngResultImg.removeAttribute('src');
@@ -213,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
             apngBlobUrl = null;
         }
         utils.setRightPreviewMode({ mode: currentJsonData ? 'source' : 'empty', playerEl: lottiePreview });
+        if (currentJsonData) requestAnimationFrame(updateAspectBox);
         if (previewStatusBadge && currentJsonData) {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
@@ -249,7 +294,9 @@ document.addEventListener('DOMContentLoaded', () => {
         previewBlobUrl = URL.createObjectURL(blob);
         if (lottiePreview) lottiePreview.load(previewBlobUrl);
 
+        updateDynamicLabels();
         syncModeUI();
+        requestAnimationFrame(updateAspectBox);
         convertProgress.setConvertMode('Convert to APNG');
         if (apngBlobUrl) {
             URL.revokeObjectURL(apngBlobUrl);
@@ -274,12 +321,28 @@ document.addEventListener('DOMContentLoaded', () => {
             resetForReconvert();
         });
     }
+    if (customBgPicker) {
+        const onBgInput = () => {
+            syncModeUI();
+            resetForReconvert();
+        };
+        customBgPicker.addEventListener('input', onBgInput);
+        customBgPicker.addEventListener('change', onBgInput);
+    }
     if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
+    if (fpsSelect) fpsSelect.addEventListener('change', resetForReconvert);
+    if (speedSelect) {
+        speedSelect.addEventListener('change', () => {
+            syncModeUI();
+            resetForReconvert();
+        });
+    }
+    if (loopSelect) loopSelect.addEventListener('change', resetForReconvert);
     syncModeUI();
 
     async function runConversion() {
         if (!currentJsonData) return;
-        const isTransparent = isTransparentMode();
+        const { isTransparent, bgColor } = getBgState();
         convertProgress.start('Preparing APNG encoder...');
         convertProgress.update(5, 'Loading Lottie engine...');
 
@@ -289,13 +352,13 @@ document.addEventListener('DOMContentLoaded', () => {
             await utils.loadScript('https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js');
             if (!window.lottie) throw new Error('Lottie library failed to load.');
 
-            const { jsonW, jsonH, fps, totalFrames } = utils.extractTiming(currentJsonData);
-            const scaleVal = parseFloat(qualitySelect?.value) || 1;
-            const maxDim = Math.max(jsonW, jsonH);
-            const maxAllowedDim = 1600;
-            const effectiveScale = (maxDim * scaleVal > maxAllowedDim) ? (maxAllowedDim / maxDim) : scaleVal;
-            const fw = Math.max(2, Math.round(jsonW * effectiveScale));
-            const fh = Math.max(2, Math.round(jsonH * effectiveScale));
+            const { jsonW, jsonH, fps: srcFps, totalFrames: fallbackFrames } = utils.extractTiming(currentJsonData);
+            const selectedFps = (fpsSelect && fpsSelect.value !== 'original') ? parseFloat(fpsSelect.value) : srcFps;
+            const fps = (Number.isFinite(selectedFps) && selectedFps > 0) ? selectedFps : srcFps;
+            const speed = parseFloat(speedSelect && speedSelect.value ? speedSelect.value : '1') || 1;
+            const numPlays = Math.max(0, parseInt(loopSelect && loopSelect.value ? loopSelect.value : '0', 10) || 0);
+            const qKey = qualitySelect ? qualitySelect.value : 'original';
+            const { fw, fh, drawW, drawH, offsetX, offsetY } = utils.computeContainLayout(jsonW, jsonH, qKey, APNG_PRESETS, 1200, false);
 
             lottieContainer.innerHTML = '';
             lottieContainer.style.width = jsonW + 'px';
@@ -324,33 +387,40 @@ document.addEventListener('DOMContentLoaded', () => {
             const svgEl = lottieContainer.querySelector('svg');
             if (!svgEl) throw new Error('Lottie SVG not found.');
 
+            const srcTotalFrames = Math.max(1, Math.round(animItem.totalFrames || fallbackFrames));
+            const srcDurationSec = srcTotalFrames / srcFps;
+            const outFrames = Math.max(1, Math.round((srcDurationSec / speed) * fps));
+
             outputCanvas.width = fw;
             outputCanvas.height = fh;
             const outCtx = outputCanvas.getContext('2d', { alpha: true, willReadFrequently: true });
 
             const compressedFrames = [];
-            for (let i = 0; i < totalFrames; i++) {
-                animItem.goToAndStop(i, true);
-                const img = await utils.rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
+            for (let i = 0; i < outFrames; i++) {
+                const sampleFrame = outFrames > 1
+                    ? (i / (outFrames - 1)) * Math.max(0, srcTotalFrames - 1)
+                    : 0;
+                animItem.goToAndStop(sampleFrame, true);
+                const img = await utils.rasterizeSVG(svgEl, drawW, drawH, jsonW, jsonH);
                 outCtx.clearRect(0, 0, fw, fh);
                 if (!isTransparent) {
-                    outCtx.fillStyle = '#ffffff';
+                    outCtx.fillStyle = bgColor;
                     outCtx.fillRect(0, 0, fw, fh);
                 }
-                outCtx.drawImage(img, 0, 0, fw, fh);
+                outCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
                 const imageData = outCtx.getImageData(0, 0, fw, fh);
                 const scanlines = rgbaToScanlines(imageData.data, fw, fh);
                 const deflated = await zlibCompress(scanlines);
                 compressedFrames.push(deflated);
 
-                convertProgress.update(15 + Math.round(((i + 1) / totalFrames) * 75), `Encoding frame ${i + 1} / ${totalFrames}`);
+                convertProgress.update(15 + Math.round(((i + 1) / outFrames) * 75), `Encoding frame ${i + 1} / ${outFrames}`);
             }
 
             convertProgress.update(95, 'Packaging APNG...');
             const delayDen = 1000;
             const delayNum = Math.max(10, Math.round(1000 / fps));
-            const outputBlob = await encodeAPNG(compressedFrames, fw, fh, delayNum, delayDen);
+            const outputBlob = await encodeAPNG(compressedFrames, fw, fh, delayNum, delayDen, numPlays);
 
             if (apngBlobUrl) URL.revokeObjectURL(apngBlobUrl);
             apngBlobUrl = URL.createObjectURL(outputBlob);
@@ -360,11 +430,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 previewStatusBadge.textContent = 'APNG Output';
                 previewStatusBadge.style.display = 'inline-flex';
             }
-            if (outputPreviewFrame) {
-                outputPreviewFrame.classList.toggle('solid-bg-stage', !isTransparent);
-            }
             if (apngResultImg) {
-                apngResultImg.style.background = isTransparent ? 'transparent' : '#ffffff';
+                apngResultImg.style.background = 'transparent';
                 apngResultImg.src = apngBlobUrl;
             }
 

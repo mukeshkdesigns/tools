@@ -1106,7 +1106,8 @@ ul, ol {
   overflow: hidden;
 }
 
-.editor-preview-frame.direct-video-frame video {
+.editor-preview-frame.direct-video-frame video,
+.editor-preview-frame.direct-video-frame img {
   max-width: 100%;
   max-height: 100%;
   width: auto;
@@ -1677,8 +1678,12 @@ textarea {
   gap: 0.45rem;
 }
 
-.mp4-custom-bg-wrap {
+.mp4-custom-bg-wrap,
+.mp4-span-full {
   grid-column: 1 / -1;
+}
+
+.mp4-custom-bg-wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;

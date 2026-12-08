@@ -47,33 +47,70 @@ include 'common/header.php';
 
       <!-- Active Conversion / Settings Section -->
       <div id="conversion-section" style="display: none; width: 100%; margin-top: auto;">
-        <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
-          <div class="mp4-settings-row" style="margin-bottom: 0.9rem;">
-            <div>
-              <label for="gif-fps" class="editor-section-label">Frame Rate</label>
-              <select id="gif-fps" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-                <option value="15">15 FPS</option>
-                <option value="24">24 FPS</option>
-                <option value="30" selected>30 FPS</option>
-                <option value="50">50 FPS</option>
-                <option value="60">60 FPS</option>
-              </select>
-            </div>
-            <div>
-              <label for="gif-quality" class="editor-section-label">Color Quality</label>
-              <select id="gif-quality" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-                <option value="1">High</option>
-                <option value="10" selected>Medium</option>
-                <option value="20">Low</option>
-              </select>
+        <div class="editor-settings-box mp4-settings-row" style="margin-bottom: var(--space-4);">
+          <div>
+            <label for="gif-bg-select" class="editor-section-label">Background</label>
+            <select id="gif-bg-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="transparent" selected>Transparent</option>
+              <option value="solid">Original Color</option>
+              <option value="custom">Custom Color</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="gif-resolution" class="editor-section-label">Resolution</label>
+            <select id="gif-resolution" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="original" selected>Original Size</option>
+              <option value="sticker">Sticker (320×320)</option>
+              <option value="square">Square (512×512)</option>
+              <option value="landscape">Landscape (800×450)</option>
+              <option value="vertical">Vertical (450×800)</option>
+            </select>
+          </div>
+
+          <div id="gif-custom-bg-wrap" class="mp4-custom-bg-wrap" style="display: none;">
+            <label for="gif-custom-bg-picker" class="editor-section-label" style="margin: 0;">Custom Color</label>
+            <div class="mp4-custom-bg-picker-row">
+              <input type="color" id="gif-custom-bg-picker" value="#111827" aria-label="Pick background color">
+              <span id="gif-custom-bg-hex" class="mp4-custom-bg-hex">#111827</span>
             </div>
           </div>
 
-          <div style="padding-top: 0.75rem; border-top: 1px solid var(--card-border);">
-            <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer; margin: 0;">
-              <span style="font-size: 0.875rem; font-weight: 600; color: var(--text-color);">Transparent Background</span>
-              <input type="checkbox" id="gif-transparent" checked style="width: 16px; height: 16px; accent-color: var(--accent);" />
-            </label>
+          <div>
+            <label for="gif-fps" class="editor-section-label">Frame Rate</label>
+            <select id="gif-fps" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="10">10 fps (Light)</option>
+              <option value="15">15 fps (Balanced)</option>
+              <option value="24" selected>24 fps (Smooth)</option>
+              <option value="30">30 fps (Crisp)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="gif-speed" class="editor-section-label">Playback Speed</label>
+            <select id="gif-speed" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="0.5">0.5x (Slow)</option>
+              <option value="1" selected>1x (Normal)</option>
+              <option value="1.5">1.5x (Fast)</option>
+              <option value="2">2x (Quick)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="gif-quality" class="editor-section-label">Color Quality</label>
+            <select id="gif-quality" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="1">High (Best)</option>
+              <option value="10" selected>Medium</option>
+              <option value="20">Low (Smallest)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="gif-loop" class="editor-section-label">Loop Mode</label>
+            <select id="gif-loop" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="0" selected>Loop Forever</option>
+              <option value="-1">Play Once</option>
+            </select>
           </div>
         </div>
 
@@ -104,7 +141,7 @@ include 'common/header.php';
         <!-- Active Converted GIF Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
           <div id="output-preview-frame" class="editor-preview-frame checkerboard-stage direct-video-frame">
-            <img id="gif-result-img" alt="Converted GIF preview" style="width: 100%; height: 100%; display: block; object-fit: contain; background: transparent;">
+            <img id="gif-result-img" alt="Converted GIF preview" style="background: transparent;">
           </div>
         </div>
       </div>

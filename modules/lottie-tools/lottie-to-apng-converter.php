@@ -52,16 +52,56 @@ include 'common/header.php';
             <label for="bg-mode-select" class="editor-section-label">Background</label>
             <select id="bg-mode-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
               <option value="transparent" selected>Transparent (Alpha)</option>
-              <option value="solid">Solid White</option>
+              <option value="solid">Original Color</option>
+              <option value="custom">Custom Color</option>
             </select>
           </div>
 
           <div>
             <label for="apng-quality-select" class="editor-section-label">Resolution</label>
             <select id="apng-quality-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="0.5">Low (0.5x)</option>
-              <option value="1" selected>Medium (1x)</option>
-              <option value="2">High (2x)</option>
+              <option value="original" selected>Original Size</option>
+              <option value="sticker">Sticker (320×320)</option>
+              <option value="square">Square (512×512)</option>
+              <option value="hd">HD 720p (1280×720)</option>
+              <option value="vertical">Vertical (720×1280)</option>
+            </select>
+          </div>
+
+          <div id="apng-custom-bg-wrap" class="mp4-custom-bg-wrap" style="display: none;">
+            <label for="apng-custom-bg-picker" class="editor-section-label" style="margin: 0;">Custom Color</label>
+            <div class="mp4-custom-bg-picker-row">
+              <input type="color" id="apng-custom-bg-picker" value="#111827" aria-label="Pick background color">
+              <span id="apng-custom-bg-hex" class="mp4-custom-bg-hex">#111827</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="apng-fps-select" class="editor-section-label">Frame Rate</label>
+            <select id="apng-fps-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="original" selected>Original FPS</option>
+              <option value="15">15 fps (Light)</option>
+              <option value="24">24 fps (Smooth)</option>
+              <option value="30">30 fps (Standard)</option>
+              <option value="60">60 fps (Ultra)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="apng-speed-select" class="editor-section-label">Playback Speed</label>
+            <select id="apng-speed-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="0.5">0.5x (Slow)</option>
+              <option value="1" selected>1x (Normal)</option>
+              <option value="1.5">1.5x (Fast)</option>
+              <option value="2">2x (Quick)</option>
+            </select>
+          </div>
+
+          <div class="mp4-span-full">
+            <label for="apng-loop-select" class="editor-section-label">Loop Mode</label>
+            <select id="apng-loop-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="0" selected>Loop Forever</option>
+              <option value="1">Play Once</option>
             </select>
           </div>
         </div>
@@ -93,7 +133,7 @@ include 'common/header.php';
         <!-- Active Converted APNG Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
           <div id="output-preview-frame" class="editor-preview-frame checkerboard-stage direct-video-frame">
-            <img id="apng-result-img" alt="Converted APNG preview" style="width: 100%; height: 100%; display: block; object-fit: contain; background: transparent;">
+            <img id="apng-result-img" alt="Converted APNG preview" style="background: transparent;">
           </div>
         </div>
       </div>

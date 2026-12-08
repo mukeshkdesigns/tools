@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const utils = window.MkdLottieUtils;
     const {
         formatBytes,
         rasterizeSVG,
@@ -6,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
         readTransferJson,
         setRightPreviewMode,
         createSingleActionButton
-    } = window.MkdLottieUtils;
+    } = utils;
     // --- DOM REFS ---
     const dropZone           = document.getElementById('drop-zone');
     const fileInput          = document.getElementById('json-file-input');
@@ -21,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropLoaded         = document.getElementById('drop-zone-loaded');
     const beforePreviewWrap  = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
+    const sourceAspectBox    = document.getElementById('source-aspect-box');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
     const previewStatusBadge = document.getElementById('preview-status-badge');
     const controlsTitle      = document.getElementById('controls-panel-title');
@@ -28,9 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const BADGE_ARROW_SVG    = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
 
     // Settings DOM Refs
+    const bgSelect           = document.getElementById('gif-bg-select');
+    const resSelect          = document.getElementById('gif-resolution');
+    const customBgWrap       = document.getElementById('gif-custom-bg-wrap');
+    const customBgPicker     = document.getElementById('gif-custom-bg-picker');
+    const customBgHex        = document.getElementById('gif-custom-bg-hex');
     const fpsSelect          = document.getElementById('gif-fps');
+    const speedSelect        = document.getElementById('gif-speed');
     const qualitySelect      = document.getElementById('gif-quality');
-    const transparentCheck   = document.getElementById('gif-transparent');
+    const loopSelect         = document.getElementById('gif-loop');
 
     const convertBtn         = document.getElementById('convert-btn');
     const conversionErrorMsg = document.getElementById('conversion-error-msg');
@@ -49,8 +57,64 @@ document.addEventListener('DOMContentLoaded', () => {
     let gifBlobUrl = null;
     let previewBlobUrl = null;
 
+    const GIF_PRESETS = {
+        sticker:   { fw: 320, fh: 320 },
+        square:    { fw: 512, fh: 512 },
+        landscape: { fw: 800, fh: 450 },
+        vertical:  { fw: 450, fh: 800 }
+    };
+    const GIF_LABELS = {
+        original:  'Original',
+        sticker:   'Sticker',
+        square:    'Square',
+        landscape: 'Landscape',
+        vertical:  'Vertical'
+    };
+
+    function getBgState() {
+        return utils.resolveBgSetting(bgSelect, customBgPicker);
+    }
+
+    function updateDynamicLabels() {
+        if (!currentJsonData) return;
+        const { jsonW, jsonH } = utils.extractTiming(currentJsonData);
+        utils.updateResolutionOptions(resSelect, jsonW, jsonH, GIF_LABELS, GIF_PRESETS, 800, false);
+    }
+
+    function updateAspectBox() {
+        if (!currentJsonData) return;
+        const jsonW = parseInt(currentJsonData.w, 10) || 800;
+        const jsonH = parseInt(currentJsonData.h, 10) || 600;
+        const qKey = resSelect ? resSelect.value : 'original';
+        const { fw, fh } = utils.computeContainLayout(jsonW, jsonH, qKey, GIF_PRESETS, 800, false);
+        utils.fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, fw, fh);
+    }
+    window.addEventListener('resize', updateAspectBox);
+
+    if (bgSelect) {
+        bgSelect.addEventListener('change', () => {
+            syncBackgroundUI();
+            resetForReconvert();
+        });
+    }
+    if (customBgPicker) {
+        const onBgInput = () => {
+            syncBackgroundUI();
+            resetForReconvert();
+        };
+        customBgPicker.addEventListener('input', onBgInput);
+        customBgPicker.addEventListener('change', onBgInput);
+    }
+    if (resSelect) resSelect.addEventListener('change', resetForReconvert);
     if (fpsSelect) fpsSelect.addEventListener('change', resetForReconvert);
+    if (speedSelect) {
+        speedSelect.addEventListener('change', () => {
+            syncBackgroundUI();
+            resetForReconvert();
+        });
+    }
     if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
+    if (loopSelect) loopSelect.addEventListener('change', resetForReconvert);
 
     // --- CROSS CONNECTION (from Watermark Remover / Optimizer) ---
     readTransferJson((parsed) => {
@@ -72,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function syncBackgroundUI() {
-        const isTrans = transparentCheck ? !!transparentCheck.checked : true;
+        const { isTransparent, bgColor } = getBgState();
         if (controlsTitle) {
             controlsTitle.textContent = currentJsonData ? 'GIF Export Settings' : 'Upload Animation';
         }
@@ -81,11 +145,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? '.JSON'
                 : `<span>.JSON</span>${BADGE_ARROW_SVG}<span>.GIF</span>`;
         }
-        if (beforePreviewFrame) {
-            beforePreviewFrame.classList.toggle('solid-bg-stage', !isTrans);
+        utils.syncCustomBgUI(bgSelect, customBgWrap, customBgPicker, customBgHex);
+        if (sourceAspectBox) {
+            sourceAspectBox.style.background = isTransparent ? 'transparent' : bgColor;
+            sourceAspectBox.style.boxShadow = isTransparent ? 'none' : '0 4px 16px rgba(0, 0, 0, 0.12)';
         }
         if (lottiePreview) {
-            lottiePreview.style.background = isTrans ? 'transparent' : '#ffffff';
+            lottiePreview.style.background = isTransparent ? 'transparent' : bgColor;
+            const speed = parseFloat(speedSelect && speedSelect.value ? speedSelect.value : '1') || 1;
+            try {
+                if (typeof lottiePreview.setSpeed === 'function') lottiePreview.setSpeed(speed);
+            } catch (e) {}
         }
     }
 
@@ -106,20 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'block';
         conversionSection.style.display = 'block';
 
-        // Calculate dimensions from JSON
-        let scaledW = parseInt(currentJsonData.w, 10) || 800;
-        let scaledH = parseInt(currentJsonData.h, 10) || 600;
-
-        // Scale down if too large to keep GIF encoding responsive in browser
-        if (scaledW > 800 || scaledH > 800) {
-            const ratio = Math.min(800 / scaledW, 800 / scaledH);
-            scaledW = Math.round(scaledW * ratio);
-            scaledH = Math.round(scaledH * ratio);
-        }
-
-        currentJsonData._renderW = scaledW;
-        currentJsonData._renderH = scaledH;
-
         const blob = new Blob([JSON.stringify(currentJsonData)], { type: 'application/json' });
         if (loadedFilename) loadedFilename.textContent = currentFilename;
         if (detailFilesize) detailFilesize.textContent = formatBytes(blob.size);
@@ -138,7 +194,9 @@ document.addEventListener('DOMContentLoaded', () => {
         previewBlobUrl = URL.createObjectURL(blob);
         if (lottiePreview) lottiePreview.load(previewBlobUrl);
 
+        updateDynamicLabels();
         syncBackgroundUI();
+        requestAnimationFrame(updateAspectBox);
         convertProgress.setConvertMode('Convert to GIF');
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
         if (convertBtn) convertBtn.style.display = 'inline-flex';
@@ -153,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
             gifBlobUrl = null;
         }
         setRightPreviewMode({ mode: currentJsonData ? 'source' : 'empty', playerEl: lottiePreview });
+        if (currentJsonData) requestAnimationFrame(updateAspectBox);
         if (previewStatusBadge && currentJsonData) {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
@@ -162,13 +221,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (convertBtn && currentJsonData) {
             convertBtn.style.display = 'inline-flex';
         }
-    }
-
-    if (transparentCheck) {
-        transparentCheck.addEventListener('change', () => {
-            syncBackgroundUI();
-            resetForReconvert();
-        });
     }
     syncBackgroundUI();
 
@@ -199,20 +251,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!window.lottie) throw new Error('Lottie library failed to load.');
             if (typeof GIF === 'undefined') throw new Error('GIF library failed to load.');
 
-            const jsonW = parseInt(currentJsonData.w, 10) || 800;
-            const jsonH = parseInt(currentJsonData.h, 10) || 600;
-            const fw = currentJsonData._renderW || 500;
-            const fh = currentJsonData._renderH || 500;
-            const fps = parseInt(fpsSelect.value, 10) || 30;
+            const { jsonW, jsonH, fps: originalFps, totalFrames: fallbackFrames } = utils.extractTiming(currentJsonData);
+            const qKey = resSelect ? resSelect.value : 'original';
+            const { fw, fh, drawW, drawH, offsetX, offsetY } = utils.computeContainLayout(jsonW, jsonH, qKey, GIF_PRESETS, 800, false);
+            const fps = parseInt(fpsSelect.value, 10) || 24;
+            const speed = parseFloat(speedSelect && speedSelect.value ? speedSelect.value : '1') || 1;
             const quality = parseInt(qualitySelect.value, 10) || 10;
-            const isTransparent = transparentCheck ? !!transparentCheck.checked : true;
+            const repeat = parseInt(loopSelect && loopSelect.value !== undefined ? loopSelect.value : '0', 10);
+            const { isTransparent, bgColor } = getBgState();
 
-            const originalFps = parseFloat(currentJsonData.fr) || 30;
-            const ip = parseFloat(currentJsonData.ip) || 0;
-            const op = parseFloat(currentJsonData.op) || (originalFps * 3);
-            const durationFrames = Math.max(1, Math.round(op - ip));
-            const durationMs = (durationFrames / originalFps) * 1000;
-            const framesToCapture = Math.max(1, Math.round((durationMs / 1000) * fps));
             const frameDelay = 1000 / fps;
 
             updateProgress(10, 'Loading worker...');
@@ -223,9 +270,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 quality: quality,
                 width: fw,
                 height: fh,
+                repeat: Number.isFinite(repeat) ? repeat : 0,
                 workerScript: workerUrl,
                 transparent: isTransparent ? 'rgba(0,0,0,0)' : null,
-                background: isTransparent ? '#000000' : '#ffffff'
+                background: isTransparent ? '#000000' : bgColor
             });
 
             updateProgress(15, 'Setting up rendering engine...');
@@ -258,6 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error('Lottie SVG not found.');
             }
 
+            const srcTotalFrames = Math.max(1, Math.round(animItem.totalFrames || fallbackFrames));
+            const srcDurationSec = srcTotalFrames / originalFps;
+            const framesToCapture = Math.max(1, Math.round((srcDurationSec / speed) * fps));
+
             outputCanvas.width = fw;
             outputCanvas.height = fh;
             const outCtx = outputCanvas.getContext('2d');
@@ -266,19 +318,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 for (let i = 0; i < framesToCapture; i++) {
-                    const timeInMs = (i / fps) * 1000;
-                    const originalFrame = (timeInMs / 1000) * originalFps;
+                    const originalFrame = framesToCapture > 1
+                        ? (i / (framesToCapture - 1)) * Math.max(0, srcTotalFrames - 1)
+                        : 0;
 
                     animItem.goToAndStop(originalFrame, true);
 
-                    const img = await rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
+                    const img = await rasterizeSVG(svgEl, drawW, drawH, jsonW, jsonH);
 
                     outCtx.clearRect(0, 0, fw, fh);
                     if (!isTransparent) {
-                        outCtx.fillStyle = '#ffffff';
+                        outCtx.fillStyle = bgColor;
                         outCtx.fillRect(0, 0, fw, fh);
                     }
-                    outCtx.drawImage(img, 0, 0, fw, fh);
+                    outCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
                     gif.addFrame(outCtx, { copy: true, delay: frameDelay });
 
@@ -308,11 +361,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     previewStatusBadge.textContent = 'GIF Output';
                     previewStatusBadge.style.display = 'inline-flex';
                 }
-                if (outputPreviewFrame) {
-                    outputPreviewFrame.classList.toggle('solid-bg-stage', !isTransparent);
-                }
                 if (gifResultImg) {
-                    gifResultImg.style.background = isTransparent ? 'transparent' : '#ffffff';
+                    gifResultImg.style.background = 'transparent';
                     gifResultImg.src = gifBlobUrl;
                 }
 
