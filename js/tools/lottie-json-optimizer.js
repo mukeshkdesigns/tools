@@ -21,10 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Right Preview & Output Elements
-    const previewEmptyState    = document.getElementById('preview-empty-state');
-    const previewStageActive   = document.getElementById('preview-stage-active');
-    const emptyPreviewTitle    = document.getElementById('empty-preview-title');
-    const emptyPreviewSub      = document.getElementById('empty-preview-sub');
+    const previewStatusBadge   = document.getElementById('preview-status-badge');
     const lottieOriginal       = document.getElementById('lottie-original');
     const lottieOptimized      = document.getElementById('lottie-optimized');
     const outputDownloadWrap   = document.getElementById('output-download-wrap');
@@ -69,8 +66,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resetForReoptimize() {
-        if (previewStageActive) previewStageActive.style.display = 'none';
-        if (previewEmptyState && currentLottieData) previewEmptyState.style.display = 'flex';
+        utils.setRightPreviewMode({
+            mode: currentLottieData ? 'source' : 'empty',
+            playerEl: lottieOriginal
+        });
+        if (previewStatusBadge && currentLottieData) {
+            previewStatusBadge.textContent = 'Source Lottie';
+            previewStatusBadge.style.display = 'inline-flex';
+        }
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         if (successResults) successResults.style.display = 'none';
         if (optimizedBlobUrl) {
@@ -100,8 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (detailFilesize) detailFilesize.textContent = utils.formatBytes(currentOriginalSize);
 
         if (controlsTitle) controlsTitle.textContent = 'Optimization Settings';
-        if (emptyPreviewTitle) emptyPreviewTitle.textContent = 'Ready to Optimize';
-        if (emptyPreviewSub) emptyPreviewSub.textContent = 'Choose an Optimization Mode on the left, then click Optimize to preview and download your compressed JSON.';
 
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
@@ -290,8 +291,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (sizeReduction) sizeReduction.textContent = reductionPercent + '%';
 
-        if (previewEmptyState) previewEmptyState.style.display = 'none';
-        if (previewStageActive) previewStageActive.style.display = 'flex';
+        utils.setRightPreviewMode({ mode: 'output', playerEl: lottieOriginal });
+        if (previewStatusBadge) {
+            previewStatusBadge.textContent = 'Optimized';
+            previewStatusBadge.style.display = 'inline-flex';
+        }
         if (lottieOptimized) lottieOptimized.load(optimizedBlobUrl);
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
         if (successResults) successResults.style.display = 'block';

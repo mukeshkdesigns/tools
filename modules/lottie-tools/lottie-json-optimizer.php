@@ -42,8 +42,8 @@ include 'common/header.php';
       <!-- File Upload -->
       <?php renderLottieUploadDropzone('Drop your .json animation here or browse to shrink file size without losing quality.'); ?>
 
-      <!-- Uploaded JSON Preview + File Details -->
-      <?php renderLottieBeforePreviewCard('lottie-original'); ?>
+      <!-- Uploaded File Info Card -->
+      <?php renderLottieFileInfoCard(); ?>
 
       <!-- Active Optimization Settings & Trigger -->
       <div id="optimization-section" style="display: none; width: 100%; margin-top: auto;">
@@ -67,6 +67,7 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Optimized Animation Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Optimized Preview</h2>
+        <span class="mkd-badge" id="preview-status-badge" style="display: none;">Source Lottie</span>
       </div>
 
       <div class="editor-stage stage-direct">
@@ -77,6 +78,8 @@ include 'common/header.php';
           'Upload a Lottie .json file on the left, then click Optimize to preview and download your compressed file.',
           '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>'
         ); ?>
+
+        <?php renderLottieSourcePreview('lottie-original'); ?>
 
         <!-- Active Optimized Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">

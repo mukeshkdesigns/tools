@@ -41,8 +41,8 @@ include 'common/header.php';
 
       <?php renderLottieUploadDropzone('Drop your Jitter .json export here or browse to strip jitter.video watermarks.', 'upload-wrapper'); ?>
 
-      <!-- Separate Preview & File Info Container -->
-      <?php renderLottieBeforePreviewCard('lottie-before'); ?>
+      <!-- Separate File Info Card -->
+      <?php renderLottieFileInfoCard(); ?>
 
       <div id="remove-action-wrap" style="display: none; margin-top: auto;">
         <button type="button" id="remove-watermark-btn" class="btn btn-primary btn-full">
@@ -69,6 +69,8 @@ include 'common/header.php';
         ); ?>
 
         <!-- Active Cleaned Preview -->
+        <?php renderLottieSourcePreview('lottie-before', false, 'mp4-stage'); ?>
+
         <div id="preview-active-state" style="display: none; width: 100%;">
           <div id="after-preview-container" class="editor-preview-box">
             <div class="editor-preview-frame checkerboard-stage mp4-stage">

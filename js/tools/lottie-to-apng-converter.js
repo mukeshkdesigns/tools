@@ -15,8 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const beforePreviewFrame = document.getElementById('before-preview-frame');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
     const outputDownloadWrap = document.getElementById('output-download-wrap');
-    const emptyPreviewTitle  = document.getElementById('empty-preview-title');
-    const emptyPreviewSub    = document.getElementById('empty-preview-sub');
+    const previewStatusBadge = document.getElementById('preview-status-badge');
     const controlsTitle      = document.getElementById('controls-panel-title');
     const exportFormatBadge  = document.getElementById('export-format-badge');
     const BADGE_ARROW_SVG    = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
@@ -209,15 +208,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resetForReconvert() {
-        const emptyState = document.getElementById('preview-empty-state');
-        const activeStage = document.getElementById('preview-stage-active');
         if (apngResultImg) apngResultImg.removeAttribute('src');
         if (apngBlobUrl) {
             URL.revokeObjectURL(apngBlobUrl);
             apngBlobUrl = null;
         }
-        if (activeStage) activeStage.style.display = 'none';
-        if (emptyState && currentJsonData) emptyState.style.display = 'flex';
+        utils.setRightPreviewMode({ mode: currentJsonData ? 'source' : 'empty', playerEl: lottiePreview });
+        if (previewStatusBadge && currentJsonData) {
+            previewStatusBadge.textContent = 'Source Lottie';
+            previewStatusBadge.style.display = 'inline-flex';
+        }
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         convertProgress.reset();
         if (convertBtn && currentJsonData) {
@@ -226,13 +226,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showPreview() {
-        const emptyState = document.getElementById('preview-empty-state');
-        const activeStage = document.getElementById('preview-stage-active');
-        if (emptyState) emptyState.style.display = 'flex';
-        if (activeStage) activeStage.style.display = 'none';
+        utils.setRightPreviewMode({ mode: 'source', playerEl: lottiePreview });
+        if (previewStatusBadge) {
+            previewStatusBadge.textContent = 'Source Lottie';
+            previewStatusBadge.style.display = 'inline-flex';
+        }
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
-        if (emptyPreviewTitle) emptyPreviewTitle.textContent = 'Ready to Convert';
-        if (emptyPreviewSub) emptyPreviewSub.textContent = 'Choose Background & Resolution on the left, then click Convert to preview and download your APNG.';
 
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
@@ -360,10 +359,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (apngBlobUrl) URL.revokeObjectURL(apngBlobUrl);
             apngBlobUrl = URL.createObjectURL(outputBlob);
 
-            const emptyState = document.getElementById('preview-empty-state');
-            const activeStage = document.getElementById('preview-stage-active');
-            if (emptyState) emptyState.style.display = 'none';
-            if (activeStage) activeStage.style.display = 'flex';
+            utils.setRightPreviewMode({ mode: 'output', playerEl: lottiePreview });
+            if (previewStatusBadge) {
+                previewStatusBadge.textContent = 'APNG Output';
+                previewStatusBadge.style.display = 'inline-flex';
+            }
             if (outputPreviewFrame) {
                 outputPreviewFrame.classList.toggle('solid-bg-stage', !isTransparent);
             }

@@ -250,6 +250,29 @@
     }
   }
 
+  function setRightPreviewMode(opts = {}) {
+    const mode = opts.mode || 'empty';
+    const emptyState = document.getElementById(opts.emptyStateId || 'preview-empty-state');
+    const sourceWrap = document.getElementById(opts.sourceWrapId || 'preview-source-wrap');
+    const activeStage = document.getElementById(opts.activeStageId || 'preview-stage-active');
+    const activeDisplay = opts.activeDisplay || 'flex';
+    const player = opts.playerEl || null;
+
+    if (emptyState) emptyState.style.display = mode === 'empty' ? 'flex' : 'none';
+    if (sourceWrap) sourceWrap.style.display = mode === 'source' ? 'flex' : 'none';
+    if (activeStage) activeStage.style.display = mode === 'output' ? activeDisplay : 'none';
+
+    if (player) {
+      try {
+        if (mode === 'source') {
+          if (typeof player.play === 'function') player.play();
+        } else {
+          if (typeof player.pause === 'function') player.pause();
+        }
+      } catch (e) {}
+    }
+  }
+
   global.MkdLottieUtils = {
     formatBytes,
     loadScript,
@@ -259,6 +282,7 @@
     setFFmpegProgressHandler,
     extractTiming,
     readTransferJson,
-    writeTransferJson
+    writeTransferJson,
+    setRightPreviewMode
   };
 })(window);

@@ -77,8 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const emptyTitle = document.getElementById('empty-preview-title');
         const emptySub = document.getElementById('empty-preview-sub');
         const afterBadge = document.getElementById('after-status-badge');
-        if (emptyState) emptyState.style.display = 'flex';
-        if (activeState) activeState.style.display = 'none';
+        utils.setRightPreviewMode({ mode: 'empty', activeStageId: 'preview-active-state' });
         if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'none';
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'none';
         if (emptyTitle) emptyTitle.textContent = 'Watermark-Free Preview';
@@ -156,25 +155,23 @@ document.addEventListener('DOMContentLoaded', () => {
             cleanedBlobUrl = null;
         }
 
-        // Load Before preview inside Left container; keep Right panel waiting for Remove Watermark click
+        // Load Source preview inside Right container cleanly; Left shows compact File Info Card
         const playerBefore = document.getElementById('lottie-before');
         const beforePreviewWrap = document.getElementById('before-preview-wrap');
         const afterBadge = document.getElementById('after-status-badge');
-        const emptyState = document.getElementById('preview-empty-state');
-        const activeState = document.getElementById('preview-active-state');
-        const emptyTitle = document.getElementById('empty-preview-title');
-        const emptySub = document.getElementById('empty-preview-sub');
 
         if (playerBefore) playerBefore.load(originalBlobUrl);
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'block';
+        utils.setRightPreviewMode({
+            mode: 'source',
+            activeStageId: 'preview-active-state',
+            activeDisplay: 'block',
+            playerEl: playerBefore
+        });
         if (afterBadge) {
-            afterBadge.textContent = 'Ready to Clean';
+            afterBadge.textContent = 'Source Lottie';
             afterBadge.style.color = 'var(--subtext)';
         }
-        if (emptyTitle) emptyTitle.textContent = 'Ready to Remove Watermark';
-        if (emptySub) emptySub.textContent = 'Click "Remove Watermark" on the left panel to generate and preview your cleaned animation.';
-        if (emptyState) emptyState.style.display = 'flex';
-        if (activeState) activeState.style.display = 'none';
         if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'none';
 
         // Compact upload box + show File Name & original Size + show Remove Watermark button
@@ -278,15 +275,20 @@ document.addEventListener('DOMContentLoaded', () => {
         // Generate new filename
         originalFilename = filename.replace(/\.json$/i, '') + '_cleaned.json';
         
-        // Update Previews & show Cleaned stage on Right
+        // Update Right Preview to Cleaned animation
         const playerBefore = document.getElementById('lottie-before');
         const playerAfter = document.getElementById('lottie-after');
         const afterBadge = document.getElementById('after-status-badge');
-        
-        if (playerBefore && playerAfter) {
-            playerBefore.load(originalBlobUrl);
+
+        if (playerAfter) {
             playerAfter.load(cleanedBlobUrl);
         }
+        utils.setRightPreviewMode({
+            mode: 'output',
+            activeStageId: 'preview-active-state',
+            activeDisplay: 'block',
+            playerEl: playerBefore
+        });
         if (afterBadge) {
             afterBadge.textContent = 'Cleaned';
             afterBadge.style.color = 'var(--success)';
@@ -294,10 +296,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(() => {
             try {
-                if (playerBefore && playerAfter) {
-                    playerBefore.seek(0);
+                if (playerAfter) {
                     playerAfter.seek(0);
-                    playerBefore.play();
                     playerAfter.play();
                 }
             } catch (e) {}
@@ -319,10 +319,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Update UI
-        const emptyState = document.getElementById('preview-empty-state');
-        const activeState = document.getElementById('preview-active-state');
-        if (emptyState) emptyState.style.display = 'none';
-        if (activeState) activeState.style.display = 'block';
         if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'block';
         successResults.style.display = 'block';
     }

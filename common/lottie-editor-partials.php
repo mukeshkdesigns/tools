@@ -52,6 +52,36 @@ function renderLottieUploadDropzone(string $subtitle, string $wrapperId = 'uploa
 <?php
 }
 
+function renderLottieFileInfoCard(): void {
+?>
+      <div id="before-preview-wrap" class="preview-file-card" style="display: none;">
+        <div id="file-details-card" class="uploaded-file-list">
+          <div class="uploaded-file-row">
+            <span class="uploaded-file-icon">JSON</span>
+            <div class="uploaded-file-meta">
+              <span class="uploaded-file-name" id="detail-filename">-</span>
+              <span class="uploaded-file-size" id="detail-filesize">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+<?php
+}
+
+function renderLottieSourcePreview(string $playerId = 'lottie-preview', bool $solidBg = false, string $frameExtraClass = 'direct-video-frame'): void {
+    $frameClass = 'editor-preview-frame checkerboard-stage'
+        . ($solidBg ? ' solid-bg-stage' : '')
+        . ($frameExtraClass !== '' ? ' ' . htmlspecialchars($frameExtraClass) : '');
+?>
+        <!-- Source Lottie Preview (Shown after upload, before conversion) -->
+        <div id="preview-source-wrap" style="display: none; width: 100%; flex: 1; flex-direction: column;">
+          <div id="before-preview-frame" class="<?= $frameClass ?>">
+            <lottie-player id="<?= htmlspecialchars($playerId) ?>" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+          </div>
+        </div>
+<?php
+}
+
 function renderLottieBeforePreviewCard(string $playerId = 'lottie-preview', bool $solidBg = false, string $middleSlotHtml = ''): void {
     $frameClass = 'editor-preview-frame checkerboard-stage before-compact' . ($solidBg ? ' solid-bg-stage' : '');
 ?>

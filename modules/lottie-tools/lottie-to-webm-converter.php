@@ -42,8 +42,8 @@ include 'common/header.php';
       <!-- File Upload -->
       <?php renderLottieUploadDropzone('Drop your .json animation here or browse to export alpha-transparent WebM video.'); ?>
 
-      <!-- Uploaded JSON Preview + File Details -->
-      <?php renderLottieBeforePreviewCard('lottie-preview'); ?>
+      <!-- Uploaded File Info Card -->
+      <?php renderLottieFileInfoCard(); ?>
 
       <!-- Active Conversion / Settings Section -->
       <div id="conversion-section" style="display: none; width: 100%; margin-top: auto;">
@@ -77,6 +77,7 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Converted WebM Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">WebM Preview</h2>
+        <span class="mkd-badge" id="preview-status-badge" style="display: none;">Source Lottie</span>
       </div>
 
       <div class="editor-stage stage-direct">
@@ -87,6 +88,8 @@ include 'common/header.php';
           'Upload a Lottie .json file on the left, then click Convert to export and preview your transparent WebM video.',
           '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>'
         ); ?>
+
+        <?php renderLottieSourcePreview('lottie-preview'); ?>
 
         <!-- Active Converted WebM Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
