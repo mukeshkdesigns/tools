@@ -1097,9 +1097,11 @@ ul, ol {
 .editor-preview-frame.direct-video-frame {
   border: 1px solid var(--card-border);
   padding: 0.85rem;
-  flex: 1;
-  height: 100%;
+  width: 100%;
+  flex: 1 1 auto;
+  height: clamp(360px, 52vh, 460px);
   min-height: 360px;
+  max-height: clamp(360px, 52vh, 460px);
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
@@ -3103,6 +3105,7 @@ textarea {
   .editor-preview-frame.direct-video-frame {
     height: clamp(210px, 34vh, 280px);
     min-height: 210px;
+    max-height: clamp(210px, 34vh, 280px);
   }
 
   .editor-preview-frame.before-compact {
