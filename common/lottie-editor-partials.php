@@ -76,7 +76,9 @@ function renderLottieSourcePreview(string $playerId = 'lottie-preview', bool $so
         <!-- Source Lottie Preview (Shown after upload, before conversion) -->
         <div id="preview-source-wrap" style="display: none; width: 100%; flex: 1; flex-direction: column;">
           <div id="before-preview-frame" class="<?= $frameClass ?>">
-            <lottie-player id="<?= htmlspecialchars($playerId) ?>" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+            <div id="source-aspect-box" class="source-aspect-box">
+              <lottie-player id="<?= htmlspecialchars($playerId) ?>" background="transparent" speed="1" style="width: 100%; height: 100%;" loop autoplay></lottie-player>
+            </div>
           </div>
         </div>
 <?php

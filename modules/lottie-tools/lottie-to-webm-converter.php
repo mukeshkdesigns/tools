@@ -94,7 +94,7 @@ include 'common/header.php';
         <!-- Active Converted WebM Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
           <div id="output-preview-frame" class="editor-preview-frame checkerboard-stage direct-video-frame">
-            <video id="webm-result-video" controls autoplay loop muted playsinline style="width: 100%; height: 100%; display: block; object-fit: contain; background: transparent;"></video>
+            <video id="webm-result-video" controls autoplay loop muted playsinline style="background: transparent;"></video>
           </div>
         </div>
       </div>

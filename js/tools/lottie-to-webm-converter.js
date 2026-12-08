@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropLoaded         = document.getElementById('drop-zone-loaded');
     const beforePreviewWrap  = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
+    const sourceAspectBox  = document.getElementById('source-aspect-box');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
     const outputDownloadWrap = document.getElementById('output-download-wrap');
     const previewStatusBadge = document.getElementById('preview-status-badge');
@@ -52,13 +53,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? '.JSON'
                 : `<span>.JSON</span>${BADGE_ARROW_SVG}<span>.WEBM</span>`;
         }
-        if (beforePreviewFrame) {
-            beforePreviewFrame.classList.toggle('solid-bg-stage', !isTrans);
+        if (sourceAspectBox) {
+            sourceAspectBox.style.background = isTrans ? 'transparent' : '#ffffff';
+            sourceAspectBox.style.boxShadow = isTrans ? 'none' : '0 4px 16px rgba(0, 0, 0, 0.12)';
         }
         if (lottiePreview) {
             lottiePreview.style.background = isTrans ? 'transparent' : '#ffffff';
         }
     }
+
+    function updateAspectBox() {
+        if (!currentJsonData) return;
+        const jsonW = parseInt(currentJsonData.w, 10) || 800;
+        const jsonH = parseInt(currentJsonData.h, 10) || 600;
+        utils.fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, jsonW, jsonH);
+    }
+    window.addEventListener('resize', updateAspectBox);
 
     function resetForReconvert() {
         if (webmResultVideo) {
@@ -71,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
             videoBlobUrl = null;
         }
         utils.setRightPreviewMode({ mode: currentJsonData ? 'source' : 'empty', playerEl: lottiePreview });
+        if (currentJsonData) requestAnimationFrame(updateAspectBox);
         if (previewStatusBadge && currentJsonData) {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
@@ -114,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lottiePreview) lottiePreview.load(previewBlobUrl);
 
         syncModeUI();
+        requestAnimationFrame(updateAspectBox);
         convertProgress.reset();
         if (videoBlobUrl) {
             URL.revokeObjectURL(videoBlobUrl);
@@ -270,11 +282,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 previewStatusBadge.textContent = 'WebM Output';
                 previewStatusBadge.style.display = 'inline-flex';
             }
-            if (outputPreviewFrame) {
-                outputPreviewFrame.classList.toggle('solid-bg-stage', !isTransparent);
-            }
             if (webmResultVideo) {
-                webmResultVideo.style.background = isTransparent ? 'transparent' : '#ffffff';
+                webmResultVideo.style.background = 'transparent';
                 webmResultVideo.src = videoBlobUrl;
                 webmResultVideo.play().catch(() => {});
             }

@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ensureFFmpeg,
         setFFmpegProgressHandler,
         readTransferJson,
+        fitSourceAspectBox,
         setRightPreviewMode
     } = window.MkdLottieUtils;
     // --- DOM REFS ---
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropLoaded        = document.getElementById('drop-zone-loaded');
     const beforePreviewWrap = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
+    const sourceAspectBox = document.getElementById('source-aspect-box');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
     const outputDownloadWrap = document.getElementById('output-download-wrap');
     const previewStatusBadge = document.getElementById('preview-status-badge');
@@ -104,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updateDynamicSettingLabels();
         syncModeUI();
+        requestAnimationFrame(updateAspectBox);
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
         convertProgress.reset();
         if (convertBtn) convertBtn.style.display = 'inline-flex';
@@ -208,9 +211,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (downloadBtnLabel) {
             downloadBtnLabel.textContent = isTrans ? 'Download WebM' : 'Download MP4';
         }
-        if (beforePreviewFrame) {
-            beforePreviewFrame.classList.toggle('solid-bg-stage', !isTrans);
-            beforePreviewFrame.style.background = isTrans ? '' : bgColor;
+        if (sourceAspectBox) {
+            sourceAspectBox.style.background = isTrans ? 'transparent' : bgColor;
+            sourceAspectBox.style.boxShadow = isTrans ? 'none' : '0 4px 16px rgba(0, 0, 0, 0.12)';
         }
         if (lottiePreview) {
             lottiePreview.style.background = isTrans ? 'transparent' : bgColor;
@@ -221,6 +224,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function updateAspectBox() {
+        if (!currentJsonData) return;
+        const jsonW = parseInt(currentJsonData.w, 10) || 800;
+        const jsonH = parseInt(currentJsonData.h, 10) || 600;
+        fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, jsonW, jsonH);
+    }
+    window.addEventListener('resize', updateAspectBox);
+
     function resetForReconvert() {
         if (mp4ResultVideo) {
             mp4ResultVideo.pause();
@@ -228,6 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
             mp4ResultVideo.load();
         }
         setRightPreviewMode({ mode: currentJsonData ? 'source' : 'empty', playerEl: lottiePreview });
+        if (currentJsonData) requestAnimationFrame(updateAspectBox);
         if (previewStatusBadge && currentJsonData) {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
@@ -596,12 +608,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 previewStatusBadge.textContent = isTransparent ? 'WebM Output' : 'MP4 Output';
                 previewStatusBadge.style.display = 'inline-flex';
             }
-            if (outputPreviewFrame) {
-                outputPreviewFrame.classList.toggle('solid-bg-stage', !isTransparent);
-                outputPreviewFrame.style.background = isTransparent ? '' : bgColor;
-            }
             if (mp4ResultVideo) {
-                mp4ResultVideo.style.background = isTransparent ? 'transparent' : bgColor;
+                mp4ResultVideo.style.background = 'transparent';
                 mp4ResultVideo.src = videoBlobUrl;
                 mp4ResultVideo.play().catch(() => {});
             }

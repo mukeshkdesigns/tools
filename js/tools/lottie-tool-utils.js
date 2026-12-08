@@ -250,6 +250,22 @@
     }
   }
 
+  function fitSourceAspectBox(frameEl, boxEl, w, h) {
+    if (!frameEl || !boxEl) return;
+    const width = parseFloat(w) || 800;
+    const height = parseFloat(h) || 600;
+    const rect = frameEl.getBoundingClientRect();
+    const styles = window.getComputedStyle(frameEl);
+    const padX = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+    const padY = (parseFloat(styles.paddingTop) || 0) + (parseFloat(styles.paddingBottom) || 0);
+    const availW = Math.max(80, rect.width - padX);
+    const availH = Math.max(80, rect.height - padY);
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const scale = Math.min(availW / width, availH / height);
+    boxEl.style.width = Math.max(40, Math.round(width * scale)) + 'px';
+    boxEl.style.height = Math.max(40, Math.round(height * scale)) + 'px';
+  }
+
   function setRightPreviewMode(opts = {}) {
     const mode = opts.mode || 'empty';
     const emptyState = document.getElementById(opts.emptyStateId || 'preview-empty-state');
@@ -283,6 +299,7 @@
     extractTiming,
     readTransferJson,
     writeTransferJson,
+    fitSourceAspectBox,
     setRightPreviewMode
   };
 })(window);

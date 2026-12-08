@@ -123,12 +123,12 @@ include 'common/header.php';
           '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>'
         ); ?>
 
-        <?php renderLottieSourcePreview('lottie-preview', true); ?>
+        <?php renderLottieSourcePreview('lottie-preview'); ?>
 
         <!-- Active Converted Video Preview -->
         <div id="preview-stage-active" style="display: none; width: 100%; flex: 1; flex-direction: column;">
           <div id="output-preview-frame" class="editor-preview-frame checkerboard-stage direct-video-frame">
-            <video id="mp4-result-video" controls autoplay loop muted playsinline style="width: 100%; height: 100%; display: block; object-fit: contain; background: transparent;"></video>
+            <video id="mp4-result-video" controls autoplay loop muted playsinline style="background: transparent;"></video>
           </div>
         </div>
       </div>
