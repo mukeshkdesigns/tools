@@ -127,28 +127,36 @@ document.addEventListener('DOMContentLoaded', () => {
     function computePresetDims(jsonW, jsonH, presetKey, transparent) {
         const w = Math.max(2, parseInt(jsonW, 10) || 800);
         const h = Math.max(2, parseInt(jsonH, 10) || 600);
-        const specs = {
-            original: { scale: 1, maxCap: transparent ? 1920 : 3840 },
-            hd:       { short: 720,  maxLong: 1280 },
-            fhd:      { short: 1080, maxLong: 1920 },
-            '4k':     { short: 2160, maxLong: transparent ? 1920 : 3840 }
+        const fixedSizes = {
+            hd:       { fw: 1280, fh: 720 },
+            fhd:      { fw: 1920, fh: 1080 },
+            portrait: { fw: 1080, fh: 1920 },
+            square:   { fw: 1080, fh: 1080 },
+            '4k':     transparent ? { fw: 1920, fh: 1080 } : { fw: 3840, fh: 2160 }
         };
-        const spec = specs[presetKey] || specs.original;
-        let scale = 1;
-        if (presetKey === 'original') {
-            const maxDim = Math.max(w, h);
-            scale = maxDim > spec.maxCap ? (spec.maxCap / maxDim) : 1;
+
+        let fw, fh;
+        if (fixedSizes[presetKey]) {
+            fw = fixedSizes[presetKey].fw;
+            fh = fixedSizes[presetKey].fh;
         } else {
-            const shortSide = Math.min(w, h);
-            const longSide = Math.max(w, h);
-            scale = Math.min(spec.short / shortSide, spec.maxLong / longSide);
+            const maxCap = transparent ? 1920 : 3840;
+            const maxDim = Math.max(w, h);
+            const scale = maxDim > maxCap ? (maxCap / maxDim) : 1;
+            const rawW = Math.max(2, Math.round(w * scale));
+            const rawH = Math.max(2, Math.round(h * scale));
+            fw = Math.max(2, rawW % 2 === 0 ? rawW : rawW - 1);
+            fh = Math.max(2, rawH % 2 === 0 ? rawH : rawH - 1);
         }
-        const rawW = Math.max(2, Math.round(w * scale));
-        const rawH = Math.max(2, Math.round(h * scale));
-        return {
-            fw: Math.max(2, rawW % 2 === 0 ? rawW : rawW - 1),
-            fh: Math.max(2, rawH % 2 === 0 ? rawH : rawH - 1)
-        };
+
+        // Fit original Lottie dimensions proportionally inside target canvas (contain, never stretched)
+        const fitScale = Math.min(fw / w, fh / h);
+        const drawW = Math.max(2, Math.round(w * fitScale));
+        const drawH = Math.max(2, Math.round(h * fitScale));
+        const offsetX = Math.round((fw - drawW) / 2);
+        const offsetY = Math.round((fh - drawH) / 2);
+
+        return { fw, fh, drawW, drawH, offsetX, offsetY };
     }
 
     function updateDynamicSettingLabels() {
@@ -162,8 +170,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (qualitySelect) {
             const labels = {
                 original: 'Original',
-                hd:       'HD',
+                hd:       'HD 720p',
                 fhd:      'Full HD',
+                portrait: 'Vertical / Reels',
+                square:   'Square 1:1',
                 '4k':     isTrans ? 'Max WebM' : '4K UHD'
             };
             Array.from(qualitySelect.options).forEach(opt => {
@@ -228,7 +238,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!currentJsonData) return;
         const jsonW = parseInt(currentJsonData.w, 10) || 800;
         const jsonH = parseInt(currentJsonData.h, 10) || 600;
-        fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, jsonW, jsonH);
+        const qKey = qualitySelect ? qualitySelect.value : 'original';
+        const { fw, fh } = computePresetDims(jsonW, jsonH, qKey, isTransparentMode());
+        fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, fw, fh);
     }
     window.addEventListener('resize', updateAspectBox);
 
@@ -266,7 +278,11 @@ document.addEventListener('DOMContentLoaded', () => {
             resetForReconvert();
         });
     }
-    if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
+    if (qualitySelect) {
+        qualitySelect.addEventListener('change', () => {
+            resetForReconvert();
+        });
+    }
     if (fpsSelect) fpsSelect.addEventListener('change', resetForReconvert);
     if (speedSelect) {
         speedSelect.addEventListener('change', () => {
@@ -365,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
         throw new Error('No supported MP4 video encoder found in this browser.');
     }
 
-    async function encodeTransparentWebM({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, outFrames, srcTotalFrames, qCfg, targetBitrate }) {
+    async function encodeTransparentWebM({ animItem, svgEl, jsonW, jsonH, fw, fh, drawW, drawH, offsetX, offsetY, fps, outFrames, srcTotalFrames, qCfg, targetBitrate }) {
         updateProgress(16, 'Loading transparent WebM encoder...');
         const ffmpeg = await ensureFFmpeg();
 
@@ -382,9 +398,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     ? (i / (outFrames - 1)) * Math.max(0, srcTotalFrames - 1)
                     : 0;
                 animItem.goToAndStop(sampleFrame, true);
-                const img = await rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
+                const img = await rasterizeSVG(svgEl, drawW, drawH, jsonW, jsonH);
                 outCtx.clearRect(0, 0, fw, fh);
-                outCtx.drawImage(img, 0, 0, fw, fh);
+                outCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
                 const pngBlob = await new Promise((resolve, reject) => {
                     outputCanvas.toBlob(
@@ -437,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    async function encodeOpaqueMP4({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, outFrames, srcTotalFrames, bgColor, targetBitrate }) {
+    async function encodeOpaqueMP4({ animItem, svgEl, jsonW, jsonH, fw, fh, drawW, drawH, offsetX, offsetY, fps, outFrames, srcTotalFrames, bgColor, targetBitrate }) {
         const selectedCodec = await selectVideoEncoderConfig(fw, fh, fps, targetBitrate);
         updateProgress(18, `${fw}×${fh}px — ${outFrames} frames @ ${fps}fps`);
 
@@ -476,12 +492,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? (i / (outFrames - 1)) * Math.max(0, srcTotalFrames - 1)
                 : 0;
             animItem.goToAndStop(sampleFrame, true);
-            const img = await rasterizeSVG(svgEl, fw, fh, jsonW, jsonH);
+            const img = await rasterizeSVG(svgEl, drawW, drawH, jsonW, jsonH);
 
             outCtx.clearRect(0, 0, fw, fh);
             outCtx.fillStyle = bgColor || '#ffffff';
             outCtx.fillRect(0, 0, fw, fh);
-            outCtx.drawImage(img, 0, 0, fw, fh);
+            outCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
             const timestamp = Math.round((i / fps) * 1_000_000);
             const nextTimestamp = Math.round(((i + 1) / fps) * 1_000_000);
@@ -546,11 +562,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 original: { bpp: 0.22, minBitrate: 2_500_000, maxBitrate: 20_000_000, vpxCpu: '4', vpxCrf: '20' },
                 hd:       { bpp: 0.16, minBitrate: 1_800_000, maxBitrate: 8_000_000,  vpxCpu: '4', vpxCrf: '24' },
                 fhd:      { bpp: 0.24, minBitrate: 3_500_000, maxBitrate: 16_000_000, vpxCpu: '3', vpxCrf: '16' },
+                portrait: { bpp: 0.24, minBitrate: 3_500_000, maxBitrate: 16_000_000, vpxCpu: '3', vpxCrf: '16' },
+                square:   { bpp: 0.22, minBitrate: 2_800_000, maxBitrate: 12_000_000, vpxCpu: '4', vpxCrf: '18' },
                 '4k':     { bpp: 0.30, minBitrate: 8_000_000, maxBitrate: 35_000_000, vpxCpu: '3', vpxCrf: '12' }
             };
             const qKey = (qualitySelect && qualityPresets[qualitySelect.value]) ? qualitySelect.value : 'original';
             const qCfg = qualityPresets[qKey];
-            const { fw, fh } = computePresetDims(jsonW, jsonH, qKey, isTransparent);
+            const { fw, fh, drawW, drawH, offsetX, offsetY } = computePresetDims(jsonW, jsonH, qKey, isTransparent);
             const targetBitrate = Math.min(qCfg.maxBitrate, Math.max(qCfg.minBitrate, Math.round(fw * fh * fps * qCfg.bpp)));
 
             updateProgress(12, 'Setting up SVG renderer...');
@@ -589,9 +607,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 if (isTransparent) {
-                    outputBlob = await encodeTransparentWebM({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, outFrames, srcTotalFrames, qCfg, targetBitrate });
+                    outputBlob = await encodeTransparentWebM({ animItem, svgEl, jsonW, jsonH, fw, fh, drawW, drawH, offsetX, offsetY, fps, outFrames, srcTotalFrames, qCfg, targetBitrate });
                 } else {
-                    outputBlob = await encodeOpaqueMP4({ animItem, svgEl, jsonW, jsonH, fw, fh, fps, outFrames, srcTotalFrames, bgColor, targetBitrate });
+                    outputBlob = await encodeOpaqueMP4({ animItem, svgEl, jsonW, jsonH, fw, fh, drawW, drawH, offsetX, offsetY, fps, outFrames, srcTotalFrames, bgColor, targetBitrate });
                 }
             } finally {
                 animItem.destroy();

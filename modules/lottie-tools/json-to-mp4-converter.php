@@ -65,10 +65,12 @@ include 'common/header.php';
           <div>
             <label for="mp4-quality-select" class="editor-section-label">Resolution</label>
             <select id="mp4-quality-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="original" selected>Original</option>
-              <option value="hd">HD (720p)</option>
-              <option value="fhd">Full HD (1080p)</option>
-              <option value="4k">4K UHD (2160p)</option>
+              <option value="original" selected>Original Size</option>
+              <option value="hd">HD 720p (1280×720)</option>
+              <option value="fhd">Full HD (1920×1080)</option>
+              <option value="portrait">Vertical / Reels (1080×1920)</option>
+              <option value="square">Square 1:1 (1080×1080)</option>
+              <option value="4k">4K UHD (3840×2160)</option>
             </select>
           </div>
 
