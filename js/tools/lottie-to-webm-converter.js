@@ -79,17 +79,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 : `<span>.JSON</span>${BADGE_ARROW_SVG}<span>.WEBM</span>`;
         }
         utils.syncCustomBgUI(bgModeSelect, customBgWrap, customBgPicker, customBgHex);
-        if (sourceAspectBox) {
-            sourceAspectBox.style.background = isTransparent ? 'transparent' : bgColor;
-            sourceAspectBox.style.boxShadow = isTransparent ? 'none' : '0 4px 16px rgba(0, 0, 0, 0.12)';
-        }
-        if (lottiePreview) {
-            lottiePreview.style.background = isTransparent ? 'transparent' : bgColor;
-            const speed = parseFloat(speedSelect && speedSelect.value ? speedSelect.value : '1') || 1;
-            try {
-                if (typeof lottiePreview.setSpeed === 'function') lottiePreview.setSpeed(speed);
-            } catch (e) {}
-        }
+        utils.syncSourceStagePreview({
+            beforePreviewFrame,
+            sourceAspectBox,
+            lottiePreview,
+            isTransparent,
+            bgColor,
+            speed: speedSelect && speedSelect.value
+        });
     }
 
     function updateAspectBox() {

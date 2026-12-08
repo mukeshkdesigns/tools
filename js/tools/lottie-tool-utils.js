@@ -462,6 +462,26 @@
     }
   }
 
+  function syncSourceStagePreview({ beforePreviewFrame, sourceAspectBox, lottiePreview, isTransparent, bgColor, speed }) {
+    if (beforePreviewFrame) {
+      beforePreviewFrame.classList.toggle('is-matte-stage', !!isTransparent);
+    }
+    if (sourceAspectBox) {
+      sourceAspectBox.classList.toggle('is-transparent-canvas', !!isTransparent);
+      sourceAspectBox.style.backgroundColor = isTransparent ? '' : (bgColor || '#ffffff');
+      sourceAspectBox.style.backgroundImage = isTransparent ? '' : 'none';
+      sourceAspectBox.style.border = isTransparent ? '' : 'none';
+      sourceAspectBox.style.boxShadow = isTransparent ? '' : '0 4px 16px rgba(0, 0, 0, 0.12)';
+    }
+    if (lottiePreview) {
+      lottiePreview.style.background = isTransparent ? 'transparent' : (bgColor || '#ffffff');
+      const spd = parseFloat(speed || '1') || 1;
+      try {
+        if (typeof lottiePreview.setSpeed === 'function') lottiePreview.setSpeed(spd);
+      } catch (e) {}
+    }
+  }
+
   global.MkdLottieUtils = {
     formatBytes,
     loadScript,
@@ -480,6 +500,7 @@
     updateResolutionOptions,
     updateOriginalFpsOption,
     resolveBgSetting,
-    syncCustomBgUI
+    syncCustomBgUI,
+    syncSourceStagePreview
   };
 })(window);
