@@ -97,8 +97,6 @@ include 'common/header.php';
           </div>
         </div>
       </div>
-
-      <?php renderLottieDownloadButton('Download APNG'); ?>
     </section>
 
   </div>

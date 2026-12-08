@@ -79,8 +79,6 @@ include 'common/header.php';
           </div>
         </div>
       </div>
-
-      <?php renderLottieDownloadButton('Download Cleaned JSON', 'cleaned-download-wrap'); ?>
     </section>
 
   </div>

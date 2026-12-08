@@ -4,10 +4,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const fileInput = document.getElementById('json-file-input');
     const errorMsg = document.getElementById('error-msg');
     const successResults = document.getElementById('success-results');
-    const downloadBtn = document.getElementById('download-btn');
-    const cleanedDownloadWrap = document.getElementById('cleaned-download-wrap');
     const removeWatermarkBtn = document.getElementById('remove-watermark-btn');
     const removeActionWrap = document.getElementById('remove-action-wrap');
+    const actionBtn = utils.createSingleActionButton(removeWatermarkBtn, {
+        defaultLabel: 'Remove Watermark',
+        onAction: () => {
+            if (!pendingLottieData || !pendingOriginalContent) return;
+            const dataClone = JSON.parse(JSON.stringify(pendingLottieData));
+            processLottie(dataClone, pendingFilename, pendingOriginalContent);
+        }
+    });
     
     // UI Elements for stats
     const sizeOriginal = document.getElementById('size-original');
@@ -78,7 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const emptySub = document.getElementById('empty-preview-sub');
         const afterBadge = document.getElementById('after-status-badge');
         utils.setRightPreviewMode({ mode: 'empty', activeStageId: 'preview-active-state' });
-        if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'none';
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'none';
         if (emptyTitle) emptyTitle.textContent = 'Watermark-Free Preview';
         if (emptySub) emptySub.textContent = 'Upload your Jitter scene.json file on the left, then click Remove Watermark to preview the cleaned animation.';
@@ -172,7 +177,6 @@ document.addEventListener('DOMContentLoaded', () => {
             afterBadge.textContent = 'Source Lottie';
             afterBadge.style.color = 'var(--subtext)';
         }
-        if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'none';
 
         // Compact upload box + show File Name & original Size + show Remove Watermark button
         const dropDefault = document.getElementById('drop-zone-default');
@@ -194,19 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (removeActionWrap) removeActionWrap.style.display = 'block';
-        if (removeWatermarkBtn) {
-            removeWatermarkBtn.disabled = false;
-            removeWatermarkBtn.textContent = 'Remove Watermark';
-        }
+        actionBtn.setConvertMode('Remove Watermark');
         successResults.style.display = 'none';
-    }
-
-    if (removeWatermarkBtn) {
-        removeWatermarkBtn.addEventListener('click', () => {
-            if (!pendingLottieData || !pendingOriginalContent) return;
-            const dataClone = JSON.parse(JSON.stringify(pendingLottieData));
-            processLottie(dataClone, pendingFilename, pendingOriginalContent);
-        });
     }
 
     function processLottie(data, filename, originalContent) {
@@ -313,26 +306,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const detailFilesize = document.getElementById('detail-filesize');
         if (detailFilesize) detailFilesize.textContent = formatBytes(cleanedSize);
 
-        if (removeWatermarkBtn) {
-            removeWatermarkBtn.disabled = true;
-            removeWatermarkBtn.textContent = 'Watermark Removed ✓';
-        }
+        actionBtn.setDownloadMode({
+            url: cleanedBlobUrl,
+            filename: originalFilename,
+            label: 'Download Cleaned JSON'
+        });
 
         // Update UI
-        if (cleanedDownloadWrap) cleanedDownloadWrap.style.display = 'block';
         successResults.style.display = 'block';
     }
-
-    downloadBtn.addEventListener('click', () => {
-        if (!cleanedBlobUrl) return;
-
-        const a = document.createElement('a');
-        a.href = cleanedBlobUrl;
-        a.download = originalFilename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-    });
 
     const convertToMp4Btn = document.getElementById('convert-to-mp4-btn');
     if (convertToMp4Btn) {

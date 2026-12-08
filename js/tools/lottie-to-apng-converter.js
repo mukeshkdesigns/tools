@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const beforePreviewWrap  = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
-    const outputDownloadWrap = document.getElementById('output-download-wrap');
     const previewStatusBadge = document.getElementById('preview-status-badge');
     const controlsTitle      = document.getElementById('controls-panel-title');
     const exportFormatBadge  = document.getElementById('export-format-badge');
@@ -24,11 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const qualitySelect      = document.getElementById('apng-quality-select');
     const convertBtn         = document.getElementById('convert-btn');
     const conversionErrorMsg = document.getElementById('conversion-error-msg');
-    const convertProgress    = window.createButtonProgress(convertBtn, {
+    const convertProgress    = utils.createSingleActionButton(convertBtn, {
         errorEl: conversionErrorMsg,
-        defaultText: 'Convert to APNG'
+        defaultLabel: 'Convert to APNG',
+        onAction: runConversion
     });
-    const downloadBtn        = document.getElementById('download-btn');
     const lottieContainer    = document.getElementById('lottie-render-container');
     const outputCanvas       = document.getElementById('render-canvas');
 
@@ -218,8 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to APNG');
         if (convertBtn && currentJsonData) {
             convertBtn.style.display = 'inline-flex';
         }
@@ -231,7 +229,6 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
 
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
@@ -253,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lottiePreview) lottiePreview.load(previewBlobUrl);
 
         syncModeUI();
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to APNG');
         if (apngBlobUrl) {
             URL.revokeObjectURL(apngBlobUrl);
             apngBlobUrl = null;
@@ -280,10 +277,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
     syncModeUI();
 
-    convertBtn.addEventListener('click', async () => {
+    async function runConversion() {
         if (!currentJsonData) return;
         const isTransparent = isTransparentMode();
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         convertProgress.start('Preparing APNG encoder...');
         convertProgress.update(5, 'Loading Lottie engine...');
 
@@ -371,20 +367,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 apngResultImg.style.background = isTransparent ? 'transparent' : '#ffffff';
                 apngResultImg.src = apngBlobUrl;
             }
-            if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
 
-            convertProgress.reset();
-
-            if (downloadBtn) {
-                downloadBtn.onclick = () => {
-                    const a = document.createElement('a');
-                    a.href = apngBlobUrl;
-                    a.download = currentFilename.replace(/\.json$/i, '') + '.png';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                };
-            }
+            convertProgress.setDownloadMode({
+                url: apngBlobUrl,
+                filename: currentFilename.replace(/\.json$/i, '') + '.png',
+                label: 'Download APNG'
+            });
         } catch (err) {
             console.error('[LOTTIE→APNG]', err);
             convertProgress.error((err instanceof Error) ? err.message : String(err));
@@ -394,6 +382,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             lottieContainer.innerHTML = '';
         }
-    });
+    }
 });
 

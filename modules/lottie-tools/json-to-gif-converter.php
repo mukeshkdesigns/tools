@@ -108,8 +108,6 @@ include 'common/header.php';
           </div>
         </div>
       </div>
-
-      <?php renderLottieDownloadButton('Download GIF'); ?>
     </section>
 
   </div>

@@ -15,9 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const optModeHint          = document.getElementById('opt-mode-hint');
     const optimizationErrorMsg = document.getElementById('optimization-error-msg');
     const triggerBtn           = document.getElementById('trigger-optimization-btn');
-    const optProgress          = window.createButtonProgress(triggerBtn, {
+    const optProgress          = utils.createSingleActionButton(triggerBtn, {
         errorEl: optimizationErrorMsg,
-        defaultText: 'Optimize Animation'
+        defaultLabel: 'Optimize Animation',
+        onAction: runOptimization
     });
 
     // Right Preview & Output Elements
@@ -25,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const lottieOriginal       = document.getElementById('lottie-original');
     const lottieOptimized      = document.getElementById('lottie-optimized');
     const outputDownloadWrap   = document.getElementById('output-download-wrap');
-    const downloadBtn          = document.getElementById('download-btn');
     const successResults       = document.getElementById('success-results');
 
     // UI Elements for stats
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
             optimizedBlobUrl = null;
         }
         globalOptimizedJsonStr = null;
-        optProgress.reset();
+        optProgress.setConvertMode('Optimize Animation');
     }
 
     function loadLottieData(parsed, filename, rawContent) {
@@ -144,19 +144,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    triggerBtn.addEventListener('click', async () => {
+    async function runOptimization() {
         if (!currentLottieData) return;
         optProgress.start('Optimizing...');
 
         try {
             const dataClone = JSON.parse(JSON.stringify(currentLottieData));
             await optimizeLottie(dataClone, originalFilename, currentOriginalSize);
-            optProgress.reset();
+            optProgress.setDownloadMode({
+                url: optimizedBlobUrl,
+                filename: downloadFilename,
+                label: 'Download Optimized JSON'
+            });
         } catch (err) {
             console.error(err);
             optProgress.error((err instanceof Error) ? err.message : String(err));
         }
-    });
+    }
 
     async function optimizeLottie(data, filename, originalSize) {
         if (!data || typeof data !== 'object') {
@@ -299,18 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lottieOptimized) lottieOptimized.load(optimizedBlobUrl);
         if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
         if (successResults) successResults.style.display = 'block';
-    }
-
-    if (downloadBtn) {
-        downloadBtn.addEventListener('click', () => {
-            if (!optimizedBlobUrl) return;
-            const a = document.createElement('a');
-            a.href = optimizedBlobUrl;
-            a.download = downloadFilename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        });
     }
 
     const convertToMp4Btn = document.getElementById('convert-to-mp4-btn');

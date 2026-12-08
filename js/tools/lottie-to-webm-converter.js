@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const beforePreviewFrame = document.getElementById('before-preview-frame');
     const sourceAspectBox  = document.getElementById('source-aspect-box');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
-    const outputDownloadWrap = document.getElementById('output-download-wrap');
     const previewStatusBadge = document.getElementById('preview-status-badge');
     const controlsTitle      = document.getElementById('controls-panel-title');
     const exportFormatBadge  = document.getElementById('export-format-badge');
@@ -25,11 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const qualitySelect      = document.getElementById('webm-quality-select');
     const convertBtn         = document.getElementById('convert-btn');
     const conversionErrorMsg = document.getElementById('conversion-error-msg');
-    const convertProgress    = window.createButtonProgress(convertBtn, {
+    const convertProgress    = utils.createSingleActionButton(convertBtn, {
         errorEl: conversionErrorMsg,
-        defaultText: 'Convert to WebM'
+        defaultLabel: 'Convert to WebM',
+        onAction: runConversion
     });
-    const downloadBtn        = document.getElementById('download-btn');
     const lottieContainer    = document.getElementById('lottie-render-container');
     const outputCanvas       = document.getElementById('render-canvas');
 
@@ -86,8 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to WebM');
         if (convertBtn && currentJsonData) {
             convertBtn.style.display = 'inline-flex';
         }
@@ -99,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
 
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
@@ -126,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         syncModeUI();
         requestAnimationFrame(updateAspectBox);
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to WebM');
         if (videoBlobUrl) {
             URL.revokeObjectURL(videoBlobUrl);
             videoBlobUrl = null;
@@ -153,10 +150,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (qualitySelect) qualitySelect.addEventListener('change', resetForReconvert);
     syncModeUI();
 
-    convertBtn.addEventListener('click', async () => {
+    async function runConversion() {
         if (!currentJsonData) return;
         const isTransparent = isTransparentMode();
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         convertProgress.start('Preparing WebM encoder...');
         convertProgress.update(5, 'Loading WebM encoder...');
 
@@ -287,20 +283,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 webmResultVideo.src = videoBlobUrl;
                 webmResultVideo.play().catch(() => {});
             }
-            if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
 
-            convertProgress.reset();
-
-            if (downloadBtn) {
-                downloadBtn.onclick = () => {
-                    const a = document.createElement('a');
-                    a.href = videoBlobUrl;
-                    a.download = currentFilename.replace(/\.json$/i, '') + '.webm';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                };
-            }
+            convertProgress.setDownloadMode({
+                url: videoBlobUrl,
+                filename: currentFilename.replace(/\.json$/i, '') + '.webm',
+                label: 'Download WebM'
+            });
         } catch (err) {
             console.error('[LOTTIE→WEBM]', err);
             convertProgress.error((err instanceof Error) ? err.message : String(err));
@@ -317,6 +305,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 try { await ffmpeg.deleteFile('output.webm'); } catch (e) {}
             }
         }
-    });
+    }
 });
 

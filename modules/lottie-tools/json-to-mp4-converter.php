@@ -132,8 +132,6 @@ include 'common/header.php';
           </div>
         </div>
       </div>
-
-      <?php renderLottieDownloadButton('Download MP4', 'output-download-wrap', 'download-btn-label'); ?>
     </section>
 
   </div>

@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
         rasterizeSVG,
         bindLottieUpload,
         readTransferJson,
-        setRightPreviewMode
+        setRightPreviewMode,
+        createSingleActionButton
     } = window.MkdLottieUtils;
     // --- DOM REFS ---
     const dropZone           = document.getElementById('drop-zone');
@@ -21,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const beforePreviewWrap  = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
-    const outputDownloadWrap = document.getElementById('output-download-wrap');
     const previewStatusBadge = document.getElementById('preview-status-badge');
     const controlsTitle      = document.getElementById('controls-panel-title');
     const exportFormatBadge  = document.getElementById('export-format-badge');
@@ -33,11 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const transparentCheck   = document.getElementById('gif-transparent');
 
     const convertBtn         = document.getElementById('convert-btn');
-    const downloadBtn        = document.getElementById('download-btn');
     const conversionErrorMsg = document.getElementById('conversion-error-msg');
-    const convertProgress    = window.createButtonProgress(convertBtn, {
+    const convertProgress    = createSingleActionButton(convertBtn, {
         errorEl: conversionErrorMsg,
-        defaultText: 'Convert to GIF'
+        defaultLabel: 'Convert to GIF',
+        onAction: runConversion
     });
 
     // Render elements
@@ -95,7 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
 
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
@@ -140,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lottiePreview) lottiePreview.load(previewBlobUrl);
 
         syncBackgroundUI();
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to GIF');
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
         if (convertBtn) convertBtn.style.display = 'inline-flex';
     }
@@ -158,9 +157,8 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to GIF');
         if (convertBtn && currentJsonData) {
             convertBtn.style.display = 'inline-flex';
         }
@@ -192,9 +190,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- CONVERSION ENGINE ---
-    convertBtn.addEventListener('click', async () => {
+    async function runConversion() {
         if (!currentJsonData) return;
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         convertProgress.start('Initializing encoder...');
         updateProgress(5, 'Initializing encoder...');
 
@@ -318,9 +315,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     gifResultImg.style.background = isTransparent ? 'transparent' : '#ffffff';
                     gifResultImg.src = gifBlobUrl;
                 }
-                if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
 
-                convertProgress.reset();
+                convertProgress.setDownloadMode({
+                    url: gifBlobUrl,
+                    filename: currentFilename.replace(/\.json$/i, '') + '.gif',
+                    label: 'Download GIF'
+                });
                 URL.revokeObjectURL(workerUrl);
             });
 
@@ -330,17 +330,5 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error(err);
             showConversionError((err instanceof Error) ? err.message : String(err));
         }
-    });
-
-    if (downloadBtn) {
-        downloadBtn.addEventListener('click', () => {
-            if (!gifBlobUrl) return;
-            const a = document.createElement('a');
-            a.href = gifBlobUrl;
-            a.download = currentFilename.replace(/\.json$/i, '') + '.gif';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        });
     }
 });

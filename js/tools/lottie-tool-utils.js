@@ -289,6 +289,112 @@
     }
   }
 
+  const DOWNLOAD_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+
+  /**
+   * Triggers a client-side file download from an object URL or data URL.
+   * @param {string} url
+   * @param {string} filename
+   */
+  function triggerFileDownload(url, filename) {
+    if (!url) return;
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename || 'animation';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  /**
+   * Binds a single Convert/Process button that transitions into Download mode on completion
+   * and reverts cleanly when settings change or a new file is uploaded.
+   * @param {HTMLButtonElement|null} button
+   * @param {Object} opts
+   */
+  function createSingleActionButton(button, opts = {}) {
+    let currentDefault = opts.defaultLabel || (button ? button.textContent.trim() : '');
+    const progress = (typeof global.createButtonProgress === 'function')
+      ? global.createButtonProgress(button, { errorEl: opts.errorEl || null, defaultText: currentDefault })
+      : { setDefaultText() {}, start() {}, update() {}, reset() {}, error() {} };
+
+    let downloadPayload = null;
+
+    function getLabelEl() {
+      return button ? button.querySelector('.btn-progress-label') : null;
+    }
+
+    function setDefaultText(text) {
+      currentDefault = text;
+      if (!downloadPayload) {
+        progress.setDefaultText(text);
+      }
+    }
+
+    function setConvertMode(nextLabel) {
+      downloadPayload = null;
+      if (nextLabel) currentDefault = nextLabel;
+      progress.setDefaultText(currentDefault);
+      progress.reset();
+      if (button) {
+        button.classList.remove('is-download-ready');
+        button.disabled = false;
+      }
+      const lbl = getLabelEl();
+      if (lbl) lbl.textContent = currentDefault;
+    }
+
+    function setDownloadMode({ url, filename, label }) {
+      downloadPayload = { url, filename };
+      progress.reset();
+      if (button) {
+        button.classList.add('is-download-ready');
+        button.disabled = false;
+      }
+      const lbl = getLabelEl();
+      const text = label || 'Download';
+      if (lbl) {
+        const span = document.createElement('span');
+        span.textContent = text;
+        lbl.innerHTML = DOWNLOAD_ICON_SVG;
+        lbl.appendChild(span);
+      } else if (button) {
+        const span = document.createElement('span');
+        span.textContent = text;
+        button.innerHTML = DOWNLOAD_ICON_SVG;
+        button.appendChild(span);
+      }
+    }
+
+    if (button && typeof opts.onAction === 'function') {
+      button.addEventListener('click', () => {
+        if (downloadPayload && downloadPayload.url) {
+          triggerFileDownload(downloadPayload.url, downloadPayload.filename);
+          return;
+        }
+        opts.onAction();
+      });
+    }
+
+    return {
+      setDefaultText,
+      start: (msg) => {
+        downloadPayload = null;
+        if (button) button.classList.remove('is-download-ready');
+        progress.start(msg);
+      },
+      update: progress.update,
+      reset: () => setConvertMode(),
+      error: (msg) => {
+        downloadPayload = null;
+        if (button) button.classList.remove('is-download-ready');
+        progress.error(msg);
+      },
+      setConvertMode,
+      setDownloadMode
+    };
+  }
+
   global.MkdLottieUtils = {
     formatBytes,
     loadScript,
@@ -300,6 +406,8 @@
     readTransferJson,
     writeTransferJson,
     fitSourceAspectBox,
-    setRightPreviewMode
+    setRightPreviewMode,
+    triggerFileDownload,
+    createSingleActionButton
   };
 })(window);

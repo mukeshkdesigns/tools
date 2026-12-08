@@ -98,8 +98,6 @@ include 'common/header.php';
           </div>
         </div>
       </div>
-
-      <?php renderLottieDownloadButton('Download WebM'); ?>
     </section>
 
   </div>

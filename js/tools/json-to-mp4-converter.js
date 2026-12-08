@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
         bindLottieUpload,
         readTransferJson,
         fitSourceAspectBox,
-        setRightPreviewMode
+        setRightPreviewMode,
+        createSingleActionButton
     } = window.MkdLottieUtils;
     // --- DOM REFS ---
     const dropZone          = document.getElementById('drop-zone');
@@ -24,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const beforePreviewFrame = document.getElementById('before-preview-frame');
     const sourceAspectBox = document.getElementById('source-aspect-box');
     const outputPreviewFrame = document.getElementById('output-preview-frame');
-    const outputDownloadWrap = document.getElementById('output-download-wrap');
     const previewStatusBadge = document.getElementById('preview-status-badge');
     const controlsTitle     = document.getElementById('controls-panel-title');
     const exportFormatBadge = document.getElementById('export-format-badge');
@@ -38,12 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const speedSelect       = document.getElementById('mp4-speed-select');
     const convertBtn        = document.getElementById('convert-btn');
     const conversionErrorMsg = document.getElementById('conversion-error-msg');
-    const convertProgress   = window.createButtonProgress(convertBtn, {
+    const convertProgress   = createSingleActionButton(convertBtn, {
         errorEl: conversionErrorMsg,
-        defaultText: 'Convert to MP4'
+        defaultLabel: 'Convert to MP4',
+        onAction: runConversion
     });
-    const downloadBtn       = document.getElementById('download-btn');
-    const downloadBtnLabel  = document.getElementById('download-btn-label');
     const lottieContainer   = document.getElementById('lottie-render-container');
     const outputCanvas      = document.getElementById('render-canvas');
 
@@ -77,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
 
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
@@ -105,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
         syncModeUI();
         requestAnimationFrame(updateAspectBox);
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to MP4');
         if (convertBtn) convertBtn.style.display = 'inline-flex';
         if (videoBlobUrl) { URL.revokeObjectURL(videoBlobUrl); videoBlobUrl = null; }
     }
@@ -208,9 +206,6 @@ document.addEventListener('DOMContentLoaded', () => {
             customBgHex.textContent = String(customBgPicker.value || '#111827').toUpperCase();
         }
         convertProgress.setDefaultText('Convert to MP4');
-        if (downloadBtnLabel) {
-            downloadBtnLabel.textContent = 'Download MP4';
-        }
         if (sourceAspectBox) {
             sourceAspectBox.style.background = bgColor;
             sourceAspectBox.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.12)';
@@ -246,9 +241,8 @@ document.addEventListener('DOMContentLoaded', () => {
             previewStatusBadge.textContent = 'Source Lottie';
             previewStatusBadge.style.display = 'inline-flex';
         }
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         if (conversionErrorMsg) conversionErrorMsg.style.display = 'none';
-        convertProgress.reset();
+        convertProgress.setConvertMode('Convert to MP4');
         if (convertBtn && currentJsonData) {
             convertBtn.style.display = 'inline-flex';
             syncModeUI();
@@ -262,10 +256,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     if (customBgPicker) {
-        customBgPicker.addEventListener('input', () => {
+        const handlePickerChange = () => {
             syncModeUI();
             resetForReconvert();
-        });
+        };
+        customBgPicker.addEventListener('input', handlePickerChange);
+        customBgPicker.addEventListener('change', handlePickerChange);
     }
     if (qualitySelect) {
         qualitySelect.addEventListener('change', () => {
@@ -443,9 +439,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- CONVERSION ENGINE (WebCodecs MP4) ---
-    convertBtn.addEventListener('click', async () => {
+    async function runConversion() {
+        if (!currentJsonData) return;
         convertProgress.start('Converting to MP4...');
-        if (outputDownloadWrap) outputDownloadWrap.style.display = 'none';
         updateProgress(5, 'Checking browser...');
 
         try {
@@ -540,23 +536,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 mp4ResultVideo.src = videoBlobUrl;
                 mp4ResultVideo.play().catch(() => {});
             }
-            if (outputDownloadWrap) outputDownloadWrap.style.display = 'block';
 
-            convertProgress.reset();
             syncModeUI();
-
-            downloadBtn.onclick = () => {
-                const a = document.createElement('a');
-                a.href = videoBlobUrl;
-                a.download = currentFilename.replace(/\.json$/i, '') + '.mp4';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-            };
+            convertProgress.setDownloadMode({
+                url: videoBlobUrl,
+                filename: currentFilename.replace(/\.json$/i, '') + '.mp4',
+                label: 'Download MP4'
+            });
 
         } catch (err) {
             console.error('[JSON→MP4]', err);
             showConversionError((err instanceof Error) ? err.message : String(err));
         }
-    });
+    }
 });
