@@ -52,18 +52,10 @@ include 'common/header.php';
         <div class="editor-settings-box" style="margin-bottom: var(--space-4);">
           <div class="bg-rem-header-row">
             <label class="editor-section-label" style="margin: 0;">Layers to Remove</label>
-            <button type="button" id="bg-show-all-btn" class="bg-rem-toggle-link">Show visual layers</button>
+            <button type="button" id="bg-show-all-btn" class="bg-rem-toggle-link">View all layers</button>
           </div>
           <p id="bg-detection-summary" class="bg-rem-summary">Scanning animation layers...</p>
-          <div id="bg-candidates-list" class="bg-rem-list" role="group" aria-label="Select layers to remove"></div>
-
-          <div class="bg-rem-backdrop-row">
-            <span class="bg-rem-backdrop-label">Preview Checkerboard</span>
-            <div class="bg-rem-backdrop-pills" role="group" aria-label="Preview checkerboard theme">
-              <button type="button" class="bg-rem-backdrop-btn is-active" data-checker="light">Light</button>
-              <button type="button" class="bg-rem-backdrop-btn" data-checker="dark">Dark</button>
-            </div>
-          </div>
+          <div id="bg-candidates-list" class="bg-rem-list" role="group" aria-label="Toggle layer visibility for removal"></div>
         </div>
 
         <p id="bg-action-error" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
@@ -76,7 +68,13 @@ include 'common/header.php';
     <section class="editor-preview-panel" aria-label="Transparent Animation Preview">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title">Animation Preview</h2>
-        <span class="mkd-badge" id="preview-status-badge" style="display: none;">Source Lottie</span>
+        <div class="bg-rem-preview-header-actions">
+          <div id="bg-preview-checker-toggle" class="bg-rem-backdrop-pills" role="group" aria-label="Preview checkerboard theme" style="display: none;">
+            <button type="button" class="bg-rem-backdrop-btn is-active" data-checker="light" title="Light checkerboard">Light</button>
+            <button type="button" class="bg-rem-backdrop-btn" data-checker="dark" title="Dark checkerboard">Dark</button>
+          </div>
+          <span class="mkd-badge" id="preview-status-badge" style="display: none;">Source Lottie</span>
+        </div>
       </div>
 
       <div class="editor-stage stage-direct">

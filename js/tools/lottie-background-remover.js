@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const showAllBtn        = document.getElementById('bg-show-all-btn');
     const summaryEl         = document.getElementById('bg-detection-summary');
     const candidatesListEl  = document.getElementById('bg-candidates-list');
+    const checkerToggleWrap = document.getElementById('bg-preview-checker-toggle');
     const backdropBtns      = document.querySelectorAll('.bg-rem-backdrop-btn');
     const actionErrorEl     = document.getElementById('bg-action-error');
     const removeBgBtn       = document.getElementById('remove-bg-btn');
@@ -37,6 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
         4: 'Shape',
         5: 'Text'
     };
+
+    const EYE_OPEN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    const EYE_OFF_SVG  = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
 
     let currentData = null;
     let currentFilename = 'animation.json';
@@ -397,51 +401,71 @@ document.addEventListener('DOMContentLoaded', () => {
             : candidates.filter((c) => c.isLikelyBg || selectedKeys.has(c.key));
 
         if (showAllBtn) {
-            showAllBtn.textContent = showAllLayers ? 'Show detected only' : 'Show visual layers';
+            showAllBtn.textContent = showAllLayers ? 'Show detected only' : 'View all layers';
         }
 
         const selectedCount = selectedKeys.size;
+        const likelyCount = candidates.filter((c) => c.isLikelyBg).length;
         if (summaryEl) {
-            const likelyCount = candidates.filter((c) => c.isLikelyBg).length;
             if (likelyCount > 0) {
                 summaryEl.textContent = selectedCount > 0
-                    ? `${selectedCount} checked layer${selectedCount > 1 ? 's' : ''} hidden live in preview. Click Remove Background to save.`
-                    : `${likelyCount} background layer${likelyCount > 1 ? 's' : ''} found. Check to hide & remove cleanly.`;
+                    ? `${selectedCount} layer${selectedCount > 1 ? 's' : ''} hidden live. Click the eye icon to toggle or Remove Background to save.`
+                    : `${likelyCount} background layer${likelyCount > 1 ? 's' : ''} found. Click the eye icon to hide & remove.`;
+                summaryEl.style.marginBottom = '';
             } else {
-                summaryEl.textContent = 'Already transparent. Check any layer below to hide and remove it live.';
+                summaryEl.textContent = showAllLayers
+                    ? 'Click the eye icon on any layer to hide & remove it live.'
+                    : 'No background layer detected.';
+                summaryEl.style.marginBottom = showAllLayers ? '' : '0';
             }
         }
 
         if (visible.length === 0) {
-            candidatesListEl.innerHTML = '<div class="bg-rem-empty">No solid full-canvas background detected (checkerboard areas are already transparent). Click <strong>Show visual layers</strong> above to inspect every layer.</div>';
+            candidatesListEl.innerHTML = '';
+            candidatesListEl.style.display = 'none';
             return;
         }
+        candidatesListEl.style.display = 'flex';
 
         candidatesListEl.innerHTML = visible.map((item) => {
-            const checked = selectedKeys.has(item.key);
+            const isHidden = selectedKeys.has(item.key);
             const swatchStyle = item.color
                 ? `background: ${escapeHtml(item.color)};`
                 : 'background: linear-gradient(135deg, #e5e7eb 25%, #9ca3af 100%);';
             return `
-                <label class="bg-rem-item${checked ? ' is-selected' : ''}">
-                    <input type="checkbox" class="bg-rem-checkbox" data-bg-key="${escapeHtml(item.key)}"${checked ? ' checked' : ''}>
+                <div class="bg-rem-item${isHidden ? ' is-selected' : ''}" data-bg-key="${escapeHtml(item.key)}" role="button" tabindex="0" aria-pressed="${isHidden ? 'true' : 'false'}">
                     <span class="bg-rem-swatch" style="${swatchStyle}" aria-hidden="true"></span>
                     <span class="bg-rem-meta">
                         <span class="bg-rem-name">${escapeHtml(item.label)}</span>
                         <span class="bg-rem-sub">${escapeHtml(item.sub)}</span>
                     </span>
-                </label>
+                    <button type="button" class="bg-rem-eye-btn${isHidden ? ' is-hidden' : ''}" data-bg-key="${escapeHtml(item.key)}" title="${isHidden ? 'Restore layer (currently hidden/removed)' : 'Hide & remove layer'}" aria-label="${isHidden ? 'Show layer' : 'Hide and remove layer'}">${isHidden ? EYE_OFF_SVG : EYE_OPEN_SVG}</button>
+                </div>
             `;
         }).join('');
 
-        candidatesListEl.querySelectorAll('.bg-rem-checkbox').forEach((cb) => {
-            cb.addEventListener('change', () => {
-                const k = cb.dataset.bgKey;
-                if (!k) return;
-                if (cb.checked) selectedKeys.add(k);
-                else selectedKeys.delete(k);
-                resetToLivePreview();
-                renderCandidateList();
+        function toggleLayerKey(k) {
+            if (!k) return;
+            if (selectedKeys.has(k)) selectedKeys.delete(k);
+            else selectedKeys.add(k);
+            resetToLivePreview();
+            renderCandidateList();
+        }
+
+        candidatesListEl.querySelectorAll('.bg-rem-item').forEach((row) => {
+            row.addEventListener('click', () => toggleLayerKey(row.dataset.bgKey));
+            row.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleLayerKey(row.dataset.bgKey);
+                }
+            });
+        });
+
+        candidatesListEl.querySelectorAll('.bg-rem-eye-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleLayerKey(btn.dataset.bgKey);
             });
         });
     }
@@ -461,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         candidates = scanBackgroundCandidates(parsed);
         selectedKeys = new Set(candidates.filter((c) => c.isLikelyBg).map((c) => c.key));
-        showAllLayers = selectedKeys.size === 0;
+        showAllLayers = false;
 
         // Auto-pick Dark Checkerboard if any auto-removed background is dark (so white text stays visible!)
         const hasDarkBgRemoved = candidates.some((c) => selectedKeys.has(c.key) && isDarkHex(c.color));
@@ -486,6 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'block';
         if (bgRemovalSection) bgRemovalSection.style.display = 'block';
+        if (checkerToggleWrap) checkerToggleWrap.style.display = 'inline-flex';
 
         renderCandidateList();
         resetToLivePreview();
@@ -494,7 +519,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function applyBackgroundRemoval() {
         if (!currentData) return;
         if (selectedKeys.size === 0) {
-            actionBtn.error('Select at least one layer to remove.');
+            actionBtn.error('Click the eye icon on at least one layer to hide & remove it.');
             return;
         }
         if (actionErrorEl) actionErrorEl.style.display = 'none';
