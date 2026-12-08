@@ -33,7 +33,7 @@
 <?php if (!empty($content['faqs']) && is_array($content['faqs'])): ?>
   <section class="seo-content">
     <div class="faq-section">
-      <h2>Frequently Asked Questions</h2>
+      <h2><?= htmlspecialchars($content['faqHeading'] ?? 'Frequently Asked Questions') ?></h2>
       <?php foreach ($content['faqs'] as $faq): ?>
         <?php
           $faqQ = $faq['question'] ?? ($faq['q'] ?? '');
