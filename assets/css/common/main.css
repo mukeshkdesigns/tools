@@ -1661,14 +1661,18 @@ textarea {
 }
 
 .mp4-settings-row .mkd-select-menu {
+  left: 0;
+  right: 0;
+  width: 100%;
   min-width: 100%;
-  width: max-content;
-  max-width: min(290px, calc(100vw - 2.5rem));
+  padding: 0.35rem;
+  gap: 3px;
 }
 
-.mp4-settings-row > div:nth-child(even) .mkd-select-menu {
-  left: auto;
-  right: 0;
+.mp4-settings-row .mkd-select-option {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.82rem;
+  gap: 0.45rem;
 }
 
 .mp4-custom-bg-wrap {

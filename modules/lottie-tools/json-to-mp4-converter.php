@@ -44,7 +44,7 @@ include 'common/header.php';
       </div>
 
       <!-- File Upload -->
-      <?php renderLottieUploadDropzone('Drop your .json animation here or browse to export crisp MP4 or transparent WebM video.'); ?>
+      <?php renderLottieUploadDropzone('Drop your .json animation here or browse to export crisp MP4 video.'); ?>
 
       <!-- Uploaded File Info Card -->
       <?php renderLottieFileInfoCard(); ?>
@@ -55,10 +55,8 @@ include 'common/header.php';
           <div>
             <label for="bg-color-select" class="editor-section-label">Background</label>
             <select id="bg-color-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="white" selected>White (MP4)</option>
-              <option value="black">Black (MP4)</option>
-              <option value="custom">Custom Color (MP4)</option>
-              <option value="transparent">Transparent (WebM)</option>
+              <option value="original" selected>Original Color</option>
+              <option value="custom">Custom Color</option>
             </select>
           </div>
 
@@ -68,7 +66,7 @@ include 'common/header.php';
               <option value="original" selected>Original Size</option>
               <option value="hd">HD 720p (1280×720)</option>
               <option value="fhd">Full HD (1920×1080)</option>
-              <option value="portrait">Vertical / Reels (1080×1920)</option>
+              <option value="portrait">Vertical (1080×1920)</option>
               <option value="square">Square 1:1 (1080×1080)</option>
               <option value="4k">4K UHD (3840×2160)</option>
             </select>
@@ -121,7 +119,7 @@ include 'common/header.php';
         <?php renderLottieEmptyPreviewState(
           'Video Canvas',
           'Converted Video Preview',
-          'Upload a Lottie .json file on the left, then click Convert to preview and download your MP4 or transparent WebM video.',
+          'Upload a Lottie .json file on the left, then click Convert to preview and download your MP4 video.',
           '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>'
         ); ?>
 
