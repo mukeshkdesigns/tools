@@ -51,7 +51,7 @@ include 'common/header.php';
           <div>
             <label for="bg-mode-select" class="editor-section-label">Background</label>
             <select id="bg-mode-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="transparent" selected>Transparent (Alpha)</option>
+              <option value="transparent" selected>Transparent</option>
               <option value="solid">Original Color</option>
               <option value="custom">Custom Color</option>
             </select>

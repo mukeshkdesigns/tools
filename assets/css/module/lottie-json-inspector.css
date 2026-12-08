@@ -1,12 +1,22 @@
-/* Lottie JSON Inspector Module Styles (Minimal & Uncluttered) */
+/* Lottie JSON Inspector Module Styles (Controls Left, Pure Preview Right) */
+
+.inspector-workspace {
+  align-items: start;
+}
+
+.inspector-preview-panel {
+  position: sticky;
+  top: var(--space-4);
+}
 
 .inspector-player-bar {
-  border-top: 1px solid var(--card-border);
-  background: var(--card-bg);
-  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-color);
+  padding: 0.7rem 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .inspector-player-row {
@@ -141,10 +151,10 @@
   flex: 1;
 }
 
-/* Single unified summary strip */
+/* Single unified summary strip (2x2 clean grid inside controls column) */
 .inspector-stats-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   background: var(--card-surface);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
@@ -152,12 +162,21 @@
 }
 
 .inspector-stat-cell {
-  padding: 0.75rem 0.9rem;
+  padding: 0.68rem 0.85rem;
   min-width: 0;
 }
 
 .inspector-stat-cell + .inspector-stat-cell {
   border-left: 1px solid var(--card-border);
+}
+
+.inspector-stat-cell:nth-child(3) {
+  border-left: none;
+  border-top: 1px solid var(--card-border);
+}
+
+.inspector-stat-cell:nth-child(4) {
+  border-top: 1px solid var(--card-border);
 }
 
 .inspector-stat-label {
@@ -475,16 +494,9 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 900px) {
-  .inspector-stats-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .inspector-stat-cell:nth-child(3) {
-    border-left: none;
-    border-top: 1px solid var(--card-border);
-  }
-  .inspector-stat-cell:nth-child(4) {
-    border-top: 1px solid var(--card-border);
+@media (max-width: 1024px) {
+  .inspector-preview-panel {
+    position: static;
   }
 }
 

@@ -51,7 +51,7 @@ include 'common/header.php';
           <div>
             <label for="bg-mode-select" class="editor-section-label">Background</label>
             <select id="bg-mode-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="transparent" selected>Transparent (Alpha)</option>
+              <option value="transparent" selected>Transparent</option>
               <option value="solid">Original Color</option>
               <option value="custom">Custom Color</option>
             </select>
@@ -65,6 +65,7 @@ include 'common/header.php';
               <option value="fhd">Full HD (1920×1080)</option>
               <option value="portrait">Vertical (1080×1920)</option>
               <option value="square">Square 1:1 (1080×1080)</option>
+              <option value="4k">4K UHD (3840×2160)</option>
             </select>
           </div>
 

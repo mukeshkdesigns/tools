@@ -248,7 +248,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', updateAspectBox);
 
     function resetForReconvert() {
-        if (apngResultImg) apngResultImg.removeAttribute('src');
+        if (apngResultImg) {
+            apngResultImg.classList.remove('is-transparent-canvas');
+            apngResultImg.removeAttribute('src');
+        }
+        if (outputPreviewFrame) {
+            outputPreviewFrame.classList.remove('is-matte-stage');
+        }
         if (apngBlobUrl) {
             URL.revokeObjectURL(apngBlobUrl);
             apngBlobUrl = null;
@@ -427,8 +433,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 previewStatusBadge.textContent = 'APNG Output';
                 previewStatusBadge.style.display = 'inline-flex';
             }
+            utils.syncOutputStagePreview({
+                outputPreviewFrame,
+                mediaEl: apngResultImg,
+                isTransparent
+            });
             if (apngResultImg) {
-                apngResultImg.style.background = 'transparent';
                 apngResultImg.src = apngBlobUrl;
             }
 

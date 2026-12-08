@@ -46,14 +46,16 @@ document.addEventListener('DOMContentLoaded', () => {
         hd:       { fw: 1280, fh: 720 },
         fhd:      { fw: 1920, fh: 1080 },
         portrait: { fw: 1080, fh: 1920 },
-        square:   { fw: 1080, fh: 1080 }
+        square:   { fw: 1080, fh: 1080 },
+        '4k':     { fw: 3840, fh: 2160 }
     };
     const WEBM_LABELS = {
         original: 'Original',
         hd:       'HD 720p',
         fhd:      'Full HD',
         portrait: 'Vertical',
-        square:   'Square 1:1'
+        square:   'Square 1:1',
+        '4k':     '4K UHD'
     };
 
     function getBgState() {
@@ -63,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateDynamicLabels() {
         if (!currentJsonData) return;
         const { jsonW, jsonH, fps } = utils.extractTiming(currentJsonData);
-        utils.updateResolutionOptions(qualitySelect, jsonW, jsonH, WEBM_LABELS, WEBM_PRESETS, 1920, true);
+        utils.updateResolutionOptions(qualitySelect, jsonW, jsonH, WEBM_LABELS, WEBM_PRESETS, 3840, true);
         utils.updateOriginalFpsOption(fpsSelect, Math.round(fps));
     }
 
@@ -94,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const jsonW = parseInt(currentJsonData.w, 10) || 800;
         const jsonH = parseInt(currentJsonData.h, 10) || 600;
         const qKey = qualitySelect ? qualitySelect.value : 'original';
-        const { fw, fh } = utils.computeContainLayout(jsonW, jsonH, qKey, WEBM_PRESETS, 1920, true);
+        const { fw, fh } = utils.computeContainLayout(jsonW, jsonH, qKey, WEBM_PRESETS, 3840, true);
         utils.fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, fw, fh);
     }
     window.addEventListener('resize', updateAspectBox);
@@ -102,8 +104,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function resetForReconvert() {
         if (webmResultVideo) {
             webmResultVideo.pause();
+            webmResultVideo.classList.remove('is-transparent-canvas');
             webmResultVideo.removeAttribute('src');
             webmResultVideo.load();
+        }
+        if (outputPreviewFrame) {
+            outputPreviewFrame.classList.remove('is-matte-stage');
         }
         if (videoBlobUrl) {
             URL.revokeObjectURL(videoBlobUrl);
@@ -215,8 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const fps = (Number.isFinite(selectedFps) && selectedFps > 0) ? selectedFps : srcFps;
             const speed = parseFloat(speedSelect && speedSelect.value ? speedSelect.value : '1') || 1;
             const qKey = qualitySelect ? qualitySelect.value : 'original';
-            const { fw, fh, drawW, drawH, offsetX, offsetY } = utils.computeContainLayout(jsonW, jsonH, qKey, WEBM_PRESETS, 1920, true);
-            const targetBitrate = Math.min(20_000_000, Math.max(2_500_000, Math.round(fw * fh * fps * 0.22)));
+            const { fw, fh, drawW, drawH, offsetX, offsetY } = utils.computeContainLayout(jsonW, jsonH, qKey, WEBM_PRESETS, 3840, true);
+            const targetBitrate = Math.min(35_000_000, Math.max(2_500_000, Math.round(fw * fh * fps * 0.22)));
 
             convertProgress.update(10, 'Loading FFmpeg core...');
             ffmpeg = await utils.ensureFFmpeg();
@@ -321,8 +327,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 previewStatusBadge.textContent = 'WebM Output';
                 previewStatusBadge.style.display = 'inline-flex';
             }
+            utils.syncOutputStagePreview({
+                outputPreviewFrame,
+                mediaEl: webmResultVideo,
+                isTransparent
+            });
             if (webmResultVideo) {
-                webmResultVideo.style.background = 'transparent';
                 webmResultVideo.src = videoBlobUrl;
                 webmResultVideo.play().catch(() => {});
             }

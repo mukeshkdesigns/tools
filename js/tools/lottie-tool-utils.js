@@ -482,6 +482,16 @@
     }
   }
 
+  function syncOutputStagePreview({ outputPreviewFrame, mediaEl, isTransparent }) {
+    if (outputPreviewFrame) {
+      outputPreviewFrame.classList.toggle('is-matte-stage', !!isTransparent);
+    }
+    if (mediaEl) {
+      mediaEl.classList.toggle('is-transparent-canvas', !!isTransparent);
+      mediaEl.style.background = isTransparent ? '' : 'transparent';
+    }
+  }
+
   global.MkdLottieUtils = {
     formatBytes,
     loadScript,
@@ -501,6 +511,7 @@
     updateOriginalFpsOption,
     resolveBgSetting,
     syncCustomBgUI,
-    syncSourceStagePreview
+    syncSourceStagePreview,
+    syncOutputStagePreview
   };
 })(window);

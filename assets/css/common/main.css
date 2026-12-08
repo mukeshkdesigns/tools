@@ -1135,7 +1135,8 @@ ul, ol {
   background-image: none !important;
 }
 
-.source-aspect-box.is-transparent-canvas {
+.source-aspect-box.is-transparent-canvas,
+.editor-preview-frame.direct-video-frame .is-transparent-canvas {
   background-color: var(--checker-b);
   background-image:
     linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),

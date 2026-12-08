@@ -8,10 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropLoaded         = document.getElementById('drop-zone-loaded');
     const beforePreviewWrap  = document.getElementById('before-preview-wrap');
     const beforePreviewFrame = document.getElementById('before-preview-frame');
+    const sourceAspectBox    = document.getElementById('source-aspect-box');
+    const previewStatusBadge = document.getElementById('preview-status-badge');
     const lottiePreview      = document.getElementById('lottie-preview');
     const loadedFilename     = document.getElementById('detail-filename');
     const detailFilesize     = document.getElementById('detail-filesize');
     const controlsTitle      = document.getElementById('controls-panel-title');
+    let activeBackdrop       = 'checkerboard';
 
     const speedBtn           = document.getElementById('inspector-speed-btn');
     const loopBtn            = document.getElementById('inspector-loop-btn');
@@ -368,6 +371,24 @@ document.addEventListener('DOMContentLoaded', () => {
         playBtn.setAttribute('aria-label', isPlaying ? 'Pause animation' : 'Play animation');
     }
 
+    function applyInspectorBackdrop() {
+        const speed = SPEED_STEPS[speedIndex];
+        if (activeBackdrop === 'white') {
+            utils.syncSourceStagePreview({ beforePreviewFrame, sourceAspectBox, lottiePreview, isTransparent: false, bgColor: '#ffffff', speed });
+        } else if (activeBackdrop === 'dark') {
+            utils.syncSourceStagePreview({ beforePreviewFrame, sourceAspectBox, lottiePreview, isTransparent: false, bgColor: '#111111', speed });
+        } else {
+            utils.syncSourceStagePreview({ beforePreviewFrame, sourceAspectBox, lottiePreview, isTransparent: true, bgColor: 'transparent', speed });
+        }
+    }
+
+    function updateAspectBox() {
+        if (!currentData) return;
+        const { jsonW, jsonH } = utils.extractTiming(currentData);
+        utils.fitSourceAspectBox(beforePreviewFrame, sourceAspectBox, jsonW, jsonH);
+    }
+    window.addEventListener('resize', updateAspectBox);
+
     function loadInspection(parsed, filename, rawText) {
         currentData = parsed;
         currentFilename = filename;
@@ -387,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        if (controlsTitle) controlsTitle.textContent = 'Animation Player';
+        if (controlsTitle) controlsTitle.textContent = 'Inspector & Playback';
         if (dropDefault) dropDefault.style.display = 'none';
         if (dropLoaded) dropLoaded.style.display = 'flex';
         if (uploadSection) uploadSection.style.flex = '0 0 auto';
@@ -400,7 +421,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (loadedFilename) loadedFilename.textContent = currentFilename;
         if (detailFilesize) detailFilesize.textContent = utils.formatBytes(byteSize);
 
-        if (previewEmptyState) previewEmptyState.style.display = 'none';
+        utils.setRightPreviewMode({ mode: 'source', playerEl: lottiePreview });
+        if (previewStatusBadge) {
+            previewStatusBadge.textContent = `${timing.jsonW}×${timing.jsonH} · ${timing.fps}fps`;
+            previewStatusBadge.style.display = 'inline-flex';
+        }
         if (activeStage) activeStage.style.display = 'flex';
         if (nextStepsWrap) nextStepsWrap.style.display = 'block';
 
@@ -422,6 +447,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { once: true });
             lottiePreview.load(previewBlobUrl);
         }
+        applyInspectorBackdrop();
+        requestAnimationFrame(updateAspectBox);
 
         if (statDimensions) statDimensions.textContent = `${timing.jsonW} × ${timing.jsonH}`;
         if (statTiming) statTiming.textContent = `${timing.durationSec.toFixed(2)}s · ${timing.fps}fps`;
@@ -508,19 +535,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     bgSwatches.forEach((btn) => {
         btn.addEventListener('click', () => {
-            if (!beforePreviewFrame) return;
             bgSwatches.forEach((s) => s.classList.remove('is-active'));
             btn.classList.add('is-active');
-            const val = btn.dataset.bg;
-            beforePreviewFrame.classList.remove('solid-bg-stage');
-            beforePreviewFrame.style.backgroundColor = '';
-            beforePreviewFrame.style.backgroundImage = '';
-            if (val === 'white') {
-                beforePreviewFrame.classList.add('solid-bg-stage');
-            } else if (val === 'dark') {
-                beforePreviewFrame.style.backgroundColor = '#111111';
-                beforePreviewFrame.style.backgroundImage = 'none';
-            }
+            activeBackdrop = btn.dataset.bg || 'checkerboard';
+            applyInspectorBackdrop();
         });
     });
 

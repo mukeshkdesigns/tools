@@ -201,7 +201,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function resetForReconvert() {
         if (gifResultImg) {
+            gifResultImg.classList.remove('is-transparent-canvas');
             gifResultImg.removeAttribute('src');
+        }
+        if (outputPreviewFrame) {
+            outputPreviewFrame.classList.remove('is-matte-stage');
         }
         if (gifBlobUrl) {
             URL.revokeObjectURL(gifBlobUrl);
@@ -262,6 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
             updateProgress(10, 'Loading worker...');
             const workerUrl = await getWorkerUrl();
 
+            const TRANSPARENT_KEY_HEX = 0xfe01fe;
             const gif = new GIF({
                 workers: 2,
                 quality: quality,
@@ -269,8 +274,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 height: fh,
                 repeat: Number.isFinite(repeat) ? repeat : 0,
                 workerScript: workerUrl,
-                transparent: isTransparent ? 'rgba(0,0,0,0)' : null,
-                background: isTransparent ? '#000000' : bgColor
+                transparent: isTransparent ? TRANSPARENT_KEY_HEX : null,
+                background: isTransparent ? '#fe01fe' : bgColor
             });
 
             updateProgress(15, 'Setting up rendering engine...');
@@ -309,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             outputCanvas.width = fw;
             outputCanvas.height = fh;
-            const outCtx = outputCanvas.getContext('2d');
+            const outCtx = outputCanvas.getContext('2d', { alpha: true, willReadFrequently: true });
 
             updateProgress(20, 'Capturing frames...');
 
@@ -330,7 +335,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     outCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
-                    gif.addFrame(outCtx, { copy: true, delay: frameDelay });
+                    if (isTransparent) {
+                        const frameData = outCtx.getImageData(0, 0, fw, fh);
+                        const px = frameData.data;
+                        for (let p = 0; p < px.length; p += 4) {
+                            if (px[p + 3] < 128) {
+                                px[p] = 254;
+                                px[p + 1] = 1;
+                                px[p + 2] = 254;
+                                px[p + 3] = 255;
+                            } else {
+                                if (px[p] === 254 && px[p + 1] === 1 && px[p + 2] === 254) {
+                                    px[p + 1] = 2;
+                                }
+                                px[p + 3] = 255;
+                            }
+                        }
+                        outCtx.putImageData(frameData, 0, 0);
+                    }
+
+                    gif.addFrame(outCtx, { copy: true, delay: frameDelay, dispose: isTransparent ? 2 : 1 });
 
                     if (i % 5 === 0 || i === framesToCapture - 1) {
                         const progress = 20 + Math.round(((i + 1) / framesToCapture) * 40);
@@ -358,8 +382,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     previewStatusBadge.textContent = 'GIF Output';
                     previewStatusBadge.style.display = 'inline-flex';
                 }
+                utils.syncOutputStagePreview({
+                    outputPreviewFrame,
+                    mediaEl: gifResultImg,
+                    isTransparent
+                });
                 if (gifResultImg) {
-                    gifResultImg.style.background = 'transparent';
                     gifResultImg.src = gifBlobUrl;
                 }
 

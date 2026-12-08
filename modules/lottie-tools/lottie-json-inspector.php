@@ -28,12 +28,12 @@ include 'common/header.php';
 
 <main class="main-content" style="grid-area: main;">
 
-<!-- ===================== ROW 2: TOOL WORKING AREA (Left: Upload/Playback, Right: JSON Inspector) ===================== -->
+<!-- ===================== ROW 2: TOOL WORKING AREA (Left: Upload/Controls/Inspector, Right: Pure Preview) ===================== -->
 <div class="tool-area editor-shell" id="tool-area">
-  <div class="editor-workspace">
+  <div class="editor-workspace inspector-workspace">
 
-    <!-- Left Column: Upload & Animation Playback -->
-    <section class="editor-controls-panel" aria-label="Upload Animation and Playback Controls">
+    <!-- Left Column: Upload, Playback Controls & JSON Inspector -->
+    <section class="editor-controls-panel" aria-label="Upload Animation, Playback Controls, and JSON Inspector">
       <div class="editor-panel-header">
         <h2 class="editor-panel-title" id="controls-panel-title">Upload Animation</h2>
         <span class="mkd-badge" id="export-format-badge">.JSON</span>
@@ -42,98 +42,101 @@ include 'common/header.php';
       <!-- File Upload -->
       <?php renderLottieUploadDropzone('Drop your .json animation here or browse to inspect layers, assets, and metadata.'); ?>
 
-      <!-- Uploaded JSON Player + Controls + File Details -->
-      <?php
-      $playerBarHtml = '
-      <div id="inspector-player-bar" class="inspector-player-bar">
-        <div class="inspector-player-row">
-          <button type="button" id="inspector-play-btn" class="inspector-icon-btn" aria-label="Pause animation" title="Play / Pause"></button>
-          <input type="range" id="inspector-scrubber" class="inspector-scrubber-slider" min="0" max="100" value="0" aria-label="Scrub animation frame">
-          <span id="inspector-frame-counter" class="inspector-frame-badge">0/0</span>
-        </div>
-        <div class="inspector-player-tools">
-          <div class="inspector-backdrop-group" role="group" aria-label="Preview backdrop">
-            <button type="button" class="inspector-bg-swatch swatch-checker is-active" data-bg="checkerboard" title="Checkerboard backdrop" aria-label="Checkerboard backdrop"></button>
-            <button type="button" class="inspector-bg-swatch swatch-white" data-bg="white" title="White backdrop" aria-label="White backdrop"></button>
-            <button type="button" class="inspector-bg-swatch swatch-dark" data-bg="dark" title="Dark backdrop" aria-label="Dark backdrop"></button>
+      <!-- Uploaded File Info Card -->
+      <?php renderLottieFileInfoCard(); ?>
+
+      <!-- Active Playback Settings & JSON Inspector (Left Panel) -->
+      <div id="inspector-stage-active" class="inspector-active-stage" style="display: none;">
+        <!-- Playback & Backdrop Settings -->
+        <div id="inspector-player-bar" class="inspector-player-bar">
+          <div class="inspector-player-row">
+            <button type="button" id="inspector-play-btn" class="inspector-icon-btn" aria-label="Pause animation" title="Play / Pause"></button>
+            <input type="range" id="inspector-scrubber" class="inspector-scrubber-slider" min="0" max="100" value="0" aria-label="Scrub animation frame">
+            <span id="inspector-frame-counter" class="inspector-frame-badge">0/0</span>
           </div>
-          <div class="inspector-player-toggles">
-            <button type="button" id="inspector-speed-btn" class="inspector-pill-btn" title="Change playback speed">1x</button>
-            <button type="button" id="inspector-loop-btn" class="inspector-pill-btn is-active" title="Toggle loop" aria-label="Toggle loop">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-            </button>
+          <div class="inspector-player-tools">
+            <div class="inspector-backdrop-group" role="group" aria-label="Preview backdrop">
+              <button type="button" class="inspector-bg-swatch swatch-checker is-active" data-bg="checkerboard" title="Transparent checkerboard" aria-label="Transparent checkerboard"></button>
+              <button type="button" class="inspector-bg-swatch swatch-white" data-bg="white" title="White backdrop" aria-label="White backdrop"></button>
+              <button type="button" class="inspector-bg-swatch swatch-dark" data-bg="dark" title="Dark backdrop" aria-label="Dark backdrop"></button>
+            </div>
+            <div class="inspector-player-toggles">
+              <button type="button" id="inspector-speed-btn" class="inspector-pill-btn" title="Change playback speed">1x</button>
+              <button type="button" id="inspector-loop-btn" class="inspector-pill-btn is-active" title="Toggle loop" aria-label="Toggle loop">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>';
-      renderLottieBeforePreviewCard('lottie-preview', false, $playerBarHtml);
-      ?>
+
+        <div class="inspector-stats-bar">
+          <div class="inspector-stat-cell">
+            <span class="inspector-stat-label">Resolution</span>
+            <span class="inspector-stat-value" id="stat-dimensions">-</span>
+          </div>
+          <div class="inspector-stat-cell">
+            <span class="inspector-stat-label">Duration</span>
+            <span class="inspector-stat-value" id="stat-timing">-</span>
+          </div>
+          <div class="inspector-stat-cell">
+            <span class="inspector-stat-label">Layers</span>
+            <span class="inspector-stat-value" id="stat-structure">-</span>
+          </div>
+          <div class="inspector-stat-cell">
+            <span class="inspector-stat-label">Spec &amp; Size</span>
+            <span class="inspector-stat-value" id="stat-version">-</span>
+          </div>
+        </div>
+
+        <div class="inspector-tabs" role="tablist">
+          <button type="button" class="inspector-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+          <button type="button" class="inspector-tab-btn" data-tab="layers" role="tab" aria-selected="false">Layers <span class="inspector-tab-count" id="tab-count-layers">0</span></button>
+          <button type="button" class="inspector-tab-btn" data-tab="assets" role="tab" aria-selected="false">Assets <span class="inspector-tab-count" id="tab-count-assets">0</span></button>
+          <button type="button" class="inspector-tab-btn" data-tab="raw" role="tab" aria-selected="false">Raw JSON</button>
+        </div>
+
+        <div id="tab-panel-overview" class="inspector-panel-body">
+          <div id="inspector-meta-grid" class="inspector-list-card"></div>
+          <div id="inspector-audit-list" class="inspector-list-card"></div>
+        </div>
+
+        <div id="tab-panel-layers" class="inspector-panel-body" style="display: none;">
+          <input type="text" id="layer-search-input" class="inspector-search-input" placeholder="Search layers by name, type, or index..." autocomplete="off">
+          <div id="inspector-layers-list" class="inspector-list-card inspector-list-scroll"></div>
+        </div>
+
+        <div id="tab-panel-assets" class="inspector-panel-body" style="display: none;">
+          <div id="inspector-assets-list" class="inspector-list-card inspector-list-scroll"></div>
+        </div>
+
+        <div id="tab-panel-raw" class="inspector-panel-body" style="display: none;">
+          <div class="inspector-actions-row">
+            <button type="button" id="copy-json-btn" class="btn btn-secondary btn-sm">Copy Formatted JSON</button>
+            <button type="button" id="download-pretty-btn" class="btn btn-primary btn-sm">Download Formatted .json</button>
+          </div>
+          <pre id="inspector-raw-pre" class="inspector-raw-pre"></pre>
+        </div>
+      </div>
     </section>
 
-    <!-- Right Column: Structured JSON Inspector -->
-    <section class="editor-preview-panel" aria-label="Lottie JSON Inspector Results">
+    <!-- Right Column: Pure Animation Preview Window -->
+    <section class="editor-preview-panel inspector-preview-panel" aria-label="Animation Preview">
       <div class="editor-panel-header">
-        <h2 class="editor-panel-title">JSON Inspector</h2>
+        <h2 class="editor-panel-title">Animation Preview</h2>
+        <span class="mkd-badge" id="preview-status-badge" style="display: none;">Source Lottie</span>
       </div>
 
       <div class="editor-stage stage-direct">
         <!-- Empty State -->
         <?php renderLottieEmptyPreviewState(
           'Inspector Canvas',
-          'Inspect Lottie Internals',
-          'Upload a Lottie .json file on the left to inspect layer hierarchy, embedded images, fonts, expressions, and animation stats.',
+          'Lottie Animation Preview',
+          'Upload a Lottie .json file on the left to preview the animation and inspect its layers, assets, and structure.',
           '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
         ); ?>
 
-        <!-- Active Inspector Stage -->
-        <div id="inspector-stage-active" class="inspector-active-stage" style="display: none;">
-          <div class="inspector-stats-bar">
-            <div class="inspector-stat-cell">
-              <span class="inspector-stat-label">Resolution</span>
-              <span class="inspector-stat-value" id="stat-dimensions">-</span>
-            </div>
-            <div class="inspector-stat-cell">
-              <span class="inspector-stat-label">Duration</span>
-              <span class="inspector-stat-value" id="stat-timing">-</span>
-            </div>
-            <div class="inspector-stat-cell">
-              <span class="inspector-stat-label">Layers</span>
-              <span class="inspector-stat-value" id="stat-structure">-</span>
-            </div>
-            <div class="inspector-stat-cell">
-              <span class="inspector-stat-label">Spec &amp; Size</span>
-              <span class="inspector-stat-value" id="stat-version">-</span>
-            </div>
-          </div>
-
-          <div class="inspector-tabs" role="tablist">
-            <button type="button" class="inspector-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
-            <button type="button" class="inspector-tab-btn" data-tab="layers" role="tab" aria-selected="false">Layers <span class="inspector-tab-count" id="tab-count-layers">0</span></button>
-            <button type="button" class="inspector-tab-btn" data-tab="assets" role="tab" aria-selected="false">Assets <span class="inspector-tab-count" id="tab-count-assets">0</span></button>
-            <button type="button" class="inspector-tab-btn" data-tab="raw" role="tab" aria-selected="false">Raw JSON</button>
-          </div>
-
-          <div id="tab-panel-overview" class="inspector-panel-body">
-            <div id="inspector-meta-grid" class="inspector-list-card"></div>
-            <div id="inspector-audit-list" class="inspector-list-card"></div>
-          </div>
-
-          <div id="tab-panel-layers" class="inspector-panel-body" style="display: none;">
-            <input type="text" id="layer-search-input" class="inspector-search-input" placeholder="Search layers by name, type, or index..." autocomplete="off">
-            <div id="inspector-layers-list" class="inspector-list-card inspector-list-scroll"></div>
-          </div>
-
-          <div id="tab-panel-assets" class="inspector-panel-body" style="display: none;">
-            <div id="inspector-assets-list" class="inspector-list-card inspector-list-scroll"></div>
-          </div>
-
-          <div id="tab-panel-raw" class="inspector-panel-body" style="display: none;">
-            <div class="inspector-actions-row">
-              <button type="button" id="copy-json-btn" class="btn btn-secondary btn-sm">Copy Formatted JSON</button>
-              <button type="button" id="download-pretty-btn" class="btn btn-primary btn-sm">Download Formatted .json</button>
-            </div>
-            <pre id="inspector-raw-pre" class="inspector-raw-pre"></pre>
-          </div>
-        </div>
+        <!-- Pure Preview Only -->
+        <?php renderLottieSourcePreview('lottie-preview'); ?>
       </div>
     </section>
 
