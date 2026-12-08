@@ -37,6 +37,9 @@ document.addEventListener('DOMContentLoaded', () => {
         5: 'Text'
     };
 
+    const EYE_OPEN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    const EYE_OFF_SVG  = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+
     let currentData = null;
     let currentFilename = 'animation.json';
     let sourceBlobUrl = null;
@@ -44,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let cleanedJsonStr = null;
     let candidates = [];
     let selectedKeys = new Set();
+    let peekHiddenKeys = new Set();
     let showAllLayers = false;
 
     const actionBtn = utils.createSingleActionButton(removeBgBtn, {
@@ -64,29 +68,55 @@ document.addEventListener('DOMContentLoaded', () => {
         return '#' + toHexComponent(arr[0] * mult) + toHexComponent(arr[1] * mult) + toHexComponent(arr[2] * mult);
     }
 
+    function getStaticOrFirstPair(val) {
+        if (!Array.isArray(val) || val.length === 0) return null;
+        if (typeof val[0] === 'number' && val.length >= 2) return [Math.abs(val[0]), Math.abs(val[1])];
+        if (val[0] && Array.isArray(val[0].s) && val[0].s.length >= 2) {
+            return [Math.abs(val[0].s[0]), Math.abs(val[0].s[1])];
+        }
+        return null;
+    }
+
     function inspectShapeProperties(shapes, compW, compH) {
         let fillHex = null;
+        let strokeHex = null;
+        let shapeKind = '';
+        let maxW = 0;
+        let maxH = 0;
+        let innerName = '';
         let coversCanvas = false;
         const stack = Array.isArray(shapes) ? [...shapes] : [];
 
         while (stack.length > 0) {
             const item = stack.pop();
             if (!item || typeof item !== 'object') continue;
+            if (!innerName && item.ty === 'gr' && item.nm && !/^group/i.test(item.nm)) {
+                innerName = item.nm;
+            }
             if (item.ty === 'fl' && item.c) {
                 const k = Array.isArray(item.c.k) ? item.c.k : null;
                 if (k && typeof k[0] === 'number' && !fillHex) {
                     fillHex = lottieColorToHex(k);
+                } else if (k && k[0] && Array.isArray(k[0].s) && !fillHex) {
+                    fillHex = lottieColorToHex(k[0].s);
+                }
+            } else if (item.ty === 'st' && item.c && !strokeHex) {
+                const k = Array.isArray(item.c.k) ? item.c.k : null;
+                if (k && typeof k[0] === 'number') {
+                    strokeHex = lottieColorToHex(k);
                 }
             } else if (item.ty === 'gf' && item.g && item.g.k && Array.isArray(item.g.k.k) && !fillHex) {
                 const gk = item.g.k.k;
                 if (gk.length >= 4 && typeof gk[1] === 'number') {
                     fillHex = lottieColorToHex([gk[1], gk[2], gk[3]]);
                 }
-            } else if (item.ty === 'rc' && item.s && item.s.k) {
-                const sk = Array.isArray(item.s.k) ? item.s.k : null;
-                const pair = (sk && typeof sk[0] === 'number') ? sk : (sk && sk[0] && Array.isArray(sk[0].s) ? sk[0].s : null);
-                if (pair && pair.length >= 2) {
-                    if (Math.abs(pair[0]) >= compW * 0.72 && Math.abs(pair[1]) >= compH * 0.72) {
+            } else if ((item.ty === 'rc' || item.ty === 'el') && item.s && item.s.k) {
+                const pair = getStaticOrFirstPair(item.s.k);
+                if (pair) {
+                    maxW = Math.max(maxW, Math.round(pair[0]));
+                    maxH = Math.max(maxH, Math.round(pair[1]));
+                    if (!shapeKind) shapeKind = item.ty === 'rc' ? 'Rect' : 'Circle';
+                    if (pair[0] >= compW * 0.72 && pair[1] >= compH * 0.72) {
                         coversCanvas = true;
                     }
                 }
@@ -100,7 +130,12 @@ document.addEventListener('DOMContentLoaded', () => {
                             minY = Math.min(minY, pt[1]); maxY = Math.max(maxY, pt[1]);
                         }
                     }
-                    if ((maxX - minX) >= compW * 0.72 && (maxY - minY) >= compH * 0.72) {
+                    const bw = Math.round(maxX - minX);
+                    const bh = Math.round(maxY - minY);
+                    maxW = Math.max(maxW, bw);
+                    maxH = Math.max(maxH, bh);
+                    if (!shapeKind) shapeKind = 'Path';
+                    if (bw >= compW * 0.72 && bh >= compH * 0.72) {
                         coversCanvas = true;
                     }
                 }
@@ -109,7 +144,86 @@ document.addEventListener('DOMContentLoaded', () => {
                 for (let i = 0; i < item.it.length; i++) stack.push(item.it[i]);
             }
         }
-        return { fillHex, coversCanvas };
+        return {
+            fillHex: fillHex || strokeHex,
+            shapeKind,
+            dimLabel: (maxW > 0 && maxH > 0) ? `${maxW}×${maxH}` : '',
+            innerName,
+            coversCanvas
+        };
+    }
+
+    function buildVisualCandidate(layer, key, compW, compH, scopeTag, isBottom, bgNameRe, assetMap) {
+        if (!layer || typeof layer !== 'object' || layer.ty === 3 || layer.hd === true) {
+            return null;
+        }
+        const rawNm = layer.nm ? String(layer.nm).trim() : '';
+        const typeName = LAYER_TYPE_NAMES[layer.ty] || ('Type ' + layer.ty);
+        const hasBgName = bgNameRe.test(rawNm);
+
+        let label = rawNm;
+        let color = null;
+        let dimLabel = '';
+        let detailKind = typeName;
+        let coversCanvas = false;
+
+        if (layer.ty === 1) {
+            color = layer.sc || '#ffffff';
+            const sw = Math.round(parseFloat(layer.sw) || compW);
+            const sh = Math.round(parseFloat(layer.sh) || compH);
+            dimLabel = `${sw}×${sh}`;
+            coversCanvas = sw >= compW * 0.72 && sh >= compH * 0.72;
+            if (!label) label = 'Solid Layer #' + (layer.ind ?? '');
+        } else if (layer.ty === 4) {
+            const info = inspectShapeProperties(layer.shapes, compW, compH);
+            color = info.fillHex;
+            dimLabel = info.dimLabel;
+            coversCanvas = info.coversCanvas;
+            if (info.shapeKind) detailKind = info.shapeKind;
+            if (!label) {
+                label = info.innerName || `${detailKind} #${layer.ind ?? ''}`.trim();
+            }
+        } else if (layer.ty === 5) {
+            const textStr = layer.t && layer.t.d && layer.t.d.k && layer.t.d.k[0] && layer.t.d.k[0].s
+                ? String(layer.t.d.k[0].s.t || '').trim()
+                : '';
+            const fillArr = layer.t && layer.t.d && layer.t.d.k && layer.t.d.k[0] && layer.t.d.k[0].s
+                ? layer.t.d.k[0].s.fc
+                : null;
+            color = lottieColorToHex(fillArr);
+            if (!label) {
+                label = textStr ? `Text: "${textStr.slice(0, 26)}"` : 'Text Layer';
+            }
+        } else if (layer.ty === 2) {
+            const imgAsset = layer.refId && assetMap ? assetMap[layer.refId] : null;
+            if (imgAsset && imgAsset.w && imgAsset.h) {
+                dimLabel = `${imgAsset.w}×${imgAsset.h}`;
+                coversCanvas = imgAsset.w >= compW * 0.72 && imgAsset.h >= compH * 0.72;
+            }
+            if (!label) label = (imgAsset && imgAsset.id) ? `Image (${imgAsset.id})` : 'Image Layer';
+        } else if (!label) {
+            label = `${typeName} #${layer.ind ?? ''}`.trim();
+        }
+
+        const isLikelyBg = (layer.ty === 1 && (coversCanvas || hasBgName || isBottom)) ||
+            (layer.ty === 4 && (hasBgName || (coversCanvas && isBottom))) ||
+            ((hasBgName || coversCanvas) && isBottom && layer.ty !== 5);
+
+        const parts = [];
+        if (scopeTag) parts.push(scopeTag);
+        parts.push(detailKind);
+        if (dimLabel) parts.push(dimLabel);
+        if (color) parts.push(color.toUpperCase());
+        if (isLikelyBg) parts.push('Likely BG');
+
+        return {
+            key,
+            label,
+            sub: parts.join(' · '),
+            color,
+            isLikelyBg,
+            coversCanvas
+        };
     }
 
     function scanBackgroundCandidates(data) {
@@ -122,81 +236,81 @@ document.addEventListener('DOMContentLoaded', () => {
             list.push({
                 key: 'root:bg',
                 label: 'Root Canvas Background (bg)',
-                sub: 'Metadata · ' + data.bg.trim(),
+                sub: 'Metadata · ' + data.bg.trim().toUpperCase() + ' · Likely BG',
                 color: data.bg.trim(),
-                isLikelyBg: true
+                isLikelyBg: true,
+                coversCanvas: true
             });
         }
+
+        const assetMap = {};
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        assets.forEach((a) => {
+            if (a && a.id) assetMap[a.id] = a;
+        });
 
         const layers = Array.isArray(data.layers) ? data.layers : [];
         for (let i = layers.length - 1; i >= 0; i--) {
-            const layer = layers[i];
-            if (!layer || typeof layer !== 'object') continue;
-            const nm = String(layer.nm || ('Layer #' + (layer.ind ?? i)));
             const isBottom = i >= layers.length - 2;
-            const hasBgName = bgNameRe.test(nm);
-            const typeName = LAYER_TYPE_NAMES[layer.ty] || ('Type ' + layer.ty);
-
-            let color = null;
-            let coversCanvas = false;
-            if (layer.ty === 1) {
-                color = layer.sc || '#ffffff';
-                const sw = parseFloat(layer.sw) || compW;
-                const sh = parseFloat(layer.sh) || compH;
-                coversCanvas = sw >= compW * 0.72 && sh >= compH * 0.72;
-            } else if (layer.ty === 4) {
-                const info = inspectShapeProperties(layer.shapes, compW, compH);
-                color = info.fillHex;
-                coversCanvas = info.coversCanvas;
-            }
-
-            const isLikelyBg = (layer.ty === 1 && (coversCanvas || hasBgName || isBottom)) ||
-                (layer.ty === 4 && (hasBgName || (coversCanvas && isBottom))) ||
-                (hasBgName && isBottom);
-
-            list.push({
-                key: 'main:' + i,
-                label: nm,
-                sub: `#${layer.ind ?? i} · ${typeName}${color ? ' · ' + color.toUpperCase() : ''}${isLikelyBg ? ' · Likely BG' : ''}`,
-                color: color,
-                isLikelyBg
-            });
+            const cand = buildVisualCandidate(layers[i], 'main:' + i, compW, compH, '', isBottom, bgNameRe, assetMap);
+            if (cand) list.push(cand);
         }
 
-        const assets = Array.isArray(data.assets) ? data.assets : [];
         assets.forEach((asset, aIdx) => {
             if (!asset || !Array.isArray(asset.layers)) return;
             const aLayers = asset.layers;
+            const compName = asset.nm || asset.id || 'Precomp';
             for (let lIdx = aLayers.length - 1; lIdx >= 0; lIdx--) {
-                const layer = aLayers[lIdx];
-                if (!layer || typeof layer !== 'object') continue;
-                const nm = String(layer.nm || ('Precomp Layer #' + (layer.ind ?? lIdx)));
                 const isBottom = lIdx >= aLayers.length - 2;
-                const hasBgName = bgNameRe.test(nm);
-                let color = null;
-                let coversCanvas = false;
-                if (layer.ty === 1) {
-                    color = layer.sc || '#ffffff';
-                    coversCanvas = (parseFloat(layer.sw) || compW) >= compW * 0.72 && (parseFloat(layer.sh) || compH) >= compH * 0.72;
-                } else if (layer.ty === 4) {
-                    const info = inspectShapeProperties(layer.shapes, compW, compH);
-                    color = info.fillHex;
-                    coversCanvas = info.coversCanvas;
-                }
-                const isLikelyBg = (layer.ty === 1 && (coversCanvas || hasBgName)) || (layer.ty === 4 && (hasBgName || (coversCanvas && isBottom)));
-                if (isLikelyBg) {
-                    list.push({
-                        key: `asset:${aIdx}:${lIdx}`,
-                        label: `${nm} (${asset.nm || asset.id || 'Precomp'})`,
-                        sub: `Precomp #${layer.ind ?? lIdx}${color ? ' · ' + color.toUpperCase() : ''} · Likely BG`,
-                        color,
-                        isLikelyBg: true
-                    });
-                }
+                const cand = buildVisualCandidate(
+                    aLayers[lIdx],
+                    `asset:${aIdx}:${lIdx}`,
+                    parseFloat(asset.w) || compW,
+                    parseFloat(asset.h) || compH,
+                    compName,
+                    isBottom,
+                    bgNameRe,
+                    assetMap
+                );
+                if (cand) list.push(cand);
             }
         });
 
+        // Sort likely backgrounds & larger shapes to the top for instant visibility
+        list.sort((a, b) => (Number(b.isLikelyBg) - Number(a.isLikelyBg)) || (Number(b.coversCanvas) - Number(a.coversCanvas)));
         return list;
+    }
+
+    function stripKeysFromData(data, keysSet) {
+        const clone = JSON.parse(JSON.stringify(data));
+        if (keysSet.has('root:bg')) {
+            delete clone.bg;
+        }
+        if (Array.isArray(clone.layers)) {
+            const removedInds = new Set();
+            clone.layers = clone.layers.filter((layer, idx) => {
+                if (keysSet.has('main:' + idx)) {
+                    if (layer && layer.ind !== undefined) removedInds.add(layer.ind);
+                    return false;
+                }
+                return true;
+            });
+            if (removedInds.size > 0) {
+                clone.layers.forEach((layer) => {
+                    if (layer && removedInds.has(layer.parent)) {
+                        delete layer.parent;
+                    }
+                });
+            }
+        }
+        if (Array.isArray(clone.assets)) {
+            clone.assets.forEach((asset, aIdx) => {
+                if (asset && Array.isArray(asset.layers)) {
+                    asset.layers = asset.layers.filter((layer, lIdx) => !keysSet.has(`asset:${aIdx}:${lIdx}`));
+                }
+            });
+        }
+        return clone;
     }
 
     function escapeHtml(str) {
@@ -215,6 +329,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('resize', updateAspectBoxes);
 
+    function loadSourceWithPeek() {
+        if (!currentData || !lottiePreview) return;
+        const dataToShow = peekHiddenKeys.size > 0 ? stripKeysFromData(currentData, peekHiddenKeys) : currentData;
+        const blob = new Blob([JSON.stringify(dataToShow)], { type: 'application/json' });
+        if (sourceBlobUrl) URL.revokeObjectURL(sourceBlobUrl);
+        sourceBlobUrl = URL.createObjectURL(blob);
+        lottiePreview.load(sourceBlobUrl);
+        if (previewStatusBadge) {
+            previewStatusBadge.textContent = peekHiddenKeys.size > 0 ? 'Previewing Hidden Layer' : 'Source Lottie';
+            previewStatusBadge.style.color = '';
+        }
+    }
+
     function resetToSourcePreview() {
         if (cleanedBlobUrl) {
             URL.revokeObjectURL(cleanedBlobUrl);
@@ -224,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (successResults) successResults.style.display = 'none';
         utils.setRightPreviewMode({ mode: currentData ? 'source' : 'empty', playerEl: lottiePreview });
         if (currentData) {
+            loadSourceWithPeek();
             utils.syncSourceStagePreview({
                 beforePreviewFrame,
                 sourceAspectBox,
@@ -235,8 +363,6 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(updateAspectBoxes);
         }
         if (previewStatusBadge && currentData) {
-            previewStatusBadge.textContent = 'Source Lottie';
-            previewStatusBadge.style.color = '';
             previewStatusBadge.style.display = 'inline-flex';
         }
         if (actionErrorEl) actionErrorEl.style.display = 'none';
@@ -250,38 +376,42 @@ document.addEventListener('DOMContentLoaded', () => {
             : candidates.filter((c) => c.isLikelyBg || selectedKeys.has(c.key));
 
         if (showAllBtn) {
-            showAllBtn.textContent = showAllLayers ? 'Show detected only' : 'Show all layers';
+            showAllBtn.textContent = showAllLayers ? 'Show detected only' : 'Show visual layers';
         }
 
         const selectedCount = selectedKeys.size;
         if (summaryEl) {
             const likelyCount = candidates.filter((c) => c.isLikelyBg).length;
             if (likelyCount > 0) {
-                summaryEl.textContent = `${likelyCount} background element${likelyCount > 1 ? 's' : ''} detected (${selectedCount} selected to remove).`;
+                summaryEl.textContent = `${likelyCount} background element${likelyCount > 1 ? 's' : ''} detected (${selectedCount} selected). Use the eye icon to test-hide any layer.`;
             } else {
-                summaryEl.textContent = 'No automatic background layer detected. Click "Show all layers" to pick any layer manually.';
+                summaryEl.textContent = 'This animation already looks transparent. Click "Show visual layers" and use the eye icon to inspect or remove any specific layer.';
             }
         }
 
         if (visible.length === 0) {
-            candidatesListEl.innerHTML = '<div class="bg-rem-empty">No solid background layer auto-detected. Click <strong>Show all layers</strong> above to inspect and select manually.</div>';
+            candidatesListEl.innerHTML = '<div class="bg-rem-empty">No solid full-canvas background detected (checkerboard areas are already transparent). Click <strong>Show visual layers</strong> above to inspect every shape/solid/text layer.</div>';
             return;
         }
 
         candidatesListEl.innerHTML = visible.map((item) => {
             const checked = selectedKeys.has(item.key);
+            const isPeeking = peekHiddenKeys.has(item.key);
             const swatchStyle = item.color
                 ? `background: ${escapeHtml(item.color)};`
                 : 'background: linear-gradient(135deg, #e5e7eb 25%, #9ca3af 100%);';
             return `
-                <label class="bg-rem-item${checked ? ' is-selected' : ''}">
-                    <input type="checkbox" class="bg-rem-checkbox" data-bg-key="${escapeHtml(item.key)}"${checked ? ' checked' : ''}>
-                    <span class="bg-rem-swatch" style="${swatchStyle}" aria-hidden="true"></span>
-                    <span class="bg-rem-meta">
-                        <span class="bg-rem-name">${escapeHtml(item.label)}</span>
-                        <span class="bg-rem-sub">${escapeHtml(item.sub)}</span>
-                    </span>
-                </label>
+                <div class="bg-rem-item${checked ? ' is-selected' : ''}">
+                    <label style="display: flex; align-items: center; gap: 0.6rem; flex: 1; min-width: 0; cursor: pointer;">
+                        <input type="checkbox" class="bg-rem-checkbox" data-bg-key="${escapeHtml(item.key)}"${checked ? ' checked' : ''}>
+                        <span class="bg-rem-swatch" style="${swatchStyle}" aria-hidden="true"></span>
+                        <span class="bg-rem-meta">
+                            <span class="bg-rem-name">${escapeHtml(item.label)}</span>
+                            <span class="bg-rem-sub">${escapeHtml(item.sub)}</span>
+                        </span>
+                    </label>
+                    <button type="button" class="bg-rem-peek-btn${isPeeking ? ' is-peeking' : ''}" data-peek-key="${escapeHtml(item.key)}" title="${isPeeking ? 'Show layer in preview' : 'Test-hide layer in preview'}" aria-label="Toggle layer preview">${isPeeking ? EYE_OFF_SVG : EYE_OPEN_SVG}</button>
+                </div>
             `;
         }).join('');
 
@@ -291,8 +421,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!k) return;
                 if (cb.checked) selectedKeys.add(k);
                 else selectedKeys.delete(k);
-                const row = cb.closest('.bg-rem-item');
-                if (row) row.classList.toggle('is-selected', cb.checked);
+                resetToSourcePreview();
+                renderCandidateList();
+            });
+        });
+
+        candidatesListEl.querySelectorAll('.bg-rem-peek-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const k = btn.dataset.peekKey;
+                if (!k) return;
+                if (peekHiddenKeys.has(k)) peekHiddenKeys.delete(k);
+                else peekHiddenKeys.add(k);
                 resetToSourcePreview();
                 renderCandidateList();
             });
@@ -311,10 +452,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         currentData = parsed;
         currentFilename = filename || 'animation.json';
-        showAllLayers = false;
+        peekHiddenKeys = new Set();
 
         candidates = scanBackgroundCandidates(parsed);
         selectedKeys = new Set(candidates.filter((c) => c.isLikelyBg).map((c) => c.key));
+        // If animation has no auto-detected background, default-expand visual layers so user sees real elements right away
+        showAllLayers = selectedKeys.size === 0;
 
         const jsonStr = rawText || JSON.stringify(parsed);
         const origBlob = new Blob([jsonStr], { type: 'application/json' });
@@ -336,10 +479,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (beforePreviewWrap) beforePreviewWrap.style.display = 'block';
         if (bgRemovalSection) bgRemovalSection.style.display = 'block';
 
-        if (sourceBlobUrl) URL.revokeObjectURL(sourceBlobUrl);
-        sourceBlobUrl = URL.createObjectURL(origBlob);
-        if (lottiePreview) lottiePreview.load(sourceBlobUrl);
-
         renderCandidateList();
         resetToSourcePreview();
     }
@@ -347,42 +486,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function applyBackgroundRemoval() {
         if (!currentData) return;
         if (selectedKeys.size === 0) {
-            actionBtn.error('Select at least one background layer to remove.');
+            actionBtn.error('Select at least one layer to remove (or use the eye icon to locate it first).');
             return;
         }
         if (actionErrorEl) actionErrorEl.style.display = 'none';
 
-        const clone = JSON.parse(JSON.stringify(currentData));
-        if (selectedKeys.has('root:bg')) {
-            delete clone.bg;
-        }
-
-        if (Array.isArray(clone.layers)) {
-            const removedInds = new Set();
-            clone.layers = clone.layers.filter((layer, idx) => {
-                if (selectedKeys.has('main:' + idx)) {
-                    if (layer && layer.ind !== undefined) removedInds.add(layer.ind);
-                    return false;
-                }
-                return true;
-            });
-            if (removedInds.size > 0) {
-                clone.layers.forEach((layer) => {
-                    if (layer && removedInds.has(layer.parent)) {
-                        delete layer.parent;
-                    }
-                });
-            }
-        }
-
-        if (Array.isArray(clone.assets)) {
-            clone.assets.forEach((asset, aIdx) => {
-                if (asset && Array.isArray(asset.layers)) {
-                    asset.layers = asset.layers.filter((layer, lIdx) => !selectedKeys.has(`asset:${aIdx}:${lIdx}`));
-                }
-            });
-        }
-
+        const clone = stripKeysFromData(currentData, selectedKeys);
         cleanedJsonStr = JSON.stringify(clone);
         const cleanedBlob = new Blob([cleanedJsonStr], { type: 'application/json' });
         if (cleanedBlobUrl) URL.revokeObjectURL(cleanedBlobUrl);
@@ -436,4 +545,3 @@ document.addEventListener('DOMContentLoaded', () => {
         sendApngBtn.addEventListener('click', () => utils.writeTransferJson(cleanedJsonStr, '/tools/lottie-to-apng-converter'));
     }
 });
-
