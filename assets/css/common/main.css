@@ -1643,9 +1643,44 @@ textarea {
   max-width: min(290px, calc(100vw - 2.5rem));
 }
 
-.mp4-settings-row > div:last-child .mkd-select-menu {
+.mp4-settings-row > div:nth-child(even) .mkd-select-menu {
   left: auto;
   right: 0;
+}
+
+.mp4-custom-bg-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-color);
+}
+
+.mp4-custom-bg-picker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mp4-custom-bg-picker-row input[type="color"] {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+.mp4-custom-bg-hex {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-color);
 }
 
 /* — Custom Styled Dropdown Menu — */

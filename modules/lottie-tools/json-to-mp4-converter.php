@@ -55,18 +55,48 @@ include 'common/header.php';
           <div>
             <label for="bg-color-select" class="editor-section-label">Background</label>
             <select id="bg-color-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="original" selected>Original (MP4)</option>
-              <option value="transparent">Transparent Background (WebM)</option>
+              <option value="white" selected>White (MP4)</option>
+              <option value="black">Black (MP4)</option>
+              <option value="custom">Custom Color (MP4)</option>
+              <option value="transparent">Transparent (WebM)</option>
             </select>
           </div>
 
           <div>
-            <label for="mp4-quality-select" class="editor-section-label">Video Quality</label>
+            <label for="mp4-quality-select" class="editor-section-label">Resolution</label>
             <select id="mp4-quality-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
-              <option value="low">Low</option>
-              <option value="balanced" selected>Medium</option>
-              <option value="high">High</option>
-              <option value="ultra">Ultra (2x)</option>
+              <option value="original" selected>Original</option>
+              <option value="hd">HD (720p)</option>
+              <option value="fhd">Full HD (1080p)</option>
+              <option value="4k">4K UHD (2160p)</option>
+            </select>
+          </div>
+
+          <div id="mp4-custom-bg-wrap" class="mp4-custom-bg-wrap" style="display: none;">
+            <label for="mp4-custom-bg-picker" class="editor-section-label" style="margin: 0;">Custom Color</label>
+            <div class="mp4-custom-bg-picker-row">
+              <input type="color" id="mp4-custom-bg-picker" value="#111827" aria-label="Pick background color">
+              <span id="mp4-custom-bg-hex" class="mp4-custom-bg-hex">#111827</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="mp4-fps-select" class="editor-section-label">Frame Rate</label>
+            <select id="mp4-fps-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="original" selected>Original FPS</option>
+              <option value="24">24 fps (Cinema)</option>
+              <option value="30">30 fps (Standard)</option>
+              <option value="60">60 fps (Smooth)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mp4-speed-select" class="editor-section-label">Playback Speed</label>
+            <select id="mp4-speed-select" style="padding: 0.65rem 0.85rem; font-size: 0.9rem;">
+              <option value="0.5">0.5x (Slow)</option>
+              <option value="1" selected>1x (Normal)</option>
+              <option value="1.5">1.5x (Fast)</option>
+              <option value="2">2x (Quick)</option>
             </select>
           </div>
         </div>

@@ -531,10 +531,20 @@ function initCustomSelects(root = document) {
 
     buildOptions();
     syncFromNative();
+
+    select.__refreshCustomSelect = () => {
+      buildOptions();
+      syncFromNative();
+    };
   });
 }
 
 window.initCustomSelects = initCustomSelects;
+window.refreshCustomSelect = function (select) {
+  if (select && typeof select.__refreshCustomSelect === 'function') {
+    select.__refreshCustomSelect();
+  }
+};
 
 /* ---- Related Tool Switcher Dropdowns ---- */
 function initToolSwitchers() {
