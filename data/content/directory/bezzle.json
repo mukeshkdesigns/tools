@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Bezzle Review — Free Mac & Windows App to Open Figma, Sketch & XD Files",
+    "description": "Hands-on overview of Bezzle (bezzle.ch): free cross-platform desktop UI design tool that natively opens Figma, Sketch, Adobe XD, and Photoshop files."
+  },
+  "highlights": [
+    "Free native desktop application for both macOS and Windows",
+    "Opens and reads Figma, Sketch, Adobe XD, and Photoshop design files",
+    "Lightweight vector & interface design workspace without subscription lock-in"
+  ],
+  "pros": [
+    "Lifesaver when a client sends legacy Sketch or Adobe XD files",
+    "100% free desktop utility with native macOS and Windows builds",
+    "Lets you inspect, edit, or rescue design assets offline"
+  ],
+  "cons": [
+    "Lacks Figma's massive multiplayer plugin ecosystem",
+    "Complex smart-animate prototypes or cloud libraries may convert statically"
+  ],
+  "pricingNote": "Free desktop application available for both macOS and Windows.",
+  "seoContent": [
+    {
+      "heading": "Open Legacy Sketch, XD & Figma Files for Free",
+      "paragraphs": [
+        "When Adobe XD entered maintenance mode and teams split between Figma and Sketch, opening older design handoff files became surprisingly painful. <strong>Bezzle</strong> solves that with a free Mac and Windows app built to open Figma, Sketch, XD, and PSD files locally.",
+        "It's especially handy for freelancers auditing client archives or teams migrating multi-tool libraries without keeping paid seats on three different platforms."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Bezzle run on both Windows and Mac?",
+      "answer": "<p>Yes, Bezzle provides native desktop builds for both macOS and Windows.</p>"
+    },
+    {
+      "question": "Which design file formats can Bezzle open?",
+      "answer": "<p>Bezzle opens Figma, Sketch, Adobe XD, and Photoshop files directly on your computer.</p>"
+    }
+  ]
+}
+

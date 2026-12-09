@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Blobby Review — AI Agent Visual Design Canvas Exporting HTML & CSS",
+    "description": "Review of Blobby (useblobby.com): interactive visual design canvas built for Claude Code, Cursor, and AI coding agents with clean HTML & CSS export."
+  },
+  "highlights": [
+    "Interactive design canvas synchronized with AI coding agents (Claude Code, Cursor, MCP)",
+    "Visual layout adjustments, QA inspection, comments, and live preview side-by-side",
+    "Exports clean, readable HTML and CSS directly from canvas edits"
+  ],
+  "pros": [
+    "Eliminates endless prompt-tweaking loops for padding, colors, and alignment",
+    "Native desktop app across macOS, Windows, and Linux",
+    "Generous free tier covers up to 3 projects"
+  ],
+  "cons": [
+    "Best paired with local AI coding tools rather than standalone static design workflows",
+    "Unlimited projects require a Pro subscription"
+  ],
+  "pricingNote": "Freemium: Free plan for Mac, Windows, and Linux includes up to 3 projects and HTML/CSS export; Pro costs $8/mo (or $64/year).",
+  "seoContent": [
+    {
+      "heading": "Visual Directing for AI Coding Agents",
+      "paragraphs": [
+        "Prompting spacing, alignment, and hierarchy inside a chat terminal gets tedious fast. <strong>Blobby</strong> puts an interactive canvas in front of AI coding workflows so both designers and agents can manipulate layouts visually and output clean HTML and CSS."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What code does Blobby export?",
+      "answer": "<p>Blobby exports clean HTML and CSS and integrates directly with AI coding agents like Claude Code and Cursor.</p>"
+    }
+  ]
+}
+

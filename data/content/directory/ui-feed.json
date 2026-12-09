@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "ui feed Review — Swipe 89 Live Interactive UI Components + Prompts",
+    "description": "Overview of ui feed (ui-feed.dev): a TikTok-style browser feed featuring 89 working interactive UI components you can test live and rebuild with AI prompts."
+  },
+  "highlights": [
+    "89 live, interactive interface components instead of static Dribbble screenshots",
+    "Keyboard & swipe navigation (scroll or j/k shortcuts) for rapid browsing",
+    "Built-in copyable AI prompts on each component so you can recreate them fast"
+  ],
+  "pros": [
+    "Free and instant to browse with zero sign-in walls",
+    "Lets you test hover states, springs, and micro-interactions directly",
+    "Super practical inspiration when prompting Claude, Cursor, or ChatGPT for UI polish"
+  ],
+  "cons": [
+    "Curated showcase of 89 pieces rather than an infinitely updated CMS",
+    "Best viewed on desktop browsers where hover & micro-interactions shine"
+  ],
+  "pricingNote": "Free browser gallery to test live interactive UI components and copy build prompts.",
+  "seoContent": [
+    {
+      "heading": "Interactive UI Inspiration You Can Actually Test",
+      "paragraphs": [
+        "Static moodboards rarely show how a button presses or how a drawer eases in. <strong>ui feed</strong> flips UI discovery into a swipeable feed of 89 real, working interface components.",
+        "Whenever an interaction clicks with your project, you can copy its accompanying prompt straight into your coding workflow instead of describing the motion from scratch."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is ui feed free to browse?",
+      "answer": "<p>Yes, all 89 interactive UI components and their copyable prompts are free to explore in the browser.</p>"
+    }
+  ]
+}
+

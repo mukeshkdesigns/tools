@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Hoverine Review — Interactive Rive Templates (.riv) Marketplace",
+    "description": "Hands-on overview of Hoverine (hoverine.com): customize interactive Rive UI templates live in your browser and download ready-to-use .riv files."
+  },
+  "highlights": [
+    "Production-ready Rive (.riv) templates including buttons, loaders, toggles, and heroes",
+    "Built-in interactive State Machines you can customize live before downloading",
+    "Includes Riv Eye — a free browser inspector for testing inputs on any .riv file"
+  ],
+  "pros": [
+    "Instant customization of colors, text, and state inputs without rebuilding rigs in Rive",
+    "Clean .riv downloads ready for React, Flutter, Webflow, Framer, iOS, and Android",
+    "Files downloaded during an active subscription stay licensed to keep"
+  ],
+  "cons": [
+    "Commercial rights and editable .rev source files require paid plans",
+    "Specific to the Rive runtime rather than Lottie JSON players"
+  ],
+  "pricingNote": "Freemium: Free tier offers personal-use .riv templates; Creator ($9.99/mo), Pro ($14.99/mo with .rev source files), and Studio ($19.99/mo) unlock commercial licensing.",
+  "seoContent": [
+    {
+      "heading": "Ready-to-Ship Interactive Rive UI Templates",
+      "paragraphs": [
+        "Building responsive vector state machines in Rive takes time. <strong>Hoverine</strong> speeds up product polish with pre-rigged interactive Rive templates you can tweak right in the browser and download as working <code>.riv</code> files.",
+        "If you're also shipping standard JSON vector loops alongside Rive, pair Hoverine with our <a href=\"/tools/lottie-json-inspector\">Lottie JSON Inspector</a> and <a href=\"/tools/lottie-background-remover\">Lottie Background Remover</a>."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What file format does Hoverine export?",
+      "answer": "<p>Hoverine exports production-ready <code>.riv</code> files on all plans, plus editable <code>.rev</code> Rive Studio source files on Pro and Studio tiers.</p>"
+    }
+  ]
+}
+

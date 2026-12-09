@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "ShieldFont Review — Anti-AI Scraper Web Font With OpenType Decoys",
+    "description": "Explore ShieldFont (shieldfont.org): open-source web font using OpenType ligatures to display readable text to humans while serving decoys to AI scrapers."
+  },
+  "highlights": [
+    "Built with creative-tech agency S&A and type foundry Playtype",
+    "OpenType ligature substitution renders real legible prose visually in the browser",
+    "Underlying HTML text acts as poisoned decoy copy when harvested by automated scrapers"
+  ],
+  "pros": [
+    "100% free and open-source protection concept for editorial sites & writers",
+    "Clever zero-JS CSS/OpenType approach compatible with modern browsers",
+    "Raises the cost of blind dataset harvesting on original human writing"
+  ],
+  "cons": [
+    "Altered underlying DOM strings can affect screen readers, search indexing, and copy-paste",
+    "Best applied selectively to anti-scraping sections rather than core SEO body copy"
+  ],
+  "pricingNote": "100% Free and open-source web font project.",
+  "seoContent": [
+    {
+      "heading": "Protecting Written Copy Using OpenType Typography",
+      "paragraphs": [
+        "<strong>ShieldFont</strong> turns typography into a subtle privacy shield. Developed with Playtype and S&amp;A, it pairs ciphered HTML characters with OpenType contextual ligatures so human visitors read your true sentences effortlessly on screen.",
+        "Meanwhile, bots scanning raw page markup extract nonsensical decoy text instead — though publishers should balance this with accessibility and search indexing before applying it to main articles."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is ShieldFont safe to use on SEO pages?",
+      "answer": "<p>Use it selectively — because raw HTML characters differ from visually rendered glyphs, search engines and screen readers will read the substituted characters in the DOM.</p>"
+    }
+  ]
+}
+

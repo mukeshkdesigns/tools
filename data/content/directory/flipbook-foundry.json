@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Flipbook Foundry Review — Stick-Figure Animations Stored as Font Glyphs",
+    "description": "Overview of Flipbook Foundry: open-source typography animation engine where stick-figure motion frames live inside Unicode font glyphs."
+  },
+  "highlights": [
+    "Stores each animation frame inside an OpenType/Unicode font glyph (Private Use Area)",
+    "Plays silky frame-by-frame character loops via plain text or npm React/Svelte helpers",
+    "Tiny payload and crisp vector scaling at any text size without SVG/Canvas rigs"
+  ],
+  "pros": [
+    "Open-source MIT-licensed package usable in React, Svelte, and vanilla JS",
+    "Scales cleanly using standard CSS font-size and color rules",
+    "Clever lightweight alternative for playful UI loaders and micro-interactions"
+  ],
+  "cons": [
+    "Niche stick-figure style rather than arbitrary full-color illustration animations",
+    "Requires shipping a custom webfont subset"
+  ],
+  "pricingNote": "100% Free and open-source (MIT License), available in the browser and via npm.",
+  "seoContent": [
+    {
+      "heading": "Animation Built Literally Inside Type Glyphs",
+      "paragraphs": [
+        "<strong>Flipbook Foundry</strong> flips traditional web animation on its head by encoding each stick-figure frame directly into a custom font glyph.",
+        "Instead of shipping heavy video or managing complex canvas state, components cycle through Unicode glyphs cleanly using CSS typography — inheriting size and color straight from your text styles."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Flipbook Foundry open source?",
+      "answer": "<p>Yes, Flipbook Foundry is open-source under the MIT license and works via npm in React, Svelte, and vanilla JavaScript.</p>"
+    }
+  ]
+}
+

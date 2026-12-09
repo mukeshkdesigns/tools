@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Mockreel Review — 3D iPhone & Mac Screen Recording Mockup Video Maker",
+    "description": "Review of Mockreel: drop screen recordings into 3D iPhone, iPad, or Mac mockups right in your browser and export MP4 videos with zero watermarks."
+  },
+  "highlights": [
+    "Places screen recordings or screenshots inside animated 3D iPhone, iPad, and MacBook frames",
+    "Custom camera movement presets, background styles, and typography headlines",
+    "Runs client-side in your browser — exports clean MP4 up to 4K without watermarks"
+  ],
+  "pros": [
+    "100% free with no signup, no server uploads, and no watermarks",
+    "Turns boring screen captures into polished Product Hunt & Reels launch clips in minutes",
+    "Pairs nicely with our Lottie JSON to MP4 Converter for full product launch reels"
+  ],
+  "cons": [
+    "Fixed to built-in 3D device scenes rather than full custom Blender modeling",
+    "Requires a modern desktop browser for smooth local 4K MP4 rendering"
+  ],
+  "pricingNote": "Completely free browser tool with no account, no uploads, and no watermark on MP4 exports.",
+  "seoContent": [
+    {
+      "heading": "Turn Screen Recordings Into 3D Device Promos",
+      "paragraphs": [
+        "Product launches and app updates look far more engaging when a raw screen recording sits inside an angled 3D iPhone or MacBook with smooth camera pan.",
+        "<strong>Mockreel</strong> handles 3D device framing, lighting, captions, and MP4 export locally in your browser — making it easy to pair UI walkthrough shots with animated banners created in our <a href=\"/tools/json-to-mp4-converter\">Lottie to MP4 Converter</a>."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Mockreel add a watermark to exported MP4 videos?",
+      "answer": "<p>No — Mockreel exports clean MP4 videos with no watermarks and without requiring an account.</p>"
+    }
+  ]
+}
+

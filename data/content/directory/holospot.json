@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "holospot Review — Browser Holographic Foil Cards & Stickers Studio",
+    "description": "Explore holospot (holo.spot): tiltable WebGL 2 holographic foil cards, rainbow diffraction stickers, and real-time reflective shaders in the browser."
+  },
+  "highlights": [
+    "Physically inspired WebGL 2 holographic diffraction, rainbow prism, and glitter shaders",
+    "Tilt and rotate trading cards, stickers, and surfaces directly in the browser",
+    "Zero software installation — runs natively in desktop and mobile browsers"
+  ],
+  "pros": [
+    "Extremely realistic metallic foil and iridescent light reactions in real time",
+    "Instant playground for digital collectibles, UI badges, and showcase cards",
+    "Free to explore and test inside the browser"
+  ],
+  "cons": [
+    "Specialized niche focused on holographic shaders rather than general photo editing",
+    "Requires WebGL 2 hardware acceleration for smooth 60fps tilting"
+  ],
+  "pricingNote": "Free browser-based WebGL studio for experimenting with interactive holographic foil cards and stickers.",
+  "seoContent": [
+    {
+      "heading": "Interactive Holographic Cards in Your Browser",
+      "paragraphs": [
+        "<strong>holospot</strong> by Dmitry Kurash brings tactile collectible-card foil and iridescent sticker reflections straight to the browser using WebGL 2.",
+        "Instead of baking flat gradients in Photoshop, designers can test how diffraction gratings, shimmer patterns, and specular highlights react live as a card tilts."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need 3D software to use holospot?",
+      "answer": "<p>No. holospot runs directly in any WebGL 2-capable browser with real-time interactive tilting.</p>"
+    }
+  ]
+}
+

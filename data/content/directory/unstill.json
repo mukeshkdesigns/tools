@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "unstill Review — Animated Sites & React Components by Craftwork",
+    "description": "Overview of unstill (unstill.dev) by Craftwork: interactive React UI components, animated site templates, live customization, and copyable AI prompts."
+  },
+  "highlights": [
+    "Animated React components and complete landing site templates built by Craftwork",
+    "Live interactive preview with instant theme and motion controls before copying",
+    "One-click React code export plus structured build prompts for AI coding agents",
+    "Includes buttons, tables, hero animations, toasts, and micro-interactions"
+  ],
+  "pros": [
+    "Bridges design polish with production React code and AI-ready prompts",
+    "Saves hours compared to wiring complex motion choreography from scratch",
+    "Free account lets you browse previews and grab starter components & sites"
+  ],
+  "cons": [
+    "Full commercial library requires upgrading beyond free starter access",
+    "Focused on React/modern frontend stacks rather than no-code visual builders"
+  ],
+  "pricingNote": "Freemium: browsing previews and core starter components & 3 complete sites are free; paid access unlocks the full animated library.",
+  "seoContent": [
+    {
+      "heading": "What Makes unstill Stand Out",
+      "paragraphs": [
+        "Built by the team at Craftwork, <strong>unstill</strong> gives UI designers and frontend developers ready-to-ship animated sites and interactive React components without needing to hand-tune every easing curve.",
+        "Instead of static Figma screenshots, you inspect real motion in the browser, tweak settings, and either copy the React component code directly or paste a tailored prompt into Cursor, Claude Code, or other AI coding workflows."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is unstill free to use?",
+      "answer": "<p>Yes — you can browse interactive previews for free and access starter components and 3 complete sites on the free tier, with paid upgrades for the full library.</p>"
+    },
+    {
+      "question": "Can I use unstill with AI coding assistants?",
+      "answer": "<p>Yes, every component lets you copy either clean React source code or an AI-ready prompt designed for agents like Claude Code and Cursor.</p>"
+    }
+  ]
+}
+
