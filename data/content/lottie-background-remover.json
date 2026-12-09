@@ -1,76 +1,74 @@
 {
   "meta": {
-    "title": "Lottie Background Remover – Make Lottie JSON Transparent",
-    "description": "Remove solid backgrounds, backdrop layers, and fill colors from Lottie JSON animations in your browser. Preview transparency live and export clean JSON free.",
-    "ogTitle": "Lottie Background Remover – Free, Private, No Upload",
-    "ogDescription": "Strip unwanted solid backgrounds from Lottie .json animations in seconds. Live checkerboard transparency preview directly in your browser.",
+    "title": "Lottie Background Remover – Free, Private, Online Tool",
+    "description": "Make any Lottie JSON transparent. Detect and remove solid white, black, or colored backgrounds right in your browser with no upload, signup, or watermark.",
+    "ogTitle": "Lottie Background Remover – Make Any Lottie JSON Transparent",
+    "ogDescription": "Detect and strip solid white, black, or colored background layers from Lottie .json files directly in your browser. Free and 100% private.",
     "canonical": "https://mukeshkdesigns.com/tools/lottie-background-remover"
   },
   "page": {
-    "tagline": "Detect and remove solid background layers from any Lottie JSON animation right in your browser — 100% private and free."
+    "tagline": "Make any Lottie JSON transparent. Detect and remove solid white, black or colored backgrounds right in your browser, with no upload, signup or watermark."
   },
   "seoContent": [
     {
-      "heading": "Make Any Lottie Animation Transparent in Seconds",
+      "heading": "Why does my Lottie animation have a white (or black) background?",
       "paragraphs": [
-        "Many Lottie animations downloaded from marketplaces or exported from motion tools ship with a solid white, dark, or colored backdrop layer baked inside the <code>.json</code> file. That solid rectangle covers your website theme, dark mode UI, or video overlay.",
-        "This free <strong>Lottie Background Remover</strong> automatically scans your file's layers, vector rectangles, precomps, and root background property to highlight backdrop layers with their exact color swatch — so you can remove them cleanly with one click and preview the transparent result on a checkerboard canvas before downloading."
+        "Many Lottie files from marketplaces and motion tools carry a full-canvas solid layer, a backdrop rectangle, or a root <code>bg</code> color inside the <code>.json</code> itself. Setting <code>background: transparent</code> in CSS doesn't fix it, because the backdrop is part of the animation. It has to be removed from the file, and this tool does that for you."
       ]
     },
     {
-      "heading": "How to Remove Background From a Lottie JSON File",
+      "heading": "How to make a Lottie background transparent",
       "paragraphs": [
-        "<ol><li><strong>Upload your Lottie file.</strong> Drag and drop your <code>.json</code> animation into the upload area or click <em>Choose .JSON File</em>.</li><li><strong>Review detected background layers.</strong> The tool automatically selects likely full-canvas solid layers, backdrop shape rectangles, and root background colors, showing each layer's color swatch and name.</li><li><strong>Fine-tune if needed.</strong> Uncheck any element you want to keep, or click <em>Show all layers</em> to manually pick a custom backdrop layer.</li><li><strong>Click Remove Background.</strong> Verify the transparent result in the live checkerboard preview window, then click <em>Download Transparent JSON</em> or send it straight to our transparent WebM or APNG converter.</li></ol>"
+        "<ol><li><strong>Upload your <code>.json</code> file.</strong> Drag and drop your animation into the upload area or click <em>Choose .JSON File</em>.</li><li><strong>Review the detected background layers.</strong> Each row displays its exact color swatch and dimensions, and auto-detected backdrops are hidden live in the preview right away.</li><li><strong>Fine-tune with the eye icon.</strong> Click the eye icon next to any layer to show or hide it live, or click <em>View all layers</em> to pick a custom backdrop manually (and toggle the preview's <em>Light</em> or <em>Dark</em> checkerboard to check contrast).</li><li><strong>Click Remove Background and download.</strong> Confirm the checkerboard preview, then click <em>Download Transparent JSON</em> — or use <em>Convert to WebM</em> right beside it if your animation is already transparent.</li></ol>"
       ]
     },
     {
-      "heading": "What Background Elements Can Be Removed?",
+      "heading": "What the tool can remove",
       "paragraphs": [
-        "<ul><li><strong>After Effects Solid Layers (<code>ty: 1</code>):</strong> Full-width solid color plates placed behind the artwork.</li><li><strong>Backdrop Shape Rectangles (<code>ty: 4</code>):</strong> Vector rectangles or paths covering the composition with a solid fill color or gradient backdrop.</li><li><strong>Precomp Backdrops:</strong> Background fills tucked inside nested Lottie precompositions.</li><li><strong>Root Background Color Metadata (<code>bg</code>):</strong> Top-level JSON canvas color properties set by exporters.</li></ul>"
+        "<ul><li><strong>After Effects Solid Layers (<code>ty: 1</code>):</strong> Full-width solid color plates placed behind your artwork.</li><li><strong>Backdrop Shape Rectangles (<code>ty: 4</code>):</strong> Vector rectangles or paths covering the composition with a solid fill color or gradient backdrop.</li><li><strong>Precomp Backdrops:</strong> Background fills tucked inside nested Lottie precompositions.</li><li><strong>Root Background Color Metadata (<code>bg</code>):</strong> Top-level JSON canvas color properties set by exporters.</li></ul>"
       ]
     },
     {
-      "heading": "Why Remove Lottie Backgrounds Before Exporting?",
+      "heading": "Where transparent Lottie files help",
       "paragraphs": [
-        "Removing the background inside the Lottie JSON itself keeps your animation sharp, lightweight, and reusable everywhere:",
-        "<ul><li><strong>Clean dark &amp; light mode UI:</strong> Your icon or hero illustration blends naturally into any website or mobile theme.</li><li><strong>True alpha exports:</strong> Send your cleaned animation straight into our <a href=\"/tools/lottie-to-webm-converter\">Lottie to WebM Converter</a>, <a href=\"/tools/lottie-to-apng-converter\">Lottie to APNG Converter</a>, or <a href=\"/tools/json-to-gif-converter\">Lottie to GIF Converter</a> for transparent stickers and overlays.</li><li><strong>Smaller file size:</strong> Dropping unnecessary backdrop geometry and keyframe blocks trims wasted JSON bytes.</li></ul>"
-      ]
-    },
-    {
-      "heading": "Troubleshooting",
-      "paragraphs": [
-        "<ul><li><strong>No background layer was auto-selected.</strong> Some animations place a smaller card or uniquely named layer as the backdrop. Click <em>Show all layers</em> on the left to inspect every main layer with its color swatch and check the one you want removed.</li><li><strong>Removing a layer removed part of my design.</strong> Uncheck that layer right away in the list — the preview automatically resets to your original Source Lottie so you never lose your work.</li><li><strong>Need to see every nested shape inside a complex file?</strong> Open the file in our <a href=\"/tools/lottie-json-inspector\">Lottie JSON Inspector</a> to scrub frame-by-frame and view raw JSON structure.</li></ul>"
+        "<ul><li><strong>Dark mode and themed UI:</strong> The animation blends into any background instead of showing a white or mismatched box.</li><li><strong>Webflow, Framer, React and mobile apps:</strong> One clean file that behaves consistently across every screen and theme.</li><li><strong>Video overlays and stickers:</strong> Send the cleaned file straight to our <a href=\"/tools/lottie-to-webm-converter\">transparent WebM</a>, <a href=\"/tools/lottie-to-apng-converter\">lossless APNG</a>, or <a href=\"/tools/json-to-gif-converter\">GIF converter</a>.</li><li><strong>Smaller files:</strong> Dropping unnecessary backdrop geometry and keyframe data trims unused JSON bytes.</li></ul>"
       ]
     },
     {
       "heading": "More Lottie & Motion Tools",
       "paragraphs": [
-        "<ul><li><a href=\"/tools/lottie-to-webm-converter\">Lottie to WebM Converter</a>: Export transparent alpha-channel WebM video right in your browser.</li><li><a href=\"/tools/lottie-to-apng-converter\">Lottie to APNG Converter</a>: Create lossless transparent animated PNGs without GIF banding.</li><li><a href=\"/tools/json-to-mp4-converter\">Lottie JSON to MP4 Converter</a>: Export HD, Full HD, Vertical, or 4K MP4 video with custom color backdrops.</li><li><a href=\"/tools/jitter-watermark-remover\">Jitter Watermark Remover</a>: Strip jitter.video watermarks cleanly from exported scenes.</li><li><a href=\"/tools/lottie-json-optimizer\">Lottie JSON Optimizer</a>: Compress vector coordinates and strip unused metadata.</li><li><a href=\"/tools/lottie-tools\">Browse all Lottie tools</a></li></ul>"
+        "<ul><li><a href=\"/tools/lottie-to-webm-converter\">Lottie to WebM Converter</a>: Export transparent alpha-channel WebM video right in your browser.</li><li><a href=\"/tools/lottie-to-apng-converter\">Lottie to APNG Converter</a>: Create lossless transparent animated PNGs without GIF color banding.</li><li><a href=\"/tools/json-to-gif-converter\">Lottie JSON to GIF Converter</a>: Export transparent or custom-color GIFs with sticker and loop presets.</li><li><a href=\"/tools/json-to-mp4-converter\">Lottie JSON to MP4 Converter</a>: Export HD, Full HD, Vertical, or 4K MP4 video.</li><li><a href=\"/tools/lottie-json-inspector\">Lottie JSON Inspector</a>: Scrub frames and inspect layers, assets, and expressions.</li><li><a href=\"/tools/lottie-json-optimizer\">Lottie JSON Optimizer</a>: Shrink JSON file size cleanly.</li><li><a href=\"/tools/jitter-watermark-remover\">Jitter Watermark Remover</a>: Strip jitter.video watermarks from exported Lottie scenes.</li></ul>"
       ]
     }
   ],
-  "faqHeading": "Quick Questions",
   "faqs": [
     {
-      "question": "How do I make a Lottie JSON background transparent?",
-      "answer": "<p>Upload your .json file to Lottie Background Remover, verify the auto-detected solid background layer is checked, click Remove Background, and download your clean transparent JSON file.</p>"
+      "question": "How do I remove the background from a Lottie file?",
+      "answer": "<p>Upload the JSON, confirm the detected background layer is hidden via its eye toggle, click Remove Background, and click Download Transparent JSON.</p>"
     },
     {
-      "question": "Is it safe to clean client or proprietary Lottie files here?",
-      "answer": "<p>Yes. Everything runs 100% locally inside your browser. Your Lottie JSON file is never uploaded to any server.</p>"
+      "question": "How do I make a Lottie animation background transparent?",
+      "answer": "<p>Remove the backdrop layer directly from the JSON file. CSS background: transparent alone cannot hide a solid fill layer that is baked inside the animation.</p>"
     },
     {
-      "question": "What if my background layer isn't detected automatically?",
-      "answer": "<p>Click Show all layers inside the Background Settings card to view every layer with its color swatch and name, then check the specific layer you want to remove.</p>"
+      "question": "Why does my Lottie have a white background in dark mode?",
+      "answer": "<p>The file contains an embedded white solid layer, backdrop shape rectangle, or root bg color. Remove that layer with this tool and re-test on dark mode.</p>"
     },
     {
-      "question": "Will removing the background reduce Lottie quality?",
-      "answer": "<p>No. Vector shapes, curves, timing, and foreground layers remain completely untouched — only the selected background layers or root bg metadata are removed.</p>"
+      "question": "Is it free, and is my file uploaded?",
+      "answer": "<p>It's free, with no account or watermark. Everything runs 100% locally inside your browser, and your file never leaves your device.</p>"
     },
     {
-      "question": "Can I convert the transparent Lottie into video or stickers afterward?",
-      "answer": "<p>Yes. Once the background is removed, click Export Transparent WebM or Export Lossless APNG right below the workspace to transfer your transparent animation automatically.</p>"
+      "question": "Will removing the background reduce quality?",
+      "answer": "<p>No. Vector shapes, curves, timing, and foreground layers aren't touched — only the selected background layers or root bg metadata are removed.</p>"
+    },
+    {
+      "question": "What if my background isn't detected?",
+      "answer": "<p>Click View all layers to inspect every visual layer with its color swatch and dimensions, then click the eye icon on your backdrop layer to hide and remove it.</p>"
+    },
+    {
+      "question": "Can I export a transparent video or GIF afterward?",
+      "answer": "<p>Yes: you can transfer your cleaned file directly to our transparent WebM, lossless APNG, or GIF converter.</p>"
     }
   ]
 }
-

@@ -1896,6 +1896,30 @@ textarea {
   color: var(--accent-text);
 }
 
+.bg-rem-actions-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.bg-rem-actions-row.is-single-action {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bg-rem-actions-row .btn {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.bg-rem-actions-row .btn:disabled {
+  background: var(--card-surface) !important;
+  color: var(--subtext) !important;
+  border-color: var(--card-border) !important;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .mp4-custom-bg-picker-row {
   display: inline-flex;
   align-items: center;

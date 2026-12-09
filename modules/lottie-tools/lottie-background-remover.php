@@ -60,7 +60,10 @@ include 'common/header.php';
 
         <p id="bg-action-error" style="color: var(--error); font-size: var(--text-sm); margin-bottom: var(--space-3); display: none; text-align: center;"></p>
 
-        <button type="button" id="remove-bg-btn" class="btn btn-primary btn-full btn-progress">Remove Background</button>
+        <div id="bg-actions-row" class="bg-rem-actions-row is-single-action">
+          <button type="button" id="remove-bg-btn" class="btn btn-primary btn-full btn-progress">Remove Background</button>
+          <button type="button" id="inline-convert-webm-btn" class="btn btn-primary btn-full" style="display: none;">Convert to WebM</button>
+        </div>
       </div>
     </section>
 

@@ -19,7 +19,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkerToggleWrap = document.getElementById('bg-preview-checker-toggle');
     const backdropBtns      = document.querySelectorAll('.bg-rem-backdrop-btn');
     const actionErrorEl     = document.getElementById('bg-action-error');
+    const actionsRow        = document.getElementById('bg-actions-row');
     const removeBgBtn       = document.getElementById('remove-bg-btn');
+    const inlineWebmBtn     = document.getElementById('inline-convert-webm-btn');
 
     const beforePreviewFrame = document.getElementById('before-preview-frame');
     const sourceAspectBox    = document.getElementById('source-aspect-box');
@@ -392,6 +394,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (actionErrorEl) actionErrorEl.style.display = 'none';
         actionBtn.setConvertMode('Remove Background');
+
+        const hasSelection = selectedKeys.size > 0;
+        if (actionsRow) actionsRow.classList.toggle('is-single-action', hasSelection);
+        if (removeBgBtn) removeBgBtn.disabled = !hasSelection;
+        if (inlineWebmBtn) inlineWebmBtn.style.display = hasSelection ? 'none' : 'inline-flex';
     }
 
     function renderCandidateList() {
@@ -543,6 +550,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (successResults) successResults.style.display = 'block';
 
+        if (actionsRow) actionsRow.classList.add('is-single-action');
+        if (inlineWebmBtn) inlineWebmBtn.style.display = 'none';
+        if (removeBgBtn) removeBgBtn.disabled = false;
+
         const outFilename = currentFilename.replace(/\.json$/i, '') + '_transparent.json';
         actionBtn.setDownloadMode({
             url: cleanedBlobUrl,
@@ -575,6 +586,13 @@ document.addEventListener('DOMContentLoaded', () => {
         errorMsg,
         onLoaded: (parsed, filename, rawText) => showLoadedState(parsed, filename, rawText)
     });
+
+    if (inlineWebmBtn) {
+        inlineWebmBtn.addEventListener('click', () => {
+            if (!currentData) return;
+            utils.writeTransferJson(JSON.stringify(currentData), '/tools/lottie-to-webm-converter');
+        });
+    }
 
     const sendWebmBtn = document.getElementById('send-to-webm-btn');
     if (sendWebmBtn) {
