@@ -16,12 +16,15 @@ if (!$dirItem) {
 }
 
 $content = getDirectoryToolContent($dirSlug);
+$content = enrichDirectoryToolContent($dirItem, $content, $directoryTools, $categories, $tools);
 $catSlug = $dirItem['category'] ?? '';
 $catData = $categories[$catSlug] ?? null;
 
 $toolName = $dirItem['name'];
 $pageTitle = ($content['meta']['title'] ?? '') ?: ($toolName . ' — Review, Pricing & Alternatives | Mukesh K Designs Tools');
 $metaDescription = ($content['meta']['description'] ?? '') ?: ($dirItem['tagline'] ?? '');
+$ogTitle = ($content['meta']['ogTitle'] ?? '') ?: $pageTitle;
+$ogDescription = ($content['meta']['ogDescription'] ?? '') ?: $metaDescription;
 $isTool = false;
 $isDirectoryItem = true;
 $toolData = [

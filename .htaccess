@@ -7,6 +7,7 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
 # 301 Redirect old /category/ structure to new root-level structure
 RewriteRule ^category/([a-zA-Z0-9-]+)/?$ $1 [R=301,L]
 RewriteRule ^animation-tools/?$ lottie-tools [R=301,L]
+RewriteRule ^mcp/?$ mcp-tools [R=301,L]
 
 # Remove trailing slash (except root)
 RewriteCond %{REQUEST_FILENAME} !-d

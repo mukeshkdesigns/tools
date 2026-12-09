@@ -130,6 +130,27 @@
       }
     ]
   },
+  "mcp-tools": {
+    "name": "MCP Tools",
+    "slug": "mcp-tools",
+    "seo_title": "MCP Servers & Tools — Model Context Protocol Directory | Mukesh K Designs Tools",
+    "subtitle": "Curated MCP servers for design systems, UI components, and docs",
+    "meta_description": "Discover curated Model Context Protocol (MCP) servers and registries for Figma, UI component libraries, and live developer docs.",
+    "description": "Curated Model Context Protocol (MCP) servers connecting AI coding agents directly to Figma designs, UI components, and up-to-date docs.",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"16\" height=\"16\"><path d=\"M12 22v-5\"></path><path d=\"M9 8V2\"></path><path d=\"M15 8V2\"></path><path d=\"M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z\"></path></svg>",
+    "subcategories": [
+      {
+        "id": "design-ui-mcp",
+        "name": "Design & UI MCPs",
+        "description": "Connect Figma files, design tokens, and UI component libraries directly to AI assistants."
+      },
+      {
+        "id": "dev-docs-mcp",
+        "name": "Docs & Registry MCPs",
+        "description": "Live framework documentation servers and curated registries for discovering MCP integrations."
+      }
+    ]
+  },
   "marketing-tools": {
     "name": "Marketing Tools",
     "slug": "marketing-tools",

@@ -225,6 +225,169 @@ function formatPricingLabel(string $pricing): string {
 }
 
 /**
+ * Enrich any external directory tool's content dynamically using registry metadata
+ * so new or minimal directory entries automatically get full comparison tables,
+ * pricing/platform specs, internal links, and synced FAQ schema without duplicating HTML/JSON.
+ */
+function enrichDirectoryToolContent(
+    array $dirItem,
+    array $content,
+    array $allDirTools,
+    array $categories,
+    array $builtinTools
+): array {
+    $name = $dirItem['name'] ?? 'This tool';
+    $slug = $dirItem['id'] ?? '';
+    $catSlug = $dirItem['category'] ?? '';
+    $subSlug = $dirItem['subcategory'] ?? '';
+    $catName = $categories[$catSlug]['name'] ?? 'Design Tools';
+    $pricingLabel = formatPricingLabel($dirItem['pricing'] ?? 'free');
+    $pricingLower = strtolower($pricingLabel);
+    $tagline = trim((string)($dirItem['tagline'] ?? ''));
+    $platforms = !empty($dirItem['platforms']) && is_array($dirItem['platforms']) ? $dirItem['platforms'] : ['Web'];
+    $platformStr = implode(', ', $platforms);
+    $tags = !empty($dirItem['tags']) && is_array($dirItem['tags']) ? $dirItem['tags'] : [];
+    $domain = getDomainFromUrl((string)($dirItem['website_url'] ?? ''));
+
+    // 1. Default SEO meta tags when missing
+    $content['meta'] = is_array($content['meta'] ?? null) ? $content['meta'] : [];
+    if (empty($content['meta']['title'])) {
+        $content['meta']['title'] = "{$name} Review — Pricing, Features & Alternatives | Mukesh K Designs Tools";
+    }
+    if (empty($content['meta']['description'])) {
+        $descBase = $tagline !== '' ? rtrim($tagline, '.') . '.' : "{$name} tool review and alternatives.";
+        $content['meta']['description'] = mb_substr("{$name}: {$descBase} Pricing ({$pricingLabel}), platforms ({$platformStr}), and alternatives.", 0, 158);
+    }
+
+    // 2. Collect real sibling tools in same category (preferring same subcategory first)
+    $peersSameSub = [];
+    $peersSameCat = [];
+    foreach ($allDirTools as $peer) {
+        if (($peer['status'] ?? '') !== 'live' || ($peer['id'] ?? '') === $slug) continue;
+        if (($peer['category'] ?? '') === $catSlug) {
+            if (($peer['subcategory'] ?? '') === $subSlug) {
+                $peersSameSub[] = $peer;
+            } else {
+                $peersSameCat[] = $peer;
+            }
+        }
+    }
+    $alternatives = array_slice(array_merge($peersSameSub, $peersSameCat), 0, 4);
+
+    // Resolve related built-in free tools on this site
+    $linkedBuiltins = [];
+    foreach (($dirItem['related_builtin'] ?? []) as $btSlug) {
+        foreach ($builtinTools as $bt) {
+            if (($bt['id'] ?? '') === $btSlug && ($bt['status'] ?? '') === 'live') {
+                $linkedBuiltins[] = $bt;
+                break;
+            }
+        }
+    }
+
+    // 3. Merge custom seoContent with auto-generated structured SEO sections (skip duplicates)
+    $seoSections = is_array($content['seoContent'] ?? null) ? $content['seoContent'] : [];
+    $headingBlob = strtolower(implode(' | ', array_map(fn($s) => (string)($s['heading'] ?? ''), $seoSections)));
+
+    if (empty($seoSections)) {
+        $creatorName = trim((string)($dirItem['creator'] ?? ''));
+        $creatorClause = ($creatorName !== '' && strcasecmp($creatorName, $name) !== 0)
+            ? " developed by {$creatorName}"
+            : '';
+        $domainClause = $domain !== '' ? " Available at <strong>{$domain}</strong>," : '';
+        $seoSections[] = [
+            'heading' => "What Is {$name}?",
+            'paragraphs' => [
+                "<strong>{$name}</strong> is a {$pricingLower} {$catName} solution{$creatorClause}. " . htmlspecialchars($tagline),
+                "{$domainClause} {$name} runs on <strong>" . htmlspecialchars($platformStr) . "</strong>" . (!empty($tags) ? ' and focuses on ' . htmlspecialchars(implode(', ', $tags)) : '') . '.'
+            ]
+        ];
+    }
+
+    if (!preg_match('/pricing|platform|spec|plan/', $headingBlob)) {
+        $specItems = [];
+        $pricingSummary = !empty($content['pricingNote'])
+            ? htmlspecialchars($content['pricingNote'])
+            : htmlspecialchars("{$name} follows a {$pricingLabel} pricing model.");
+        $specItems[] = "<li><strong>Pricing Model:</strong> {$pricingSummary}</li>";
+        $specItems[] = '<li><strong>Supported Platforms:</strong> ' . htmlspecialchars($platformStr) . '</li>';
+        $specItems[] = '<li><strong>Category:</strong> <a href="/tools/' . htmlspecialchars($catSlug) . '">' . htmlspecialchars($catName) . '</a></li>';
+        if (!empty($tags)) {
+            $specItems[] = '<li><strong>Core Focus:</strong> ' . htmlspecialchars(implode(', ', $tags)) . '</li>';
+        }
+        $seoSections[] = [
+            'heading' => "{$name} Pricing & Compatibility Summary",
+            'paragraphs' => ['<ul>' . implode('', $specItems) . '</ul>']
+        ];
+    }
+
+    if ((!empty($alternatives) || !empty($linkedBuiltins)) && !preg_match('/alternative|compar|similar|vs\b/', $headingBlob)) {
+        $rowsHtml = '';
+        foreach ($linkedBuiltins as $bt) {
+            $btUrl = strpos($bt['url'], '/') === 0 ? $bt['url'] : '/tools/' . ltrim($bt['url'], '/');
+            $rowsHtml .= '<tr><td><a href="' . htmlspecialchars($btUrl) . '">' . htmlspecialchars($bt['name']) . '</a> (Built-in)</td>'
+                . '<td>Free (Browser)</td>'
+                . '<td>Web</td>'
+                . '<td>' . htmlspecialchars($bt['description'] ?? '') . '</td></tr>';
+        }
+        foreach ($alternatives as $alt) {
+            $altPricing = formatPricingLabel($alt['pricing'] ?? 'free');
+            $altPlats = !empty($alt['platforms']) ? implode(', ', array_slice($alt['platforms'], 0, 3)) : 'Web';
+            $rowsHtml .= '<tr><td><a href="/tools/' . htmlspecialchars($alt['id']) . '">' . htmlspecialchars($alt['name']) . '</a></td>'
+                . '<td>' . htmlspecialchars($altPricing) . '</td>'
+                . '<td>' . htmlspecialchars($altPlats) . '</td>'
+                . '<td>' . htmlspecialchars($alt['tagline'] ?? '') . '</td></tr>';
+        }
+        $tableHtml = '<table><thead><tr><th>Tool</th><th>Pricing</th><th>Platforms</th><th>Best For</th></tr></thead><tbody>' . $rowsHtml . '</tbody></table>';
+        $seoSections[] = [
+            'heading' => "Best {$name} Alternatives",
+            'paragraphs' => [
+                "Looking for tools similar to {$name} in <a href=\"/tools/" . htmlspecialchars($catSlug) . '">' . htmlspecialchars($catName) . '</a>? Compare pricing and platforms below:',
+                $tableHtml
+            ]
+        ];
+    }
+
+    $content['seoContent'] = $seoSections;
+
+    // 4. Merge custom FAQs with missing data-backed FAQs (auto-synced to FAQPage schema)
+    $faqs = is_array($content['faqs'] ?? null) ? $content['faqs'] : [];
+    $faqText = strtolower(implode(' | ', array_map(fn($f) => (string)($f['question'] ?? ($f['q'] ?? '')), $faqs)));
+
+    if (!preg_match('/free|price|pricing|cost|paid/', $faqText)) {
+        $ans = !empty($content['pricingNote'])
+            ? htmlspecialchars($content['pricingNote'])
+            : htmlspecialchars("{$name} is listed as {$pricingLabel}. Check its official site for the latest plan details.");
+        $faqs[] = [
+            'question' => "Is {$name} free or paid?",
+            'answer' => "<p>{$ans}</p>"
+        ];
+    }
+
+    if (!preg_match('/platform|mac|windows|browser|web|os|device/', $faqText)) {
+        $faqs[] = [
+            'question' => "What platforms does {$name} support?",
+            'answer' => '<p>' . htmlspecialchars("{$name} supports {$platformStr}.") . '</p>'
+        ];
+    }
+
+    if ((!empty($alternatives) || !empty($linkedBuiltins)) && !preg_match('/alternative|similar|instead|replace/', $faqText)) {
+        $altNames = array_map(fn($a) => $a['name'], array_slice($alternatives, 0, 3));
+        if (!empty($linkedBuiltins)) {
+            array_unshift($altNames, $linkedBuiltins[0]['name']);
+        }
+        $altListStr = implode(', ', $altNames);
+        $faqs[] = [
+            'question' => "What are the best alternatives to {$name}?",
+            'answer' => '<p>' . htmlspecialchars("Popular alternatives in {$catName} include {$altListStr}.") . '</p>'
+        ];
+    }
+
+    $content['faqs'] = $faqs;
+    return $content;
+}
+
+/**
  * Append filemtime-based version query string for automatic cache busting
  */
 function assetUrl(string $webPath): string {
